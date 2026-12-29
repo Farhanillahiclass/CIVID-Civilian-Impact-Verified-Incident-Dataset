@@ -43,6 +43,15 @@ def load(path: str) -> list[dict]:
         return list(csv.DictReader(fh))
 
 
+def load_headers(path: str) -> set[str]:
+    """Return CSV column names even when the file contains only a header row."""
+    if not os.path.isfile(path):
+        return set()
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        reader = csv.reader(fh)
+        return set(next(reader, []))
+
+
 def load_roles() -> set[str]:
     rows = load(os.path.join(DATA, "reference", "roles.csv"))
     return {r["role_label"] for r in rows} if rows else set()
@@ -101,11 +110,15 @@ def main() -> int:
         news = load(os.path.join(pdir, "news_intelligence.csv"))
         dmeta = load(os.path.join(pdir, "dashboard_metadata.csv"))
 
-        # header checks (required columns present; order-tolerant)
-        if events and not set(EVENTS_HEADER).issubset(events[0].keys()):
-            errors.append(f"{phase}/events.csv missing columns: {set(EVENTS_HEADER) - set(events[0].keys())}")
-        if sources and not set(SOURCES_HEADER).issubset(sources[0].keys()):
-            errors.append(f"{phase}/sources.csv missing columns: {set(SOURCES_HEADER) - set(sources[0].keys())}")
+        # Header checks must also run for header-only CSV files (zero data rows).
+        events_path = os.path.join(pdir, "events.csv")
+        sources_path = os.path.join(pdir, "sources.csv")
+        event_headers = load_headers(events_path)
+        source_headers = load_headers(sources_path)
+        if os.path.isfile(events_path) and not set(EVENTS_HEADER).issubset(event_headers):
+            errors.append(f"{phase}/events.csv missing columns: {set(EVENTS_HEADER) - event_headers}")
+        if os.path.isfile(sources_path) and not set(SOURCES_HEADER).issubset(source_headers):
+            errors.append(f"{phase}/sources.csv missing columns: {set(SOURCES_HEADER) - source_headers}")
 
         # duplicates
         check_dupes(events, "event_id", f"{phase}/events")  # unique per phase
