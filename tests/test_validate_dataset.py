@@ -56,7 +56,7 @@ class EventSchemaContractTests(unittest.TestCase):
         for value in ("2026/12/29", "29-12-2026", "not-a-date"):
             self.assertNotRegex(value, pattern)
 
-        # The CSV validator must also reject impossible calendar dates.
+        # The regex checks date shape only; calendar validity is a separate validator check.
         for value in ("2026-02-30", "2026-13-01", "2026-00-10"):
             self.assertRegex(value, pattern)
             with self.assertRaises(ValueError):
