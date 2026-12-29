@@ -72,6 +72,9 @@ class DatasetAuditTests(unittest.TestCase):
             self.assertEqual(report["summary"]["header_mismatch_tables"], 1)
             self.assertEqual(report["summary"]["structural_issues"], 3)
             self.assertFalse(report["header_consistency"]["events.csv"]["consistent"])
+            self.assertEqual(
+                report["header_consistency"]["events.csv"]["mismatch_phase_count"], 1
+            )
 
     def test_text_report_is_aggregate_only(self):
         with tempfile.TemporaryDirectory() as directory:
