@@ -38,8 +38,12 @@ Last reviewed: 2026-12-29
 
 - Confirmed that the `events.csv` header is consistent across all four phase directories.
 - Confirmed the `entities.csv` header is consistent across all four phase directories.
-- Checked the `sources.csv` and `persons.csv` headers in Phase 1 and Phase 4; their remaining phase headers still need explicit comparison.
-- Added [CSV Field Reference](CSV_FIELD_REFERENCE.md) to document the inspected fields and schema-alignment limitations.
+- Checked `events.csv`, `persons.csv`, and `sources.csv` headers in all four phase directories; the core headers are consistent.
+- Confirmed `entities.csv`, `media.csv`, `news_intelligence.csv`, and `dashboard_metadata.csv` headers are consistent across all four phases.
+- Found one supporting-table mismatch: Phase 2 `famous_victims.csv` includes `legacy_record_id`, which is absent from the other three phase headers. No source file was changed.
+- Maintained [CSV Field Reference](CSV_FIELD_REFERENCE.md) with the four-phase header comparison and schema-alignment limitations.
+- Added `schema/events_csv_row.schema.json`, a dedicated 18-column CSV-row contract that preserves blank numeric values as unknown.
+- Extended `tests/test_validate_dataset.py` to check ordered event-schema/header alignment, blank-versus-zero numeric semantics, numeric input patterns, and date-shape versus calendar-date validation.
 - Updated the validator so complete event, source, person, and entity core headers are checked even when a CSV contains only a header row and no data rows.
 - Extended event numeric-field checks to include `arrests` and `detention` as well as fatalities, injuries, and missing.
 - Added isolated unit tests for header-only, empty, and missing CSV files in `tests/test_validate_dataset.py`.

@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CIVID events.csv row",
+  "description": "Dedicated structural schema for a raw events.csv row. All properties are strings because CSV has no native number or null type. This schema does not validate factual accuracy, provenance quality, or human verification.",
+  "type": "object",
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "legacy_record_id": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "phase": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "country": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "conflict_name": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "event_id": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "event_date": {
+      "type": "string",
+      "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "YYYY-MM-DD or blank when unavailable."
+    },
+    "location": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "location_type": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "source_id": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "fatalities": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank is not zero."
+    },
+    "injuries": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank is not zero."
+    },
+    "missing": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank is not zero."
+    },
+    "arrests": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank is not zero."
+    },
+    "detention": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank is not zero."
+    },
+    "verification_status": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "confidence_level": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    },
+    "notes": {
+      "type": "string",
+      "description": "CSV text value; empty string means unavailable or not recorded."
+    }
+  },
+  "required": [
+    "record_id",
+    "legacy_record_id",
+    "phase",
+    "country",
+    "conflict_name",
+    "event_id",
+    "event_date",
+    "location",
+    "location_type",
+    "source_id",
+    "fatalities",
+    "injuries",
+    "missing",
+    "arrests",
+    "detention",
+    "verification_status",
+    "confidence_level",
+    "notes"
+  ],
+  "additionalProperties": false
+}

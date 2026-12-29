@@ -37,7 +37,7 @@ Counts are source-reported values, not automatically deduplicated totals. Blank 
 
 ### `sources.csv`
 
-Header checked in Phase 1 and Phase 4:
+Header checked in all four phase directories:
 
 ```text
 source_id,source_name,source_url,source_type,source_date,citation_text,reliability_score
@@ -47,7 +47,7 @@ This table is the source catalogue referenced by `source_id`. Keep the original 
 
 ### `persons.csv`
 
-Header checked in Phase 1 and Phase 4:
+Header checked in all four phase directories:
 
 ```text
 record_id,legacy_record_id,event_id,victim_name,victim_alias,victim_age,victim_age_group,victim_gender,victim_role,occupation,doctor_flag,nurse_flag,medic_flag,teacher_flag,journalist_flag,student_flag,child_flag,adult_flag,civilian_flag,combatant_flag,leader_flag,commander_flag,organization_affiliation,arrests,detention,image_available,image_url,image_source,image_license,image_caption,media_warning,verification_status,notes,is_famous,fame_reason,summary_brief,death_context,verified_by,news_headline,news_summary,news_source_url,news_date,news_category
@@ -69,10 +69,10 @@ Entity records require their own scope and publication review. Do not infer that
 
 The repository contains multiple JSON schemas, including `civid_schema.json`, `persons_schema.json`, `sources_schema.json`, and `entities_schema.json`.
 
-- `events.csv` has event-specific columns such as `fatalities`, `injuries`, `missing`, `arrests`, and `detention`.
+- `events.csv` has event-specific columns such as `fatalities`, `injuries`, `missing`, `arrests`, and `detention`. Its 18-column raw CSV contract is now represented by `schema/events_csv_row.schema.json`; CSV values remain strings, and blank numeric fields mean unknown rather than zero.
 - `persons.csv` has person-level columns and flags.
 - `civid_schema.json` currently combines event-level and person-level properties, including fields not present in the raw `events.csv` header. It should not be treated as an exact validator for the raw event CSV until a dedicated event schema is defined and tested.
-- The validator's current hard-coded event/source header requirements are only a partial structural check. They do not establish complete JSON-schema compliance.
+- The validator checks the complete observed event, source, person, and entity headers, including header-only files. These checks are structural only and do not establish complete JSON-schema compliance.
 - Additional phase-specific tables need their headers and relationships audited before the data dictionary can be considered complete.
 
 ## Evidence and null semantics
@@ -87,4 +87,29 @@ The repository contains multiple JSON schemas, including `civid_schema.json`, `p
 
 This is a header-level audit, not a full row-level or source-level audit. It does not certify the values, citations, links, licensing, privacy status, or cross-table integrity of any record. The person-level table review is intentionally limited to schema structure; individual personal details are not reproduced here.
 
-**Next work:** define dedicated schemas for each canonical table, compare all optional-table headers, and add tests for header-only/empty CSV files, missing columns, duplicate keys, invalid dates, and broken references.
+**Next work:** define dedicated schemas for the remaining canonical tables; reconcile the Phase 2 `famous_victims.csv` header difference; audit the Phase 2 sidecar import files; and add tests for duplicate keys, invalid dates, and broken references.
+
+
+## Supporting-table header comparison
+
+The following supporting-table headers were inspected in all four phase directories:
+
+- `entities.csv`: consistent across all four phases.
+- `media.csv`: consistent across all four phases.
+- `news_intelligence.csv`: consistent across all four phases.
+- `dashboard_metadata.csv`: consistent across all four phases.
+- `famous_victims.csv`: **not fully consistent**. Phase 2 includes `legacy_record_id` immediately after `famous_id`; the other three phase headers do not include that column. This requires a documented migration/compatibility decision before changing source files.
+
+The Phase 2 sidecar files `phase2_new_events.csv` and `phase2_new_sources.csv` remain outside this canonical-table header comparison.
+
+## Phase 2 sidecar import files — pending review
+
+The Phase 2 directory also contains `phase2_new_events.csv` and `phase2_new_sources.csv`. These are staging/import candidates, not canonical phase tables.
+
+- `phase2_new_events.csv` has a 15-column header that differs from the canonical 18-column `events.csv` contract. In particular, it does not include the canonical `legacy_record_id`, `arrests`, and `detention` columns.
+- `phase2_new_sources.csv` uses the same seven-column header as the canonical `sources.csv` table.
+- Header compatibility does not establish row validity, source accuracy, deduplication, or approval for import.
+- Numeric values in staging rows must be reviewed against their cited source. Do not assume a reported zero and an unavailable value are interchangeable.
+- No sidecar rows were imported, edited, promoted, or counted as verified during this structural review.
+
+A human-reviewed import specification is required before these sidecar files can be merged into canonical tables.
