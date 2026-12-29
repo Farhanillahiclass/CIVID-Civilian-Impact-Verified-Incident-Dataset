@@ -26,11 +26,23 @@ VS_ENUM = {"verified", "estimated", "unverified", "disputed"}
 CONF_ENUM = {"high", "medium", "low"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-EVENTS_HEADER = ["record_id", "phase", "country", "conflict_name", "event_id", "event_date",
-                 "location", "location_type", "source_id", "fatalities", "injuries", "missing",
-                 "verification_status", "confidence_level", "notes"]
+EVENTS_HEADER = ["record_id", "legacy_record_id", "phase", "country", "conflict_name", "event_id",
+                 "event_date", "location", "location_type", "source_id", "fatalities", "injuries",
+                 "missing", "arrests", "detention", "verification_status", "confidence_level", "notes"]
 SOURCES_HEADER = ["source_id", "source_name", "source_url", "source_type", "source_date",
                   "citation_text", "reliability_score"]
+PERSONS_HEADER = ["record_id", "legacy_record_id", "event_id", "victim_name", "victim_alias",
+                  "victim_age", "victim_age_group", "victim_gender", "victim_role", "occupation",
+                  "doctor_flag", "nurse_flag", "medic_flag", "teacher_flag", "journalist_flag",
+                  "student_flag", "child_flag", "adult_flag", "civilian_flag", "combatant_flag",
+                  "leader_flag", "commander_flag", "organization_affiliation", "arrests", "detention",
+                  "image_available", "image_url", "image_source", "image_license", "image_caption",
+                  "media_warning", "verification_status", "notes", "is_famous", "fame_reason",
+                  "summary_brief", "death_context", "verified_by", "news_headline", "news_summary",
+                  "news_source_url", "news_date", "news_category"]
+ENTITIES_HEADER = ["entity_id", "phase", "entity_name", "entity_type", "aka", "role_category",
+                   "country", "organization_type", "related_event_id", "source_id",
+                   "verification_status", "confidence_level", "notes"]
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -115,10 +127,16 @@ def main() -> int:
         sources_path = os.path.join(pdir, "sources.csv")
         event_headers = load_headers(events_path)
         source_headers = load_headers(sources_path)
+        persons_headers = load_headers(os.path.join(pdir, "persons.csv"))
+        entities_headers = load_headers(os.path.join(pdir, "entities.csv"))
         if os.path.isfile(events_path) and not set(EVENTS_HEADER).issubset(event_headers):
             errors.append(f"{phase}/events.csv missing columns: {set(EVENTS_HEADER) - event_headers}")
         if os.path.isfile(sources_path) and not set(SOURCES_HEADER).issubset(source_headers):
             errors.append(f"{phase}/sources.csv missing columns: {set(SOURCES_HEADER) - source_headers}")
+        if os.path.isfile(os.path.join(pdir, "persons.csv")) and not set(PERSONS_HEADER).issubset(persons_headers):
+            errors.append(f"{phase}/persons.csv missing columns: {set(PERSONS_HEADER) - persons_headers}")
+        if os.path.isfile(os.path.join(pdir, "entities.csv")) and not set(ENTITIES_HEADER).issubset(entities_headers):
+            errors.append(f"{phase}/entities.csv missing columns: {set(ENTITIES_HEADER) - entities_headers}")
 
         # duplicates
         check_dupes(events, "event_id", f"{phase}/events")  # unique per phase
@@ -156,7 +174,7 @@ def main() -> int:
                     datetime.strptime(d, "%Y-%m-%d")
                 except ValueError:
                     errors.append(f"{lbl}: event_date '{d}' is not a valid YYYY-MM-DD date.")
-            for nf in ("fatalities", "injuries", "missing"):
+            for nf in ("fatalities", "injuries", "missing", "arrests", "detention"):
                 v = (e.get(nf) or "").strip()
                 if v and not v.isdigit():
                     errors.append(f"{lbl}: {nf} '{v}' is not a non-negative integer.")
