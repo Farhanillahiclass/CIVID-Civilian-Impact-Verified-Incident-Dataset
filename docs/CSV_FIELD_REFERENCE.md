@@ -101,3 +101,15 @@ The following supporting-table headers were inspected in all four phase director
 - `famous_victims.csv`: **not fully consistent**. Phase 2 includes `legacy_record_id` immediately after `famous_id`; the other three phase headers do not include that column. This requires a documented migration/compatibility decision before changing source files.
 
 The Phase 2 sidecar files `phase2_new_events.csv` and `phase2_new_sources.csv` remain outside this canonical-table header comparison.
+
+## Phase 2 sidecar import files — pending review
+
+The Phase 2 directory also contains `phase2_new_events.csv` and `phase2_new_sources.csv`. These are staging/import candidates, not canonical phase tables.
+
+- `phase2_new_events.csv` has a 15-column header that differs from the canonical 18-column `events.csv` contract. In particular, it does not include the canonical `legacy_record_id`, `arrests`, and `detention` columns.
+- `phase2_new_sources.csv` uses the same seven-column header as the canonical `sources.csv` table.
+- Header compatibility does not establish row validity, source accuracy, deduplication, or approval for import.
+- Numeric values in staging rows must be reviewed against their cited source. Do not assume a reported zero and an unavailable value are interchangeable.
+- No sidecar rows were imported, edited, promoted, or counted as verified during this structural review.
+
+A human-reviewed import specification is required before these sidecar files can be merged into canonical tables.
