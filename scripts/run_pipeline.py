@@ -3,12 +3,13 @@
 
 Steps:
   1. validate_dataset.py
-  2. renumber_records.py
-  3. generate_news_intelligence.py
-  4. build_exports.py
-  5. generate_html_dashboard.py
-  6. infographic.py (optional)
-  7. phase_orchestrator.py (optional)
+  2. generate_news_intelligence.py
+  3. build_exports.py
+  4. generate_html_dashboard.py
+  5. infographic.py (optional)
+  6. phase_orchestrator.py (optional)
+
+The routine pipeline is non-destructive: it never renumbers or rewrites source IDs.
 
 Run modes:
   python scripts/run_pipeline.py            # run full pipeline
@@ -113,7 +114,6 @@ def main():
 
     steps = [
         ("validate", [sys.executable, str(SCRIPTS / "validate_dataset.py")]),
-        ("renumber", [sys.executable, str(SCRIPTS / "renumber_records.py")]),
         ("news", [sys.executable, str(SCRIPTS / "generate_news_intelligence.py")]),
         ("export", [sys.executable, str(SCRIPTS / "build_exports.py")]),
         ("dashboard", [sys.executable, str(SCRIPTS / "generate_html_dashboard.py")]),
