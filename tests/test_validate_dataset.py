@@ -2,8 +2,10 @@
 
 import json
 import os
+import re
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 from scripts.validate_dataset import EVENTS_HEADER, load_headers
@@ -38,9 +40,39 @@ class EventSchemaContractTests(unittest.TestCase):
         schema_path = root / "schema" / "events_csv_row.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
 
-        self.assertEqual(set(schema["required"]), set(EVENTS_HEADER))
+        self.assertEqual(schema["required"], EVENTS_HEADER)
+        self.assertEqual(list(schema["properties"]), EVENTS_HEADER)
         self.assertEqual(len(schema["required"]), 18)
         self.assertTrue(schema["additionalProperties"] is False)
+
+    def test_event_date_pattern_and_calendar_date(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads(
+            (root / "schema" / "events_csv_row.schema.json").read_text(encoding="utf-8")
+        )
+        pattern = re.compile(schema["properties"]["event_date"]["pattern"])
+        for value in ("", "2026-12-29"):
+            self.assertRegex(value, pattern)
+        for value in ("2026/12/29", "29-12-2026", "not-a-date"):
+            self.assertNotRegex(value, pattern)
+
+        # The CSV validator must also reject impossible calendar dates.
+        for value in ("2026-02-30", "2026-13-01", "2026-00-10"):
+            self.assertRegex(value, pattern)
+            with self.assertRaises(ValueError):
+                datetime.strptime(value, "%Y-%m-%d")
+
+    def test_numeric_patterns_accept_blank_and_non_negative_integers_only(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads(
+            (root / "schema" / "events_csv_row.schema.json").read_text(encoding="utf-8")
+        )
+        for field in ("fatalities", "injuries", "missing", "arrests", "detention"):
+            pattern = re.compile(schema["properties"][field]["pattern"])
+            for value in ("", "0", "1", "25"):
+                self.assertRegex(value, pattern)
+            for value in ("-1", "1.5", "01", "unknown"):
+                self.assertNotRegex(value, pattern)
 
     def test_unknown_numeric_values_allow_blank_but_not_zero_substitution(self):
         root = Path(__file__).resolve().parents[1]
