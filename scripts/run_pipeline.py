@@ -134,12 +134,12 @@ def main():
             break
 
     total_dur = round(time.time() - t0, 2)
-    added = 0
-    reviewed = 0
+    exported_event_rows = 0
+    rows_with_verified_status = 0
     try:
         summary_data = json.load(open(EXPORTS / "summary.json", encoding="utf-8"))
-        added = summary_data.get("totals", {}).get("events", 0)
-        reviewed = summary_data.get("totals", {}).get("events_verified", 0)
+        exported_event_rows = summary_data.get("totals", {}).get("events", 0)
+        rows_with_verified_status = summary_data.get("totals", {}).get("events_verified", 0)
     except Exception:
         pass
     summary = {
@@ -147,8 +147,9 @@ def main():
         "step": "pipeline_summary",
         "status": "failed" if failed else "success",
         "duration": total_dur,
-        "records_added": added,
-        "records_reviewed": reviewed,
+        "exported_event_rows": exported_event_rows,
+        "rows_marked_verified_in_source_data": rows_with_verified_status,
+        "note": "These are export/status counts, not newly added or independently reviewed records.",
         "errors": [],
     }
     append_log(log_path, summary)
