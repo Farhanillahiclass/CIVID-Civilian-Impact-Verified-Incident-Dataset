@@ -1,0 +1,58 @@
+# CIVID Development Status
+
+**Status: UNDER ACTIVE DEVELOPMENT — no finalized release is claimed.**
+
+Last reviewed: 2026-12-29
+
+## Current priorities
+
+1. Continue reconciling README descriptions with actual CSV files and JSON schemas.
+2. Complete header and field audits for optional tables in every phase.
+3. Define dedicated schemas for canonical event, person, source, and entity tables.
+4. Add isolated tests for validation and export logic, including empty/header-only CSV files.
+5. Separate source-reported claims, human-reviewed records, and computed outputs.
+6. Keep automated source discovery limited to a staging/review queue.
+7. Make generated exports and dashboard outputs reproducible without modifying source records.
+8. Review privacy, licensing, and public-release implications before publishing any sensitive material.
+
+## Safety and data-integrity rules
+
+- Source discovery is not verification.
+- Human review is required before a candidate is promoted into a verified table.
+- A successful script run does not establish that a factual claim is independently verified.
+- Unknown values must remain unknown; do not silently replace them with zero.
+- Aggregates may overlap. Do not add them together without a documented overlap method.
+- Preserve original source records; routine jobs must not delete, rewrite, or renumber them.
+- Keep personal information to the minimum necessary for the stated research purpose.
+- Do not publish graphic imagery, private personal data, or operational/tactical conflict information.
+
+## Branch and publishing rules
+
+- Routine development belongs on a dedicated feature branch.
+- Do not merge pull requests or change the default branch without explicit human authorization.
+- Generated files must be reviewed before publication.
+- Never automatically promote candidate factual records.
+- If a change affects factual records, privacy, licensing, or public-release policy, stop and request human review.
+
+## Latest structural audit (2026-12-29)
+
+- Confirmed that the `events.csv` header is consistent across all four phase directories.
+- Confirmed the `entities.csv` header is consistent across all four phase directories.
+- Checked the `sources.csv` and `persons.csv` headers in Phase 1 and Phase 4; their remaining phase headers still need explicit comparison.
+- Added [CSV Field Reference](CSV_FIELD_REFERENCE.md) to document the inspected fields and schema-alignment limitations.
+- Updated the validator so complete event, source, person, and entity core headers are checked even when a CSV contains only a header row and no data rows.
+- Extended event numeric-field checks to include `arrests` and `detention` as well as fatalities, injuries, and missing.
+- Added isolated unit tests for header-only, empty, and missing CSV files in `tests/test_validate_dataset.py`.
+- These are structural checks only. The new tests and full pipeline have not been executed in this session.
+
+## Verification status
+
+The repository has not yet had a complete local execution and test pass confirmed in this development session. Do not describe the full pipeline or test suite as passing until the commands have actually been run and their results recorded.
+
+## Next validation tasks
+
+- Inventory every phase CSV header and row count without exposing personal-level details.
+- Compare actual CSV headers against the corresponding JSON schemas.
+- Check duplicate identifiers and foreign-key consistency using aggregate diagnostics.
+- Add tests for missing files, malformed dates, duplicate keys, and broken references.
+- Reconcile historical README statements and dashboard labels with current, source-supported evidence.
