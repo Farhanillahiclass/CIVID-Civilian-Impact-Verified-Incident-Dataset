@@ -93,6 +93,12 @@ def check_dupes(rows, key, label, seen_global=None):
                 seen_global[v] = f"{label} row {i}"
 
 
+def reference_is_missing(value: str | None, valid_ids: set[str]) -> bool:
+    """Return True only for a non-blank reference absent from the target IDs."""
+    normalized = (value or "").strip()
+    return bool(normalized) and normalized not in valid_ids
+
+
 def main() -> int:
     roles = load_roles()
     if not roles:
@@ -158,7 +164,7 @@ def main() -> int:
             sid = (e.get("source_id") or "").strip()
             if not sid:
                 warnings.append(f"{lbl}: blank source_id.")
-            elif sid not in src_ids:
+            elif reference_is_missing(sid, src_ids):
                 errors.append(f"{lbl}: source_id '{sid}' not found in {phase}/sources.csv.")
             vs = (e.get("verification_status") or "").strip()
             if vs and vs not in VS_ENUM:
@@ -183,7 +189,7 @@ def main() -> int:
         for i, p in enumerate(persons, start=2):
             lbl = f"{phase}/persons row {i}"
             eid = (p.get("event_id") or "").strip()
-            if eid and eid not in evt_ids:
+            if reference_is_missing(eid, evt_ids):
                 errors.append(f"{lbl}: event_id '{eid}' not found in {phase}/events.csv.")
             role = (p.get("victim_role") or "").strip()
             if roles and role and role not in roles:
@@ -193,23 +199,23 @@ def main() -> int:
         for i, m in enumerate(media, start=2):
             lbl = f"{phase}/media row {i}"
             eid = (m.get("event_id") or "").strip()
-            if eid and eid not in evt_ids:
+            if reference_is_missing(eid, evt_ids):
                 errors.append(f"{lbl}: event_id '{eid}' not found in {phase}/events.csv.")
             msid = (m.get("source_id") or "").strip()
-            if msid and msid not in src_ids:
+            if reference_is_missing(msid, src_ids):
                 errors.append(f"{lbl}: source_id '{msid}' not found in {phase}/sources.csv.")
 
         # famous_victims FK + required provenance (only enforced when rows exist)
         for i, f in enumerate(famous, start=2):
             lbl = f"{phase}/famous_victims row {i}"
             eid = (f.get("event_id") or "").strip()
-            if eid and eid not in evt_ids:
+            if reference_is_missing(eid, evt_ids):
                 errors.append(f"{lbl}: event_id '{eid}' not found in {phase}/events.csv.")
             pr = (f.get("person_record_id") or "").strip()
-            if pr and pr not in person_rec_ids:
+            if reference_is_missing(pr, person_rec_ids):
                 errors.append(f"{lbl}: person_record_id '{pr}' not found in {phase}/persons.csv.")
             fsid = (f.get("source_id") or "").strip()
-            if fsid and fsid not in src_ids:
+            if reference_is_missing(fsid, src_ids):
                 errors.append(f"{lbl}: source_id '{fsid}' not found in {phase}/sources.csv.")
             if not (f.get("citation_text") or "").strip() or not (f.get("verified_by") or "").strip():
                 errors.append(f"{lbl}: famous victim row missing required citation_text and/or verified_by.")
@@ -221,13 +227,13 @@ def main() -> int:
         for i, n in enumerate(news, start=2):
             lbl = f"{phase}/news_intelligence row {i}"
             nsrc = (n.get("source_id") or "").strip()
-            if nsrc and nsrc not in src_ids:
+            if reference_is_missing(nsrc, src_ids):
                 errors.append(f"{lbl}: source_id '{nsrc}' not found in {phase}/sources.csv.")
             scope = (n.get("event_or_person_scope") or "").strip()
             if scope:
-                if scope.startswith("EVT-") and scope not in evt_ids:
+                if scope.startswith("EVT-") and reference_is_missing(scope, evt_ids):
                     errors.append(f"{lbl}: event_or_person_scope '{scope}' not found in {phase}/events.csv.")
-                elif scope.isdigit() and scope not in person_rec_ids:
+                elif scope.isdigit() and reference_is_missing(scope, person_rec_ids):
                     errors.append(f"{lbl}: event_or_person_scope '{scope}' not found in {phase}/persons.csv.")
             if not (n.get("citation_text") or "").strip() or not (n.get("verified_by") or "").strip():
                 errors.append(f"{lbl}: news row missing required citation_text and/or verified_by.")
