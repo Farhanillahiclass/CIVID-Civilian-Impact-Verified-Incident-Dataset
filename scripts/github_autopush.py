@@ -70,7 +70,7 @@ def main() -> int:
     staged_before = run([GIT, "diff", "--cached", "--name-only"]).stdout.splitlines()
     if staged_before:
         print("[ABORT] Git index already contains staged files. Commit or unstage them manually first.")
-        print("\\n".join(staged_before))
+        print("\n".join(staged_before))
         return 1
 
     # Explicit allowlist: source CSVs, staging, scripts, docs and unrelated files
