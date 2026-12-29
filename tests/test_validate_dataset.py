@@ -7,7 +7,9 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest.mock import patch
 
+from scripts import validate_dataset
 from scripts.validate_dataset import EVENTS_HEADER, load_headers
 
 
@@ -82,6 +84,36 @@ class EventSchemaContractTests(unittest.TestCase):
         for field in ("fatalities", "injuries", "missing", "arrests", "detention"):
             self.assertEqual(schema["properties"][field]["pattern"], "^$|^(0|[1-9][0-9]*)$")
             self.assertIn("blank is not zero", schema["properties"][field]["description"])
+
+
+class DuplicateIdentifierTests(unittest.TestCase):
+    def test_duplicate_identifier_is_reported_with_synthetic_rows(self):
+        rows = [
+            {"record_id": "SYN-001"},
+            {"record_id": "SYN-002"},
+            {"record_id": "SYN-001"},
+            {"record_id": ""},
+        ]
+        with patch.object(validate_dataset, "errors", []):
+            validate_dataset.check_dupes(rows, "record_id", "synthetic/events")
+            self.assertEqual(len(validate_dataset.errors), 1)
+            self.assertIn("duplicate record_id='SYN-001'", validate_dataset.errors[0])
+
+    def test_duplicate_source_identifier_across_tables_is_reported(self):
+        shared_seen = {}
+        first_rows = [{"source_id": "SYN-SRC-001"}]
+        second_rows = [{"source_id": "SYN-SRC-001"}]
+        with patch.object(validate_dataset, "errors", []):
+            validate_dataset.check_dupes(first_rows, "source_id", "synthetic/phase-a", shared_seen)
+            validate_dataset.check_dupes(second_rows, "source_id", "synthetic/phase-b", shared_seen)
+            self.assertEqual(len(validate_dataset.errors), 1)
+            self.assertIn("GLOBAL: duplicate source_id='SYN-SRC-001'", validate_dataset.errors[0])
+
+    def test_blank_identifiers_are_not_treated_as_duplicates(self):
+        rows = [{"record_id": ""}, {"record_id": "  "}, {"record_id": ""}]
+        with patch.object(validate_dataset, "errors", []):
+            validate_dataset.check_dupes(rows, "record_id", "synthetic/events")
+            self.assertEqual(validate_dataset.errors, [])
 
 
 if __name__ == "__main__":
