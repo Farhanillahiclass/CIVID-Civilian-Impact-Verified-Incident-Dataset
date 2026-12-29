@@ -24,11 +24,11 @@ independently verified.
 
 ## Purpose
 
-CIVID collects verifiable, citable data on civilian-impacting events in active conflict
-zones — casualties, displacement, health-system disruption, infrastructure damage — from
-authoritative humanitarian sources only. Every record traces back to a named source with
-a URL and citation text. Nothing is invented, estimated silently, or presented as more
-certain than the source allows.
+CIVID aims to organize source-backed information about civilian impact in conflict-affected
+settings, including displacement, health-system disruption, and infrastructure/service
+impacts. The current repository is still being audited: source links, citations, verification
+labels, and record relationships must be checked before individual rows are relied upon.
+Missing or uncertain information must remain explicit rather than being inferred.
 
 ## What's included
 
@@ -98,7 +98,7 @@ CIVID/
 │   ├── phase4_additional/            # scaffolding (headers only, no data yet)
 │   └── staging/                      # pending_review.csv + rejected.csv (human-review queue)
 ├── schema/                          # JSON Schemas: events, persons, sources, media, entities, roles, famous_victims
-├── docs/                            # Quality rules & policies (dedup, normalization, reliability, entity resolution, role hierarchy, ambiguity, usage, famous-victims, infographic, daily script)
+├── docs/                            # Policies, automation workflow, development status, and working data dictionary
 ├── scripts/
 │   ├── validate_dataset.py          # Integrity + controlled-vocab checks (stdlib)
 │   ├── renumber_records.py          # Sequential record_id/famous_id, legacy preserved (stdlib)
@@ -108,7 +108,7 @@ CIVID/
 ├── notebooks/                       # phase1_analysis, phase2_analysis, master_dashboard, iran_leaders_photos
 ├── LICENSE                          # MIT (code only)
 ├── DATA_LICENSE.md                  # Data terms & usage disclaimer
-├── data_dictionary.md
+├── data_dictionary.md                # Existing column reference; still subject to schema audit
 ├── CHANGELOG_renumber.md            # Record of each sequential renumbering run
 └── README.md
 ```
@@ -130,6 +130,13 @@ CIVID/
 Row primary keys (`record_id`/`famous_id`) are renumbered to a gap-free `1..N` sequence per
 table via `scripts/renumber_records.py`; the original id is preserved in `legacy_record_id`,
 and `event_id` stays stable as the cross-table link.
+
+## Development documents
+
+- [Development status](docs/DEVELOPMENT_STATUS.md)
+- [Human review and safe publishing workflow](docs/approval_autopush_workflow.md)
+- [Working data dictionary and interpretation rules](docs/data_dictionary.md)
+- [Modernization plan](docs/modernization_plan.md)
 
 ## Quality tooling
 
