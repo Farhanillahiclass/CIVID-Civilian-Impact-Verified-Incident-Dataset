@@ -1,10 +1,12 @@
 """Unit tests for CSV header handling in the CIVID validator."""
 
+import json
 import os
 import tempfile
 import unittest
+from pathlib import Path
 
-from scripts.validate_dataset import load_headers
+from scripts.validate_dataset import EVENTS_HEADER, load_headers
 
 
 class LoadHeadersTests(unittest.TestCase):
@@ -28,6 +30,26 @@ class LoadHeadersTests(unittest.TestCase):
             path = os.path.join(directory, "missing.csv")
 
             self.assertEqual(load_headers(path), set())
+
+
+class EventSchemaContractTests(unittest.TestCase):
+    def test_event_schema_required_fields_match_validator_header(self):
+        root = Path(__file__).resolve().parents[1]
+        schema_path = root / "schema" / "events_csv_row.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(set(schema["required"]), set(EVENTS_HEADER))
+        self.assertEqual(len(schema["required"]), 18)
+        self.assertTrue(schema["additionalProperties"] is False)
+
+    def test_unknown_numeric_values_allow_blank_but_not_zero_substitution(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads(
+            (root / "schema" / "events_csv_row.schema.json").read_text(encoding="utf-8")
+        )
+        for field in ("fatalities", "injuries", "missing", "arrests", "detention"):
+            self.assertEqual(schema["properties"][field]["pattern"], "^$|^(0|[1-9][0-9]*)$")
+            self.assertIn("blank is not zero", schema["properties"][field]["description"])
 
 
 if __name__ == "__main__":
