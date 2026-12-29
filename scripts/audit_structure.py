@@ -142,6 +142,10 @@ def audit_dataset(
             report["required"] and report["status"] == "missing"
             for report in file_reports
         ),
+        "empty_required_files": sum(
+            report["required"] and report["status"] == "empty_file"
+            for report in file_reports
+        ),
         "unreadable_files": sum(report["status"] == "unreadable" for report in file_reports),
         "invalid_headers": sum(report["status"] == "invalid_header" for report in file_reports),
         "malformed_rows": sum(report["malformed_rows"] for report in file_reports),
@@ -151,6 +155,7 @@ def audit_dataset(
     }
     summary["structural_issues"] = (
         summary["missing_required_files"]
+        + summary["empty_required_files"]
         + summary["unreadable_files"]
         + summary["invalid_headers"]
         + summary["malformed_rows"]
@@ -174,6 +179,7 @@ def render_text(report: dict) -> str:
         f"Phases: {summary['phase_count']}",
         f"Files checked: {summary['files_checked']}",
         f"Missing required files: {summary['missing_required_files']}",
+        f"Empty required files: {summary['empty_required_files']}",
         f"Unreadable files: {summary['unreadable_files']}",
         f"Invalid headers: {summary['invalid_headers']}",
         f"Malformed rows: {summary['malformed_rows']}",
