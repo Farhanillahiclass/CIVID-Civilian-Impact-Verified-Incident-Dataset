@@ -1,11 +1,26 @@
 # CIVID — Civilian Impact Verified Incident Dataset
 
+> **Project status: UNDER ACTIVE DEVELOPMENT**
+>
+> CIVID is an evolving humanitarian research and data-quality project. Its schemas,
+> validation rules, source-review workflow, analytics, dashboards, and automation are
+> being audited and improved. It is **not yet a finalized or fully validated release**.
+> Data and generated outputs must be checked against their cited sources and review
+> status before research or publication use. Automated collection creates review
+> candidates only; it does not independently verify claims or promote records.
+>
+> **Development branch:** `automation/quality-modernization`  
+> **Default branch:** `master` (kept separate from ongoing modernization work)
+
+
 **Author / Maintainer:** Muhammad Farhan
 **License:** code MIT (© Muhammad Farhan); underlying data per publisher — see `DATA_LICENSE.md`.
 
-A clean, source-verified, multi-country conflict impact dataset built for research,
-analytics, and machine learning use — with strict citation, provenance, and ethics
-requirements on every record.
+An in-development, evidence-oriented humanitarian civilian-impact research platform.
+It is being modernized for transparent source provenance, careful human review,
+reproducible data quality checks, and responsible research outputs. The dataset and
+automation are still under review; do not treat every existing row or aggregate as
+independently verified.
 
 ## Purpose
 
