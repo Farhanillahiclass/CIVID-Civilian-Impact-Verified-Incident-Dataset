@@ -119,6 +119,12 @@ Row primary keys (`record_id`/`famous_id`) are renumbered to a gap-free `1..N` s
 table via `scripts/renumber_records.py`; the original id is preserved in `legacy_record_id`,
 and `event_id` stays stable as the cross-table link.
 
+## Schema and data-quality documentation
+
+- [Schema/CSV alignment audit](docs/SCHEMA_CSV_ALIGNMENT_AUDIT.md) — current contract gaps and safe next steps.
+- [CSV field reference](docs/CSV_FIELD_REFERENCE.md) — audited field/header reference (where available on the development branch).
+- [Development status](docs/DEVELOPMENT_STATUS.md) — project status, audit caveats, and contribution workflow.
+
 ## Quality tooling
 
 ```bash
