@@ -119,13 +119,15 @@ def audit_dataset(
 
     consistency = {}
     for filename, phase_headers in headers_by_table.items():
-        distinct = {tuple(header) for header in phase_headers.values()}
+        ordered_headers = list(phase_headers.values())
+        reference_header = tuple(ordered_headers[0]) if ordered_headers else ()
+        mismatch_count = sum(
+            tuple(header) != reference_header for header in ordered_headers[1:]
+        )
         consistency[filename] = {
             "comparable_phase_count": len(phase_headers),
-            "consistent": len(distinct) <= 1,
-            "mismatch_phase_count": (
-                0 if len(distinct) <= 1 else len(phase_headers)
-            ),
+            "consistent": mismatch_count == 0,
+            "mismatch_phase_count": mismatch_count,
         }
 
     file_reports = [
