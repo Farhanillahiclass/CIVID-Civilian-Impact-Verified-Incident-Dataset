@@ -16,6 +16,7 @@ import csv
 import os
 import re
 import sys
+from datetime import datetime
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(REPO, "data")
@@ -80,10 +81,18 @@ def main() -> int:
     # source_id must be globally unique.
     global_source_ids: dict[str, str] = {}
 
+    if not os.path.isdir(DATA):
+        errors.append("data/ directory is missing.")
+
     for phase in PHASES:
         pdir = os.path.join(DATA, phase)
         if not os.path.isdir(pdir):
+            errors.append(f"Required phase directory is missing: data/{phase}/")
             continue
+        for required_file in ("events.csv", "sources.csv", "persons.csv"):
+            required_path = os.path.join(pdir, required_file)
+            if not os.path.isfile(required_path):
+                errors.append(f"Required file is missing: data/{phase}/{required_file}")
         events = load(os.path.join(pdir, "events.csv"))
         persons = load(os.path.join(pdir, "persons.csv"))
         sources = load(os.path.join(pdir, "sources.csv"))
@@ -127,8 +136,13 @@ def main() -> int:
             if cf and cf not in CONF_ENUM:
                 errors.append(f"{lbl}: invalid confidence_level '{cf}'.")
             d = (e.get("event_date") or "").strip()
-            if d and not DATE_RE.match(d):
-                errors.append(f"{lbl}: event_date '{d}' not YYYY-MM-DD.")
+            if d:
+                try:
+                    if not DATE_RE.match(d):
+                        raise ValueError
+                    datetime.strptime(d, "%Y-%m-%d")
+                except ValueError:
+                    errors.append(f"{lbl}: event_date '{d}' is not a valid YYYY-MM-DD date.")
             for nf in ("fatalities", "injuries", "missing"):
                 v = (e.get(nf) or "").strip()
                 if v and not v.isdigit():

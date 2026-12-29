@@ -1,96 +1,89 @@
 #!/usr/bin/env python3
-"""CIVID GitHub auto-push (guarded).
+"""CIVID safe branch publisher.
 
-After an approval step, run this to:
-   1. re-validate the dataset (abort if any ERROR),
-   2. renumber (idempotent),
-   3. rebuild exports + news intelligence + HTML dashboard + infographics,
-   4. stage changes (including output/), write a changelog entry, and
-   5. push to origin/master  --  BUT only if there are approved, non-empty changes.
+Builds derived artefacts after validation. Publishing is restricted to the
+current non-default feature branch and to generated output directories.
+Source datasets and review queues are never staged by this script.
 
-SAFETY:
-  - Never pushes if validation has errors.
-  - Never pushes unreviewed/unverified rows: rows with verification_status=unverified
-    are NOT auto-committed unless they are already inside an approved staging flow.
-  - Dry-run by default. Use --push to actually commit & push.
-
-Run:
-  python scripts/github_autopush.py            # dry-run (report only)
-  python scripts/github_autopush.py --push     # commit + push after approval
+Usage:
+  python scripts/github_autopush.py          # validate/build/report only
+  python scripts/github_autopush.py --push   # commit generated artefacts to current feature branch
 """
 from __future__ import annotations
+
 import subprocess
 import sys
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+GIT = "git"
+ALLOWED_PATHS = ("exports/", "output/")
 
 
-def run(cmd, check=True):
-    p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
-    if check and p.returncode != 0:
-        print(f"[ERR] {' '.join(cmd)} -> {p.stderr.strip()}")
-        raise SystemExit(1)
-    return p
+def run(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess:
+    result = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
+    if check and result.returncode:
+        print(f"[ERROR] {' '.join(cmd)}\n{result.stderr.strip()}")
+        raise SystemExit(result.returncode)
+    return result
 
 
-def find_git() -> str:
-    for candidate in ["git", str(Path("C:/Program Files/Git/cmd/git.exe"))]:
-        try:
-            p = subprocess.run([candidate, "--version"], capture_output=True, text=True)
-            if p.returncode == 0:
-                return candidate
-        except FileNotFoundError:
-            continue
-    return "git"
+def main() -> int:
+    publish = "--push" in sys.argv
+    branch_result = run([GIT, "branch", "--show-current"])
+    current_branch = branch_result.stdout.strip()
+    if not current_branch:
+        print("[ABORT] Detached HEAD; checkout a feature branch first.")
+        return 1
+    if current_branch in {"main", "master"}:
+        print(f"[ABORT] Refusing to publish from protected default branch '{current_branch}'.")
+        return 1
 
+    print(f"=== CIVID safe publisher ({current_branch}) ===")
+    validation = run([sys.executable, "scripts/validate_dataset.py"], check=False)
+    print(validation.stdout.strip())
+    if validation.returncode:
+        print("[ABORT] Validation failed. No build or publish was attempted.")
+        return 1
 
-def main():
-    do_push = "--push" in sys.argv
+    # Derived outputs only. Never renumber or rewrite source datasets.
+    for script in (
+        "scripts/generate_news_intelligence.py",
+        "scripts/build_exports.py",
+        "scripts/generate_html_dashboard.py",
+    ):
+        run([sys.executable, script])
+
+    status = run([GIT, "status", "--short"]).stdout.strip()
+    if not status:
+        print("[OK] No working-tree changes.")
+        return 0
+    print("[INFO] Working-tree changes (review all before publishing):")
+    print(status)
+
+    if not publish:
+        print("[DRY RUN] Nothing was staged or committed. Use --push only on a reviewed feature branch.")
+        return 0
+
+    # Explicit allowlist: source CSVs, staging, scripts, docs and unrelated files
+    # cannot be swept into an automated commit.
+    run([GIT, "add", "--", "exports/", "output/"])
+    staged = run([GIT, "diff", "--cached", "--name-only"]).stdout.splitlines()
+    if not staged:
+        print("[OK] No generated export/output changes to commit.")
+        return 0
+    if any(not path.startswith(ALLOWED_PATHS) for path in staged):
+        print("[ABORT] Staged path escaped the generated-output allowlist.")
+        return 1
+
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    GIT = find_git()
-
-    print("=== CIVID auto-push (guarded) ===")
-    # 1. validate
-    v = run([sys.executable, "scripts/validate_dataset.py"], check=False)
-    if v.returncode != 0:
-        print("[ABORT] Validation failed — not pushing. Fix errors first.")
-        raise SystemExit(1)
-    print("[ok] validation clean")
-
-    # 2-5. regenerate outputs
-    run([sys.executable, "scripts/renumber_records.py"])
-    run([sys.executable, "scripts/generate_news_intelligence.py"])
-    run([sys.executable, "scripts/build_exports.py"])
-    run([sys.executable, "scripts/generate_html_dashboard.py"])
-    run([sys.executable, "scripts/infographic.py"])
-
-    # 6. see what changed
-    st = run([GIT, "status", "--porcelain"]).stdout.strip()
-    if not st:
-        print("[ok] No changes to push.")
-        return
-    changed = [line.split()[1] for line in st.splitlines() if len(line.split()) > 1]
-    print(f"[info] {len(changed)} file(s) changed.")
-
-    # changelog
-    cl = REPO / "CHANGELOG_autopush.md"
-    with open(cl, "a", encoding="utf-8") as f:
-        f.write(f"\n## {stamp}\n- auto-push run; files: {', '.join(changed[:40])}\n")
-    changed.append("CHANGELOG_autopush.md")
-
-    if not do_push:
-        print("[dry-run] Would commit & push the above. Re-run with --push to apply.")
-        return
-
-    run([GIT, "add", "-A"])
-    msg = f"auto: CIVID dataset update {stamp} ({len(changed)} files)"
-    run([GIT, "commit", "-m", msg])
-    run([GIT, "push", "origin", "master"])
-    print(f"[ok] Pushed: {msg}")
+    run([GIT, "commit", "-m", f"build: refresh derived CIVID outputs ({stamp})"])
+    run([GIT, "push", "origin", current_branch])
+    print(f"[OK] Pushed generated outputs to feature branch '{current_branch}'.")
+    print("[NEXT] Open a pull request and obtain human review before merging.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

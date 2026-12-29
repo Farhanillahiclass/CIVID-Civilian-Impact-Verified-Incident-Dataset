@@ -50,7 +50,7 @@ def main():
     for phase in PHASES:
         pdir = os.path.join(DATA, phase)
         if not os.path.isdir(pdir):
-            continue
+            raise SystemExit(f"[ERROR] Required phase directory is missing: {pdir}")
         events = load(os.path.join(pdir, "events.csv"))
         persons = load(os.path.join(pdir, "persons.csv"))
         sources = load(os.path.join(pdir, "sources.csv"))
@@ -65,17 +65,15 @@ def main():
         verified_persons = [p for p in persons if p.get("verification_status") == "verified"]
         total_killed = sum(to_int(e.get("fatalities")) for e in verified_events)
         children_killed = sum(1 for p in verified_persons if p.get("child_flag") in (True, "true"))
-        women_killed = 0  # not derivable without per-victim fatality link; left 0 intentionally
         doctors = sum(1 for p in verified_persons if p.get("doctor_flag") in (True, "true"))
         journalists = sum(1 for p in verified_persons if p.get("journalist_flag") in (True, "true"))
         commanders = sum(1 for p in verified_persons if p.get("commander_flag") in (True, "true"))
         arrests = sum(to_int(e.get("arrests")) for e in verified_events) + sum(to_int(p.get("arrests")) for p in verified_persons)
         detentions = sum(to_int(e.get("detention")) for e in verified_events) + sum(to_int(p.get("detention")) for p in verified_persons)
 
-        # Auto-metric rows are COMPUTED aggregates (sums/counts derived from the
-        # verified events/persons already in the dataset). They are verified by
-        # construction, not by an external source, so we label them accordingly
-        # rather than leaving them as unverified placeholders.
+        # Auto-metric rows are derived summaries, not independently verified
+        # incident facts. Keep them explicitly estimated and identify the
+        # aggregation method; do not present the calculation as source verification.
         src_ids = sorted({ (e.get("source_id") or "").strip() for e in verified_events if e.get("source_id") })
         verified_by = "|".join(src_ids) if src_ids else "CIVID-aggregation"
 
@@ -84,8 +82,6 @@ def main():
              "Sum of fatalities across verified events in this phase.", "high"),
             ("children_killed", children_killed, "persons", "child impact",
              "Count of verified person rows flagged child_flag (proxy for children in records).", "medium"),
-            ("women_killed", women_killed, "persons", "casualties",
-             "Not derivable without per-victim fatality link; 0 until modeled.", "low"),
             ("doctors_killed", doctors, "persons", "medical workers",
              "Count of verified person rows flagged doctor_flag.", "medium"),
             ("journalists_killed", journalists, "persons", "leaders",
@@ -116,10 +112,10 @@ def main():
                 "news_source_url": "",
                 "news_date": "",
                 "news_category": cat,
-                "source_id": (src_ids[0] if src_ids else ""),
+                "source_id": "",
                 "citation_text": note,
-                "verified_by": verified_by,
-                "verification_status": "verified",
+                "verified_by": "CIVID automated aggregation (not independent source verification)",
+                "verification_status": "estimated",
                 "confidence_level": conf,
                 "notes": note + " [Auto-computed aggregate from verified events/persons; CIVID-aggregation when no single source applies.]",
             })
