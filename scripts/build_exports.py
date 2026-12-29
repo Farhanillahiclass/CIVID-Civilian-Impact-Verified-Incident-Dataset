@@ -68,7 +68,11 @@ def main():
     for phase in PHASES:
         pdir = os.path.join(DATA, phase)
         if not os.path.isdir(pdir):
-            continue
+            raise SystemExit(f"[ERROR] Required phase directory is missing: {pdir}")
+        for required_file in ("events.csv", "persons.csv", "sources.csv"):
+            required_path = os.path.join(pdir, required_file)
+            if not os.path.isfile(required_path):
+                raise SystemExit(f"[ERROR] Required phase file is missing: {required_path}")
         events = load(os.path.join(pdir, "events.csv"))
         persons = load(os.path.join(pdir, "persons.csv"))
         sources = load(os.path.join(pdir, "sources.csv"))
