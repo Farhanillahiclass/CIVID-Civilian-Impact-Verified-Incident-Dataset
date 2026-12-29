@@ -5,17 +5,18 @@
 **Author / Maintainer:** Muhammad Farhan
 **License:** code MIT (© Muhammad Farhan); underlying data per publisher — see `DATA_LICENSE.md`.
 
-A clean, source-verified, multi-country conflict impact dataset built for research,
-analytics, and machine learning use — with strict citation, provenance, and ethics
-requirements on every record.
+CIVID is an evolving, evidence-oriented humanitarian research dataset and tooling
+project. It is being developed to organize source-linked reporting, support transparent
+human review, and enable carefully qualified aggregate research. Its records and outputs
+must be interpreted according to their source, verification status, coverage, and limitations.
 
 ## Purpose
 
-CIVID collects verifiable, citable data on civilian-impacting events in active conflict
-zones — casualties, displacement, health-system disruption, infrastructure damage — from
-authoritative humanitarian sources only. Every record traces back to a named source with
-a URL and citation text. Nothing is invented, estimated silently, or presented as more
-certain than the source allows.
+CIVID is intended to organize source-linked reporting about civilian impacts, including
+displacement, humanitarian needs, and disruption to essential services. Source discovery
+and data entry do not constitute independent verification. Each record must be assessed
+against its cited source and review status; estimates and aggregates must remain clearly
+identified as source-reported or derived, never silently treated as incident-level facts.
 
 ## What's included
 
