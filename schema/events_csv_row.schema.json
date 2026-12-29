@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CIVID Event CSV Row",
+  "description": "Table-specific structural contract for the observed 18-column events.csv header across all four phase directories. This schema validates CSV string values, not factual accuracy or verification status.",
+  "type": "object",
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "legacy_record_id": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "phase": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "country": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "conflict_name": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "event_id": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "event_date": {
+      "type": "string",
+      "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "YYYY-MM-DD or blank when unavailable."
+    },
+    "location": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "location_type": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "source_id": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "fatalities": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank must never be interpreted as zero."
+    },
+    "injuries": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank must never be interpreted as zero."
+    },
+    "missing": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank must never be interpreted as zero."
+    },
+    "arrests": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank must never be interpreted as zero."
+    },
+    "detention": {
+      "type": "string",
+      "pattern": "^$|^(0|[1-9][0-9]*)$",
+      "description": "Non-negative integer text or blank when unknown; blank must never be interpreted as zero."
+    },
+    "verification_status": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "confidence_level": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    },
+    "notes": {
+      "type": "string",
+      "description": "CSV text field; an empty string represents an unrecorded or unavailable value."
+    }
+  },
+  "required": [
+    "record_id",
+    "legacy_record_id",
+    "phase",
+    "country",
+    "conflict_name",
+    "event_id",
+    "event_date",
+    "location",
+    "location_type",
+    "source_id",
+    "fatalities",
+    "injuries",
+    "missing",
+    "arrests",
+    "detention",
+    "verification_status",
+    "confidence_level",
+    "notes"
+  ],
+  "additionalProperties": false
+}
