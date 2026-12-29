@@ -29,6 +29,7 @@ Safety rules:
 - Runs validation before generating derived outputs.
 - Does not run record renumbering.
 - Stages only `exports/` and `output/`; it never uses `git add -A`.
+- Refuses to continue if the Git index already contains staged files, preventing unrelated staged work from being included.
 - Never stages source datasets, staging queues, scripts, documentation or unrelated files.
 - A push is not a merge. Open a pull request and require human review before merging.
 
