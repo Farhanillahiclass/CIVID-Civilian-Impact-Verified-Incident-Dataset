@@ -62,13 +62,15 @@ class DatasetAuditTests(unittest.TestCase):
             (root / "phase_b" / "events.csv").write_text(
                 "id,event,extra\n", encoding="utf-8"
             )
+            (root / "phase_a" / "sources.csv").write_text("", encoding="utf-8")
 
             report = audit_dataset(
                 root,
                 phases=("phase_a", "phase_b"),
                 tables={"events.csv": True, "sources.csv": True},
             )
-            self.assertEqual(report["summary"]["missing_required_files"], 2)
+            self.assertEqual(report["summary"]["missing_required_files"], 1)
+            self.assertEqual(report["summary"]["empty_required_files"], 1)
             self.assertEqual(report["summary"]["header_mismatch_tables"], 1)
             self.assertEqual(report["summary"]["structural_issues"], 3)
             self.assertFalse(report["header_consistency"]["events.csv"]["consistent"])
