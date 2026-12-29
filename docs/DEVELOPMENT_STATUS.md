@@ -6,13 +6,14 @@ Last reviewed: 2026-12-29
 
 ## Current priorities
 
-1. Reconcile README descriptions with the actual CSV files and JSON schemas.
-2. Document exact table headers, field meanings, allowed values, and null semantics.
-3. Separate source-reported claims, human-reviewed records, and computed outputs.
-4. Improve structural validation and add isolated tests for validation and export logic.
-5. Keep automated source discovery limited to a staging/review queue.
-6. Make generated exports and dashboard outputs reproducible without modifying source records.
-7. Review privacy, licensing, and public-release implications before publishing any sensitive material.
+1. Continue reconciling README descriptions with actual CSV files and JSON schemas.
+2. Complete header and field audits for optional tables in every phase.
+3. Define dedicated schemas for canonical event, person, source, and entity tables.
+4. Add isolated tests for validation and export logic, including empty/header-only CSV files.
+5. Separate source-reported claims, human-reviewed records, and computed outputs.
+6. Keep automated source discovery limited to a staging/review queue.
+7. Make generated exports and dashboard outputs reproducible without modifying source records.
+8. Review privacy, licensing, and public-release implications before publishing any sensitive material.
 
 ## Safety and data-integrity rules
 
@@ -32,6 +33,15 @@ Last reviewed: 2026-12-29
 - Generated files must be reviewed before publication.
 - Never automatically promote candidate factual records.
 - If a change affects factual records, privacy, licensing, or public-release policy, stop and request human review.
+
+## Latest structural audit (2026-12-29)
+
+- Confirmed that the `events.csv` header is consistent across all four phase directories.
+- Confirmed the `entities.csv` header is consistent across all four phase directories.
+- Checked the `sources.csv` and `persons.csv` headers in Phase 1 and Phase 4; their remaining phase headers still need explicit comparison.
+- Added [CSV Field Reference](CSV_FIELD_REFERENCE.md) to document the inspected fields and schema-alignment limitations.
+- Updated the validator so required event/source headers are checked even when a CSV contains only a header row and no data rows.
+- These are structural checks only; no factual row-level verification or full pipeline test is claimed.
 
 ## Verification status
 
