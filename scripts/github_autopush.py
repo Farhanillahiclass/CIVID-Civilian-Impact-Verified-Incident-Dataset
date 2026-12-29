@@ -66,6 +66,13 @@ def main() -> int:
         print("[DRY RUN] Nothing was staged or committed. Use --push only on a reviewed feature branch.")
         return 0
 
+    # Never absorb files that the user had already staged for another purpose.
+    staged_before = run([GIT, "diff", "--cached", "--name-only"]).stdout.splitlines()
+    if staged_before:
+        print("[ABORT] Git index already contains staged files. Commit or unstage them manually first.")
+        print("\\n".join(staged_before))
+        return 1
+
     # Explicit allowlist: source CSVs, staging, scripts, docs and unrelated files
     # cannot be swept into an automated commit.
     run([GIT, "add", "--", "exports/", "output/"])
