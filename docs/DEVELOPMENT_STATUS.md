@@ -7,6 +7,7 @@ CIVID is a humanitarian research and data-quality project. It is not an official
 ## Current development focus
 
 - Improve structural validation for phase tables and supporting CSV files.
+- Keep dedicated table schemas aligned with observed CSV headers, including empty/header-only files.
 - Keep source discovery separate from factual verification.
 - Require documented human review before a candidate is promoted into a verified dataset.
 - Preserve unknown values as unknown; do not silently convert missing values to zero.
@@ -30,11 +31,19 @@ The repository contains person-level tables and references to named individuals.
 
 The existing schema and CSV validation rules also need continued alignment. A successful structural validator run would establish only that selected file and field checks passed; it would not independently verify the underlying claims.
 
+## Latest schema and validator work
+
+- CSV headers for core and supporting tables were inspected across all four phase directories.
+- Added `schema/events_csv_row.schema.json` for the observed 18-column event CSV contract.
+- Updated `scripts/validate_dataset.py` so event and source headers are checked even when a table has no data rows; the event header list now matches the observed contract.
+- Added synthetic tests in `tests/test_event_header_contract.py`; they have not yet been executed.
+- No source CSV rows were changed and no factual claims were promoted.
+
 ## Verification status
 
 - GitHub branch and pull-request state: checked on 2026-12-29.
-- Source-data rows: not re-audited as part of this documentation change.
-- Local automated tests: not run in this environment.
+- Source-data rows: not re-audited; this work inspected CSV headers only.
+- Local automated tests: not run in this environment; synthetic tests were added but remain unexecuted.
 - No source CSV records were changed by this update.
 - No candidate records were promoted and no pull request was merged by this update.
 
