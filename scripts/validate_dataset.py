@@ -26,14 +26,27 @@ VS_ENUM = {"verified", "estimated", "unverified", "disputed"}
 CONF_ENUM = {"high", "medium", "low"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-EVENTS_HEADER = ["record_id", "phase", "country", "conflict_name", "event_id", "event_date",
-                 "location", "location_type", "source_id", "fatalities", "injuries", "missing",
-                 "verification_status", "confidence_level", "notes"]
+EVENTS_HEADER = ["record_id", "legacy_record_id", "phase", "country", "conflict_name", "event_id",
+                 "event_date", "location", "location_type", "source_id", "fatalities", "injuries",
+                 "missing", "arrests", "detention", "verification_status", "confidence_level", "notes"]
 SOURCES_HEADER = ["source_id", "source_name", "source_url", "source_type", "source_date",
                   "citation_text", "reliability_score"]
 
 errors: list[str] = []
 warnings: list[str] = []
+
+
+def read_header(path: str) -> list[str] | None:
+    """Return a CSV header even when the table has no data rows."""
+    if not os.path.isfile(path):
+        return None
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        return next(csv.reader(fh), [])
+
+
+def missing_headers(headers: list[str] | None, required: list[str]) -> set[str]:
+    """Return missing required columns; a missing file is handled by the caller."""
+    return set(required) - set(headers or [])
 
 
 def load(path: str) -> list[dict]:
@@ -101,11 +114,15 @@ def main() -> int:
         news = load(os.path.join(pdir, "news_intelligence.csv"))
         dmeta = load(os.path.join(pdir, "dashboard_metadata.csv"))
 
-        # header checks (required columns present; order-tolerant)
-        if events and not set(EVENTS_HEADER).issubset(events[0].keys()):
-            errors.append(f"{phase}/events.csv missing columns: {set(EVENTS_HEADER) - set(events[0].keys())}")
-        if sources and not set(SOURCES_HEADER).issubset(sources[0].keys()):
-            errors.append(f"{phase}/sources.csv missing columns: {set(SOURCES_HEADER) - set(sources[0].keys())}")
+        # Header checks run even for header-only tables (order-tolerant).
+        event_header = read_header(os.path.join(pdir, "events.csv"))
+        event_missing = missing_headers(event_header, EVENTS_HEADER)
+        if event_header is not None and event_missing:
+            errors.append(f"{phase}/events.csv missing columns: {sorted(event_missing)}")
+        source_header = read_header(os.path.join(pdir, "sources.csv"))
+        source_missing = missing_headers(source_header, SOURCES_HEADER)
+        if source_header is not None and source_missing:
+            errors.append(f"{phase}/sources.csv missing columns: {sorted(source_missing)}")
 
         # duplicates
         check_dupes(events, "event_id", f"{phase}/events")  # unique per phase
