@@ -1,0 +1,90 @@
+# CIVID CSV Field Reference
+
+**Status: working audit document — UNDER ACTIVE DEVELOPMENT**
+
+This document records the CSV headers checked during the repository audit. It describes table structure only; it does not verify the factual accuracy of any row.
+
+## Phase table layout
+
+The repository currently organizes phase data under:
+
+- `data/phase1_palestine/`
+- `data/phase2_sudan/`
+- `data/phase3_iran/`
+- `data/phase4_additional/`
+
+The four phase directories contain the core files `events.csv`, `persons.csv`, and `sources.csv`. They also contain supporting tables such as `entities.csv`, `media.csv`, `famous_victims.csv`, `news_intelligence.csv`, and `dashboard_metadata.csv`. Phase 2 additionally contains `phase2_new_events.csv` and `phase2_new_sources.csv`; these are not assumed to be canonical tables until their import/review workflow is documented.
+
+## Audited core headers
+
+### `events.csv`
+
+The first-line header was checked in all four phase directories and was consistent:
+
+```text
+record_id,legacy_record_id,phase,country,conflict_name,event_id,event_date,location,location_type,source_id,fatalities,injuries,missing,arrests,detention,verification_status,confidence_level,notes
+```
+
+Field groups:
+
+- Identity/linkage: `record_id`, `legacy_record_id`, `phase`, `event_id`
+- Context: `country`, `conflict_name`, `event_date`, `location`, `location_type`
+- Provenance: `source_id`
+- Reported impact fields: `fatalities`, `injuries`, `missing`, `arrests`, `detention`
+- Evidence qualification: `verification_status`, `confidence_level`, `notes`
+
+Counts are source-reported values, not automatically deduplicated totals. Blank values must not be interpreted as zero. A row-level event record and a cumulative/reporting-period aggregate may overlap.
+
+### `sources.csv`
+
+Header checked in Phase 1 and Phase 4:
+
+```text
+source_id,source_name,source_url,source_type,source_date,citation_text,reliability_score
+```
+
+This table is the source catalogue referenced by `source_id`. Keep the original publisher and URL intact. A reliability score is a project assessment and must not be presented as the publisher's own rating.
+
+### `persons.csv`
+
+Header checked in Phase 1 and Phase 4:
+
+```text
+record_id,legacy_record_id,event_id,victim_name,victim_alias,victim_age,victim_age_group,victim_gender,victim_role,occupation,doctor_flag,nurse_flag,medic_flag,teacher_flag,journalist_flag,student_flag,child_flag,adult_flag,civilian_flag,combatant_flag,leader_flag,commander_flag,organization_affiliation,arrests,detention,image_available,image_url,image_source,image_license,image_caption,media_warning,verification_status,notes,is_famous,fame_reason,summary_brief,death_context,verified_by,news_headline,news_summary,news_source_url,news_date,news_category
+```
+
+This table contains person-level and potentially identifying fields. Treat it as sensitive research data: do not reproduce names, ages, images, affiliations, or individual case details in public summaries unless a documented purpose, source basis, privacy review, and publication decision support doing so. The existence of a field does not mean it should be populated or publicly exported.
+
+### `entities.csv`
+
+Header checked in all four phase directories:
+
+```text
+entity_id,phase,entity_name,entity_type,aka,role_category,country,organization_type,related_event_id,source_id,verification_status,confidence_level,notes
+```
+
+Entity records require their own scope and publication review. Do not infer that an entity is responsible for an event merely because it is linked in a row; preserve the source's exact attribution and qualification.
+
+## Schema alignment findings
+
+The repository contains multiple JSON schemas, including `civid_schema.json`, `persons_schema.json`, `sources_schema.json`, and `entities_schema.json`.
+
+- `events.csv` has event-specific columns such as `fatalities`, `injuries`, `missing`, `arrests`, and `detention`.
+- `persons.csv` has person-level columns and flags.
+- `civid_schema.json` currently combines event-level and person-level properties, including fields not present in the raw `events.csv` header. It should not be treated as an exact validator for the raw event CSV until a dedicated event schema is defined and tested.
+- The validator's current hard-coded event/source header requirements are only a partial structural check. They do not establish complete JSON-schema compliance.
+- Additional phase-specific tables need their headers and relationships audited before the data dictionary can be considered complete.
+
+## Evidence and null semantics
+
+- `verified`, `estimated`, `unverified`, and `disputed` are distinct evidence states; do not collapse them into one category.
+- `confidence_level` is a separate assessment from verification status.
+- Empty or unknown values remain unknown. Do not convert blanks to numeric zero.
+- Derived totals must state their inclusion rules, time scope, overlap handling, and whether they include estimated or disputed records.
+- Automated validation checks structure and consistency; it does not independently verify a factual claim.
+
+## Audit limitations
+
+This is a header-level audit, not a full row-level or source-level audit. It does not certify the values, citations, links, licensing, privacy status, or cross-table integrity of any record. The person-level table review is intentionally limited to schema structure; individual personal details are not reproduced here.
+
+**Next work:** define dedicated schemas for each canonical table, compare all optional-table headers, and add tests for header-only/empty CSV files, missing columns, duplicate keys, invalid dates, and broken references.
