@@ -116,5 +116,26 @@ class DuplicateIdentifierTests(unittest.TestCase):
             self.assertEqual(validate_dataset.errors, [])
 
 
+class ForeignKeyReferenceTests(unittest.TestCase):
+    def test_blank_optional_reference_is_not_reported_missing(self):
+        valid_ids = {"SYN-EVT-001"}
+        self.assertFalse(validate_dataset.reference_is_missing("", valid_ids))
+        self.assertFalse(validate_dataset.reference_is_missing("   ", valid_ids))
+        self.assertFalse(validate_dataset.reference_is_missing(None, valid_ids))
+
+    def test_existing_reference_is_accepted(self):
+        valid_ids = {"SYN-EVT-001", "SYN-EVT-002"}
+        self.assertFalse(validate_dataset.reference_is_missing("SYN-EVT-001", valid_ids))
+
+    def test_unknown_reference_is_reported_missing(self):
+        valid_ids = {"SYN-EVT-001"}
+        self.assertTrue(validate_dataset.reference_is_missing("SYN-EVT-404", valid_ids))
+
+    def test_reference_whitespace_is_normalized(self):
+        valid_ids = {"SYN-EVT-001"}
+        self.assertFalse(validate_dataset.reference_is_missing(" SYN-EVT-001 ", valid_ids))
+        self.assertTrue(validate_dataset.reference_is_missing(" SYN-EVT-404 ", valid_ids))
+
+
 if __name__ == "__main__":
     unittest.main()

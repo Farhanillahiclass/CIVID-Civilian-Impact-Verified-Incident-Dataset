@@ -47,6 +47,8 @@ Last reviewed: 2026-12-29
 - Updated the validator so complete event, source, person, and entity core headers are checked even when a CSV contains only a header row and no data rows.
 - Extended event numeric-field checks to include `arrests` and `detention` as well as fatalities, injuries, and missing.
 - Added isolated unit tests for header-only, empty, and missing CSV files in `tests/test_validate_dataset.py`.
+- Extracted the validator's optional foreign-key missing-reference decision into a small helper used by event, person, media, famous-victim, and news linkage checks; added synthetic tests for blank, present, missing, and whitespace-padded identifiers.
+- The new foreign-key helper tests are authored but have not been executed in this environment.
 - These are structural checks only. The new tests and full pipeline have not been executed in this session.
 
 ## Verification status
