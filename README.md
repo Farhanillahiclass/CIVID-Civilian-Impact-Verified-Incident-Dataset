@@ -32,18 +32,18 @@ certain than the source allows.
 
 ## What's included
 
-| Phase | Country | Status | Events | Leaders (verified) | Sources |
-|---|---|---|---|---|---|
-| 1 | Palestine / Gaza | Active | 34 verified + 8 unverified/pending review | 14 (Hamas/RSF/etc., verified) | OCHA, UNRWA, OHCHR, ACLED, HDX, MoH Gaza, Reuters, AP |
-| 2 | Sudan | Expanded | 18 (verified/estimated) | 2 (RSF commanders, verified) | ICRC, ACLED, UN OCHA Sudan, WHO Sudan, Reuters |
-| 3 | Iran (Iran–Israel Twelve-Day War) | Built from cited sources | 5 (aggregates + verified incidents) | 8 (7 confirmed dead 13 Jun 2025 + Khamenei death-claim) | HRANA, Iran MoH, AP, ACLED, Reuters |
-| 4 | Additional countries | Scaffolding (Yemen Houthi lead held) | 0 | 1 (unverified review item) | see `docs/` phase notes |
+| Phase | Dataset folder | Current audit status |
+|---|---|---|
+| 1 | `phase1_palestine` | Present; records and source links require ongoing validation |
+| 2 | `phase2_sudan` | Present; records and source links require ongoing validation |
+| 3 | `phase3_iran` | Present; aggregate and incident records require careful classification |
+| 4 | `phase4_additional` | Present; currently treated as a review/scaffolding phase |
 
-> **Combined snapshot:** 57 events (all verified, 0 unverified production), 25 leader records, 16 person records, 2 famous-victim rows. The famous-victims section is populated via the human-reviewed pipeline in `docs/famous_victims_policy.md`. Regenerate exports with `python scripts/build_exports.py`.
+> **Counts are intentionally not hard-coded here.** Generate a fresh inventory and quality report from the current repository before quoting event, person, source, or verification totals. A row marked `verified` in the source data is not proof that CIVID independently re-verified the underlying claim.
 
 > **Iranian leadership (Phase 3):** 7 senior figures confirmed killed in the 13 June 2025 Israeli strikes on Tehran (Bagheri, Salami, Hajizadeh, Rashid, Shamkhani, Abbasi, Tehranchi) per ACLED/HRANA. Ali Khamenei (Supreme Leader) is recorded as a **death claim — reported killed, unverified, needs_review=true** — held in the review queue pending a reliable cited source (not asserted as a verified casualty). Portraits are CC BY-SA 4.0 Wikimedia Commons; 14 leader photos are stored locally, 3 Iran portraits (Khamenei, Salami, Rashid) have correct URLs but no local file (network-restricted sandbox — fetch via `scripts/fetch_leader_photos.py`).
 
-**Phase 3 update (18 July 2026):** Phase 3 (Iran–Israel Twelve-Day War, June 2025) is now
+**Historical data note — Phase 3 update (18 July 2026):** Phase 3 (Iran–Israel Twelve-Day War, June 2025) is now
 populated with **cited, verified data** — no fabrication. It includes two aggregate casualty
 figures (Iran MoH: 1,060 killed / 5,800 injured; HRANA: 1,190 killed / 4,475 injured with a
 civilian/military/unconfirmed breakdown), two verified incident rows (the 13 June 2025 Tehran
@@ -53,7 +53,7 @@ military commanders killed (Bagheri, Salami, Hajizadeh, Rashid) recorded in `per
 `confidence_level=medium` (reported-by-source, not independently re-verified). Sources: HRANA,
 Iran Ministry of Health, Associated Press, ACLED.
 
-**Phase 1 update (18 July 2026):** Added Gaza cumulative aggregates (MoH: 67,075 killed as of
+**Historical data note — Phase 1 update (18 July 2026):** Added Gaza cumulative aggregates (MoH: 67,075 killed as of
 3 Oct 2025; 73,231 killed as of 13 Jul 2026), OCHA ceasefire-period aggregates (618 killed /
 1,663 injured by 25 Feb 2026; 31 storm-related deaths including 7 children), and verified
 incident rows (PRCS paramedic killed in Mawasi; 82 killed / 162 injured reporting week). A
@@ -66,12 +66,12 @@ aggregates** plus **verified individual incidents** where sources name them — 
 fabricated victim rows. This is consistent with the no-fabrication principle in
 `docs/usage_disclaimer.md`.
 
-**Phases 3 & 4 are populated only with cited, verified data.** Per the core no-fabrication
+**Historical phase note (recheck before relying on it):** Per the core no-fabrication
 principle, **no event/victim/leader data is added until backed by an authoritative, cited source
 and human-reviewed.** Phase 4 currently holds one unverified Yemen lead (LDR-024) in the review
 queue; it is not asserted as fact. Nothing is invented to "fill" a phase.
 
-**Phase 1 update (14 July 2026):** 8 verified events (EVT-028..035, from OCHA oPt SitRep
+**Historical data note — Phase 1 update (14 July 2026):** 8 verified events (EVT-028..035, from OCHA oPt SitRep
 10 July 2026, UNRWA SitRep #229, and a Security Council Report/OCHA briefing) were merged
 in from the `phase1_new_*.csv` drafts. Their draft `event_id`s (EVT-014..021) collided with
 existing rows and were renumbered to EVT-028..035 to preserve event-ID uniqueness and the
