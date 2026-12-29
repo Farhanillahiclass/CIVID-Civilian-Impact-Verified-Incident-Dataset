@@ -122,7 +122,6 @@ and `event_id` stays stable as the cross-table link.
 ## Schema and data-quality documentation
 
 - [Schema/CSV alignment audit](docs/SCHEMA_CSV_ALIGNMENT_AUDIT.md) — current contract gaps and safe next steps.
-- [CSV field reference](docs/CSV_FIELD_REFERENCE.md) — audited field/header reference (where available on the development branch).
 - [Development status](docs/DEVELOPMENT_STATUS.md) — project status, audit caveats, and contribution workflow.
 
 ## Quality tooling
