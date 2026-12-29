@@ -1,39 +1,46 @@
-# CIVID — Approval Workflow & GitHub Auto-Push
+# CIVID — Human Review & Safe Publishing Workflow
 
-## Approval workflow (human-in-the-loop)
+## Human-in-the-loop data workflow
 
-1. **Extract** new candidate rows via `scripts/daily_update.py` → `data/staging/pending_review.csv`
-   (`verification_status=unverified`, `confidence_level=low`).
-2. **Review** each candidate: open the source URL, confirm the fact, fill `citation_text`,
-   set real `verification_status`/`confidence_level`. Reject unsafe/unverifiable leads to
-   `data/staging/rejected.csv` with a reason.
-3. **Promote** reviewed rows with `scripts/promote_entry.py` (writes a verified row + source).
-4. **Validate + renumber + export** (`validate_dataset.py`, `renumber_records.py`,
-   `build_exports.py`).
-5. **Approve & publish** with `scripts/github_autopush.py --push`.
+1. **Discover** candidate sources with `scripts/daily_update.py`. New candidates belong in
+   `data/staging/pending_review.csv`, not in verified production tables.
+2. **Review** each candidate against its original source. Record source identity, URL,
+   publication date and a precise citation. Keep uncertainty explicit.
+3. **Reject or defer** candidates that cannot be verified. Record a reason in the review
+   queue; do not fill missing facts by inference.
+4. **Promote** only individually reviewed entries with `scripts/promote_entry.py`.
+5. **Validate and build** with `python scripts/run_pipeline.py`. The routine pipeline
+   validates first and does not automatically renumber source records.
+6. **Review generated diffs** before publishing. A human must approve the pull request
+   before any changes reach the default branch.
 
-Never auto-commit `unverified` rows to the main dataset. The "needs review" flag in exports
-(`derived_needs_review`) tracks the queue.
+## Safe publisher
 
-## GitHub auto-push (`scripts/github_autopush.py`)
+`scripts/github_autopush.py` is a convenience tool for derived artefacts only.
 
-Pipeline (all local, reproducible):
+```bash
+python scripts/github_autopush.py
+python scripts/github_autopush.py --push
 ```
-validate_dataset.py  ->  renumber_records.py  ->  build_exports.py
-  ->  generate_news_intelligence.py  ->  generate_html_dashboard.py
-  ->  git add -A  ->  commit  ->  push origin master
-```
 
-### Safety guarantees
-- **Aborts** if `validate_dataset.py` reports any ERROR.
-- **Dry-run by default**; actual commit/push only with `--push`.
-- Writes a `CHANGELOG_autopush.md` entry per run.
-- Does not fabricate or auto-promote unverified data.
+Safety rules:
 
-### Scheduling (optional)
-Windows Task Scheduler / cron calling `python scripts/github_autopush.py --push` daily, after
-the human review step. Recommended: run the review in the morning, the auto-push in the
-evening, so only approved changes reach `master`.
+- Refuses to run from `main` or `master`; publishing is limited to the current feature branch.
+- Runs validation before generating derived outputs.
+- Does not run record renumbering.
+- Stages only `exports/` and `output/`; it never uses `git add -A`.
+- Never stages source datasets, staging queues, scripts, documentation or unrelated files.
+- A push is not a merge. Open a pull request and require human review before merging.
 
-> Note: git is invoked via the `git` on PATH. If your environment keeps git elsewhere
-> (e.g. `C:\Program Files\Git\cmd\git.exe`), set the `GIT` variable at the top of the script.
+## Scheduling
+
+Automated discovery may run on a schedule, but it must only create review candidates.
+Do not schedule unattended promotion or publication of factual records. Any scheduled
+build/publish job should run on an isolated feature branch and retain a reviewable diff.
+
+## Data ethics
+
+CIVID is a humanitarian research dataset. Preserve source provenance, distinguish reported
+figures from independently verified facts, and represent unknown information as unknown.
+Do not add private personal data, graphic victim imagery, tactical details or operational
+information that could facilitate violence.
