@@ -1,5 +1,7 @@
 # CIVID — Civilian Impact Verified Incident Dataset
 
+> **UNDER ACTIVE DEVELOPMENT** — CIVID's schemas, validation, provenance, and documentation are being improved. Historical counts and phase summaries below are not a reconciled current snapshot; see [Development Status](docs/DEVELOPMENT_STATUS.md). Human review remains required for factual verification and public release.
+
 **Author / Maintainer:** Muhammad Farhan
 **License:** code MIT (© Muhammad Farhan); underlying data per publisher — see `DATA_LICENSE.md`.
 
