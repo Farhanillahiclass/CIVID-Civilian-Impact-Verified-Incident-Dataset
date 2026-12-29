@@ -40,8 +40,10 @@ Last reviewed: 2026-12-29
 - Confirmed the `entities.csv` header is consistent across all four phase directories.
 - Checked the `sources.csv` and `persons.csv` headers in Phase 1 and Phase 4; their remaining phase headers still need explicit comparison.
 - Added [CSV Field Reference](CSV_FIELD_REFERENCE.md) to document the inspected fields and schema-alignment limitations.
-- Updated the validator so required event/source headers are checked even when a CSV contains only a header row and no data rows.
-- These are structural checks only; no factual row-level verification or full pipeline test is claimed.
+- Updated the validator so complete event, source, person, and entity core headers are checked even when a CSV contains only a header row and no data rows.
+- Extended event numeric-field checks to include `arrests` and `detention` as well as fatalities, injuries, and missing.
+- Added isolated unit tests for header-only, empty, and missing CSV files in `tests/test_validate_dataset.py`.
+- These are structural checks only. The new tests and full pipeline have not been executed in this session.
 
 ## Verification status
 
