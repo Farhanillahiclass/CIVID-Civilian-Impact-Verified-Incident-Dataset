@@ -213,13 +213,11 @@ def main():
     agg = {
         "total_killed": sum(to_int(e.get("fatalities")) for e in all_events),
         "children_killed": sum(1 for p in all_persons if p.get("child_flag") in (True, "true")),
-        "women_killed": 0,
         "doctors_killed": sum(1 for p in all_persons if p.get("doctor_flag") in (True, "true")),
         "journalists_killed": sum(1 for p in all_persons if p.get("journalist_flag") in (True, "true")),
-        "commanders_killed": sum(1 for p in all_persons if p.get("commander_flag") in (True, "true")),
         "arrests": sum(to_int(e.get("arrests")) for e in all_events) + sum(to_int(p.get("arrests")) for p in all_persons),
         "detentions": sum(to_int(e.get("detention")) for e in all_events) + sum(to_int(p.get("detention")) for p in all_persons),
-        "note": "Counts derived from flag columns / fatalities across all phases. Person-level counts reflect rows present, not a verified death total.",
+        "note": "Exploratory sums across source rows; may include overlapping aggregate reports and must not be interpreted as a deduplicated civilian death total or independently verified figure.",
     }
     write_json(os.path.join(EXPORTS, "news_aggregates.json"), agg)
 
