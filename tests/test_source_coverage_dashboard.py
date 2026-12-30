@@ -36,6 +36,8 @@ class SourceCoverageDashboardTests(unittest.TestCase):
         self.assertIn("Country-aggregate unit candidates", page)
         self.assertIn("Sample Country Indicators", page)
         self.assertIn("Human review required", page)
+        self.assertIn("civid-aggregate-data-workflow.svg", page)
+        self.assertIn("Evidence-first workflow", page)
 
     def test_dashboard_has_search_domain_status_and_reset_controls(self):
         page = render_dashboard(self.registry)
