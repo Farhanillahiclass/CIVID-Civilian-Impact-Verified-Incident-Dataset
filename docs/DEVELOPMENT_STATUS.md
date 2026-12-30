@@ -56,7 +56,7 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #54 was followed by a live-tree audit that detected legacy paths reintroduced from an earlier branch.
 - PR #57 retired the obsolete detailed-data implementation and merged after its GitHub Actions test workflow succeeded.
 - PR #59 expanded the registry and dashboard; its pull-request and master push workflows passed.
-- PR #60 added bounded HTTPS retry handling; its pull-request workflow passed 92 unit tests, Python compilation, Ruff checks and dashboard reproducibility. The post-merge master workflow is tracked separately.
+- PR #60 added bounded HTTPS retry handling; its pull-request workflow passed 92 unit tests, Python compilation, Ruff checks and dashboard reproducibility. The post-merge master workflow passed on commit `8c0a2efd` (run #123); PR #61 corrected the SDG indicator-family field name and passed its full CI workflow.
 
 ## Remaining milestones
 
