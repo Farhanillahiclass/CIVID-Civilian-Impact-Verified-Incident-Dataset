@@ -31,6 +31,11 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def safe_http_url(value: str) -> str:
+    value = (value or "").strip()
+    return value if value.startswith(("https://", "http://")) else ""
+
+
 def approved_context_images(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     """Allow only licensed, reviewed, non-identifiable infrastructure images."""
     approved = []
@@ -82,7 +87,7 @@ def collect() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
                 "conflict": (row.get("conflict_name") or "Unspecified").strip() or "Unspecified",
                 "status": (row.get("verification_status") or "Unknown").strip() or "Unknown",
                 "source_name": (source.get("source_name") or "Source not linked").strip(),
-                "source_url": (source.get("source_url") or "").strip(),
+                "source_url": safe_http_url(source.get("source_url") or ""),
                 "phase": phase,
             })
         images.extend(approved_context_images(read_csv(folder / "media.csv")))
