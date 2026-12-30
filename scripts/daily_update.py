@@ -23,6 +23,7 @@ Run manually:
 """
 
 import csv
+import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -152,29 +153,45 @@ def fetch_reliefweb_reports(country: str, limit: int = 8) -> list[dict]:
 
 # ---- Staging helpers -------------------------------------------------------
 
+def make_staging_id(phase_key: str, source_system: str, url: str) -> str:
+    """Return a stable ID for one publisher URL within a phase."""
+    identity = "\\x1f".join((phase_key, source_system.strip().lower(), url.strip()))
+    digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
+    source_key = "hdx" if source_system.strip().lower() == "hdx" else "rw"
+    return f"{phase_key}-{source_key}-{digest}"
+
+
 def load_existing_staging_ids() -> set:
     if not STAGING_FILE.exists():
         return set()
     with open(STAGING_FILE, newline="", encoding="utf-8") as f:
-        return {row["staging_id"] for row in csv.DictReader(f)}
+        reader = csv.DictReader(f)
+        if reader.fieldnames != STAGING_FIELDS:
+            raise ValueError(
+                "Existing staging header does not match STAGING_FIELDS; "
+                "no changes were made. Review and migrate the file manually."
+            )
+        return {row["staging_id"] for row in reader if row.get("staging_id")}
 
 
 def append_to_staging(rows: list[dict]):
+    """Append candidates without replacing, renaming, or rewriting existing data."""
+    if not rows:
+        return
     STAGING_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Detect a stale/mismatched header from an older script version and
-    # safely archive it instead of silently corrupting the column layout.
-    if STAGING_FILE.exists():
+    file_exists = STAGING_FILE.exists()
+    if file_exists:
         with open(STAGING_FILE, newline="", encoding="utf-8") as f:
             existing_header = next(csv.reader(f), [])
-        if existing_header and existing_header != STAGING_FIELDS:
-            backup = STAGING_DIR / f"pending_review_old_{datetime.now().strftime('%Y%m%d%H%M%S')}.csv"
-            STAGING_FILE.rename(backup)
-            print(f"[info] Old staging file had a different format — archived to {backup.name}, starting fresh.")
+        if existing_header != STAGING_FIELDS:
+            raise ValueError(
+                "Existing staging header does not match STAGING_FIELDS; "
+                "no changes were made. Review and migrate the file manually."
+            )
 
-    file_exists = STAGING_FILE.exists()
     with open(STAGING_FILE, "a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=STAGING_FIELDS)
+        writer = csv.DictWriter(f, fieldnames=STAGING_FIELDS, extrasaction="raise")
         if not file_exists:
             writer.writeheader()
         writer.writerows(rows)
@@ -194,9 +211,10 @@ def main():
 
     print(f"[HDX] query: {cfg['hdx_query']}")
     for d in fetch_hdx_datasets(cfg["hdx_query"]):
-        sid = f"{phase_dir}-hdx-{d['date']}-{abs(hash(d['title'])) % 100000}"
-        if sid in existing_ids:
+        sid = make_staging_id(phase_dir, "HDX", d["url"])
+        if sid in seen_ids:
             continue
+        seen_ids.add(sid)
         new_rows.append({
             "staging_id": sid, "fetched_at": now, "phase": cfg["phase"],
             "source_system": "HDX", "query_used": cfg["hdx_query"],
@@ -210,9 +228,10 @@ def main():
 
     print(f"[ReliefWeb] country: {cfg['reliefweb_country']}")
     for r in fetch_reliefweb_reports(cfg["reliefweb_country"]):
-        sid = f"{phase_dir}-rw-{r['date']}-{abs(hash(r['title'])) % 100000}"
-        if sid in existing_ids:
+        sid = make_staging_id(phase_dir, "ReliefWeb", r["url"])
+        if sid in seen_ids:
             continue
+        seen_ids.add(sid)
         new_rows.append({
             "staging_id": sid, "fetched_at": now, "phase": cfg["phase"],
             "source_system": "ReliefWeb", "query_used": cfg["reliefweb_country"],
