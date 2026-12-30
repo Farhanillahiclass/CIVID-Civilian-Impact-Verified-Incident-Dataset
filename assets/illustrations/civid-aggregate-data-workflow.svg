@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+<title id="title">CIVID aggregate data workflow</title>
+<desc id="desc">A four-step diagram showing public source catalogue, human review, aggregate-only analysis, and transparent dashboard publication.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#13233a"/><stop offset="1" stop-color="#1b3550"/></linearGradient>
+  <linearGradient id="accent" x1="0" x2="1"><stop offset="0" stop-color="#54c4d5"/><stop offset="1" stop-color="#8de0d2"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#73cbd5"/></marker>
+</defs>
+<rect width="1200" height="330" rx="24" fill="url(#bg)"/>
+<g fill="none" stroke="#73cbd5" stroke-width="5" marker-end="url(#arrow)">
+ <path d="M275 160H315"/><path d="M565 160H605"/><path d="M855 160H895"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif">
+ <g transform="translate(35 55)">
+  <rect width="240" height="210" rx="18" fill="#203a55" stroke="#42627d" stroke-width="2"/>
+  <circle cx="120" cy="57" r="31" fill="#2a6072"/>
+  <path d="M101 48h38M101 58h38M101 68h25" stroke="#dffaff" stroke-width="5" stroke-linecap="round"/>
+  <text x="120" y="119" fill="#f0f7ff" font-size="22" font-weight="700" text-anchor="middle">Public sources</text>
+  <text x="120" y="151" fill="#b8ccdc" font-size="15" text-anchor="middle">Official datasets</text>
+  <text x="120" y="174" fill="#b8ccdc" font-size="15" text-anchor="middle">Metadata &amp; provenance</text>
+ </g>
+ <g transform="translate(325 55)">
+  <rect width="240" height="210" rx="18" fill="#203a55" stroke="#42627d" stroke-width="2"/>
+  <circle cx="120" cy="57" r="31" fill="#2a6072"/>
+  <path d="M103 58l12 12 24-27" stroke="#dffaff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="119" fill="#f0f7ff" font-size="22" font-weight="700" text-anchor="middle">Human review</text>
+  <text x="120" y="151" fill="#b8ccdc" font-size="15" text-anchor="middle">Licence, schema,</text>
+  <text x="120" y="174" fill="#b8ccdc" font-size="15" text-anchor="middle">definitions &amp; quality</text>
+ </g>
+ <g transform="translate(615 55)">
+  <rect width="240" height="210" rx="18" fill="#203a55" stroke="#42627d" stroke-width="2"/>
+  <circle cx="120" cy="57" r="31" fill="#2a6072"/>
+  <path d="M98 70V47h13v23M116 70V37h13v33M134 70V54h13v16" stroke="#dffaff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="120" y="119" fill="#f0f7ff" font-size="22" font-weight="700" text-anchor="middle">Aggregate analysis</text>
+  <text x="120" y="151" fill="#b8ccdc" font-size="15" text-anchor="middle">Country / period series</text>
+  <text x="120" y="174" fill="#b8ccdc" font-size="15" text-anchor="middle">No event-level records</text>
+ </g>
+ <g transform="translate(905 55)">
+  <rect width="260" height="210" rx="18" fill="#203a55" stroke="#42627d" stroke-width="2"/>
+  <circle cx="130" cy="57" r="31" fill="#2a6072"/>
+  <rect x="111" y="43" width="38" height="28" rx="3" fill="none" stroke="#dffaff" stroke-width="4"/>
+  <path d="M116 63l8-9 7 5 9-11" fill="none" stroke="#dffaff" stroke-width="3"/>
+  <text x="130" y="119" fill="#f0f7ff" font-size="22" font-weight="700" text-anchor="middle">Public dashboard</text>
+  <text x="130" y="151" fill="#b8ccdc" font-size="15" text-anchor="middle">Clear status labels</text>
+  <text x="130" y="174" fill="#b8ccdc" font-size="15" text-anchor="middle">Reproducible summaries</text>
+ </g>
+ <text x="600" y="304" fill="#8edce2" font-size="14" text-anchor="middle">CIVID • Evidence-first • Human-reviewed • Aggregate-only</text>
+</g>
+</svg>
