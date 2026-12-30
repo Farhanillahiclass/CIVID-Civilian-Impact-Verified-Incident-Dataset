@@ -5,3 +5,4 @@ pyarrow>=17.0
 kagglehub>=0.3
 xlrd>=2.0
 openpyxl>=3.1
+truststore>=0.10
