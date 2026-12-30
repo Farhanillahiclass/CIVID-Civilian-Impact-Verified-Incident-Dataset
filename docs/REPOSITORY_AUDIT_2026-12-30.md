@@ -112,3 +112,14 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 
 
 - The manifest column-repair utility is dry-run by default and now refuses approved/unknown-status manifests, empty snapshots and manifest symlinks.
+
+
+## Final fail-closed export and manifest verification
+
+- Current master: `b249cd0162a8350ea7255bd546c36bcc672c7697`; current public tree contains 63 files.
+- PR #74 changed the public export writer to accept only a manifest path and intake root, then reload and validate the source snapshot before publication.
+- Publication and local-intake manifest schemas now require at least one row; runtime audit, repair and export paths enforce the same non-empty snapshot rule.
+- Review timestamps must be ISO dates or timezone-aware RFC 3339 datetimes. Naive datetimes are rejected.
+- Intake audit and repair utilities enforce `local_snapshot_pending_human_review`; repair is dry-run by default and refuses approved/unknown-status manifests and manifest symlinks.
+- PR #74 run #160 and master push run #161 passed 120 unit tests, compilation, direct CLI checks, Ruff and generated-artifact reproducibility.
+- The catalogue remains 153 metadata records across 67 domains, including 119 UN SDG indicator-family discovery leads. No raw third-party data files were downloaded or committed.
