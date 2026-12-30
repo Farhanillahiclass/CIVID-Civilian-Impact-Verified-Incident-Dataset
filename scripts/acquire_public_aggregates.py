@@ -366,8 +366,6 @@ def main() -> int:
         try:
             if source_id.startswith("hf-"):
                 acquire_huggingface(source_id)
-            elif source_id == "kaggle-unhcr":
-                acquire_kaggle_unhcr()
             elif source_id == "kaggle-life-expectancy":
                 acquire_kaggle_life_expectancy()
             elif source_id == "hcd-country-year":
