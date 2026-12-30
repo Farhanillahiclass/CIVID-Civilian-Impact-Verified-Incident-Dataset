@@ -278,3 +278,27 @@ The country/territory coverage review will include the Levant (including Palesti
 - H-DATA's CSV contains bytes that are not valid UTF-8. The intake adapter now tries UTF-8 with BOM, Windows-1252, then ISO-8859-1/Latin-1, and records the selected decoding in console output. It does not discard or silently replace undecodable bytes.
 - OWID's latest attempt failed at DNS resolution (`getaddrinfo failed`). This is a network/name-resolution failure, not evidence that the data schema or endpoint is invalid. Retry when DNS/network access is restored.
 - Neither error should create a success manifest. Existing local snapshots remain untouched.
+
+
+## Priority country coverage review: Palestine, Iran and Sudan
+
+The next country-focused research pass prioritises **Palestine, Iran and Sudan**. This is a coverage-planning priority, not a claim that the current registry or local snapshots contain complete records for these places. Each indicator must be checked independently for country/territory definition, reporting years, unit, source mandate, licence and missingness.
+
+| Priority | Candidate source families | Review requirements |
+|---|---|---|
+| Palestine | OCHA/HDX published humanitarian needs and population aggregates; UNRWA published Palestine refugee aggregates; World Bank country-year indicators where available | Keep UNRWA and UNHCR mandates separate. UNHCR refugee statistics do not include Palestine refugees under UNRWA's mandate in UNRWA areas of operation. Preserve territorial naming and source geography. |
+| Iran | UNHCR population statistics; World Bank country-year indicators; OCHA/HDX humanitarian context where published | Confirm each indicator's country/year coverage. A missing humanitarian response plan or series is not zero impact. |
+| Sudan | OCHA/HDX humanitarian needs and population aggregates; IOM DTM published displacement aggregates; UNHCR population statistics; World Bank country-year indicators | Use national or broad administrative aggregates only after privacy and terms review. Exclude site-level operational details, access/security coordinates and movement routes. |
+
+### Official discovery references
+
+- UNHCR Refugee Data Finder and published API descriptions: https://www.unhcr.org/refugee-statistics/ and https://www.unhcr.org/refugee-statistics/insights/explainers/forcibly-displaced-api.html
+- OCHA humanitarian data services and HDX: https://www.unocha.org/ocha-digital-services and https://data.humdata.org/
+- World Bank indicator catalogue and API: https://data.worldbank.org/ and https://api.worldbank.org/
+- OCHA Financial Tracking Service: https://fts.unocha.org/
+
+These are source families, not four new independent datasets per country. Registry entries that point to mirrors of the same upstream source must retain shared lineage and must not be counted as independent corroboration. Country-specific downloads remain disabled until exact dataset records, licence terms, schemas and safe aggregation levels are reviewed.
+
+### Visual materials
+
+CIVID visuals should be non-identifying and derived from reviewed aggregate data: year trends, indicator coverage matrices, broad country-level maps and source-provenance diagrams. Every visual must show its source, retrieval/version date, unit and missing-data caveat. Do not add raw conflict-scene photos, identifiable people, graphic imagery, exact incident locations, access/security coordinates or operational movement imagery. Where an approved public image is genuinely necessary, verify its licence and attribution before inclusion; otherwise prefer charts and diagrams.
