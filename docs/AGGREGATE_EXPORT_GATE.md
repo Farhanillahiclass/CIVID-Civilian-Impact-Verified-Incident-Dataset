@@ -22,7 +22,7 @@ The public export header is:
 country_iso3,year,indicator_code,indicator_name,value,unit
 ```
 
-Country codes must be three uppercase letters; years must be valid four-digit years; indicator metadata and units must be present. Present values must be finite and non-negative. Blank values remain blank. Duplicate country/year/indicator observations and malformed CSV row widths are rejected.
+Country codes must be recognized ISO 3166 alpha-3 country/territory codes (plus the explicit XKX Kosovo compatibility code); three-letter region codes such as HIC and WLD are rejected. Years must be valid four-digit years; indicator metadata and units must be present. Present values must be finite and non-negative. Blank values remain blank. Duplicate country/year/indicator observations and malformed CSV row widths are rejected.
 
 ## Atomic no-overwrite output
 
