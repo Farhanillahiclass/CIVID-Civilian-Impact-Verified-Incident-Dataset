@@ -83,7 +83,7 @@ class StagingAuditTests(unittest.TestCase):
     def test_malformed_row_width_is_counted(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "pending_review.csv"
-            path.write_text(",".join(FIELDS) + "\\n" + "too,few,columns\\n", encoding="utf-8")
+            path.write_text(",".join(FIELDS) + "\n" + "too,few,columns\n", encoding="utf-8")
             report = audit_staging(path)
         self.assertEqual(report["malformed_row_width_rows"], 1)
         self.assertGreater(report["issue_count"], 0)
