@@ -20,7 +20,7 @@ PHASES = (
     "phase3_iran",
     "phase4_additional",
 )
-IMAGE_SUBJECTS = {"building", "infrastructure", "site", "structure"}
+IMAGE_SUBJECTS = {"building", "infrastructure", "site", "structure", "tower", "damaged_building", "damaged_infrastructure", "ruins"}
 TRUE_VALUES = {"true", "1", "yes", "y"}
 
 
@@ -52,7 +52,7 @@ def approved_context_images(rows: list[dict[str, str]]) -> list[dict[str, str]]:
             and license_name
             and reviewed in {"approved", "approved_non_graphic"}
             and identifiable not in TRUE_VALUES
-            and warning in {"", "none", "no", "non-graphic"}
+            and warning in {"none", "no", "non-graphic"}
             and url.startswith(("https://", "http://"))
         ):
             approved.append({
