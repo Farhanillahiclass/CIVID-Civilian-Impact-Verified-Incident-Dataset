@@ -27,6 +27,16 @@ class AggregateSchemaSafetyTests(unittest.TestCase):
         self.assertIn("country_pair_field: country_of_asylum", warnings)
         self.assertIn("subnational_field: district", warnings)
 
+    def test_single_origin_or_asylum_country_dimension_is_not_misclassified_as_a_pair(self):
+        self.assertEqual(
+            audit_aggregate_column_names(["country_of_origin", "year", "value"]),
+            [],
+        )
+        self.assertEqual(
+            audit_aggregate_column_names(["country_of_asylum", "year", "value"]),
+            [],
+        )
+
     def test_national_aggregate_field_names_have_no_obvious_flags(self):
         self.assertEqual(
             audit_aggregate_column_names(["country_iso3", "year", "indicator", "value"]),

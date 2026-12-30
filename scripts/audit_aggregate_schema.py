@@ -22,10 +22,13 @@ UNSTRUCTURED_TEXT_PARTS = (
     "description", "details", "narrative", "notes", "comment",
     "message", "text", "content", "summary", "remarks",
 )
-COUNTRY_PAIR_FIELDS = {
-    "country_of_origin", "country_of_asylum", "country_of_origin_iso",
-    "country_of_asylum_iso", "origin_country", "asylum_country",
-    "origin_country_iso3", "asylum_country_iso3",
+ORIGIN_COUNTRY_FIELDS = {
+    "country_of_origin", "country_of_origin_iso", "origin_country",
+    "origin_country_iso3",
+}
+ASYLUM_COUNTRY_FIELDS = {
+    "country_of_asylum", "country_of_asylum_iso", "asylum_country",
+    "asylum_country_iso3",
 }
 SUBNATIONAL_PARTS = (
     "province", "district", "municipality", "settlement",
@@ -62,8 +65,11 @@ def audit_aggregate_column_names(columns: Iterable[object]) -> list[str]:
             warnings.append(f"event_level_field: {name}")
         if any(part in name for part in UNSTRUCTURED_TEXT_PARTS):
             warnings.append(f"unstructured_text_field: {name}")
-        if name in COUNTRY_PAIR_FIELDS:
-            warnings.append(f"country_pair_field: {name}")
         if any(part in name for part in SUBNATIONAL_PARTS):
             warnings.append(f"subnational_field: {name}")
+    origin_fields = set(names) & ORIGIN_COUNTRY_FIELDS
+    asylum_fields = set(names) & ASYLUM_COUNTRY_FIELDS
+    if origin_fields and asylum_fields:
+        for name in sorted(origin_fields | asylum_fields):
+            warnings.append(f"country_pair_field: {name}")
     return sorted(set(warnings))
