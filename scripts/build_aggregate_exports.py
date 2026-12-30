@@ -19,7 +19,10 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from scripts.country_codes import is_valid_country_iso3
+try:
+    from .country_codes import is_valid_country_iso3
+except ImportError:  # Direct execution: python scripts/<module>.py
+    from country_codes import is_valid_country_iso3
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = ROOT / "data" / "external"
