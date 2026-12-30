@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 from unittest.mock import patch
 
@@ -18,6 +19,27 @@ class WorldBankIntakeTests(unittest.TestCase):
             def read(self):
                 return json.dumps(payload).encode("utf-8")
         return FakeResponse()
+
+
+    def test_world_bank_request_retries_transient_network_errors(self):
+        payload = [{"pages": 1}, []]
+        with patch.object(intake, "urlopen", side_effect=[URLError("temporary"), self.response(payload)]):
+            with patch.object(intake.time, "sleep") as sleep:
+                result = intake.fetch_page("https://api.worldbank.org/test")
+        self.assertEqual(result, payload)
+        sleep.assert_called_once_with(0.5)
+
+    def test_world_bank_request_does_not_retry_permanent_http_errors(self):
+        error = HTTPError("https://api.worldbank.org/test", 404, "not found", {}, None)
+        with patch.object(intake, "urlopen", side_effect=error):
+            with patch.object(intake.time, "sleep") as sleep:
+                with self.assertRaises(HTTPError):
+                    intake.fetch_page("https://api.worldbank.org/test")
+        sleep.assert_not_called()
+
+    def test_world_bank_request_rejects_non_https_urls(self):
+        with self.assertRaisesRegex(ValueError, "HTTPS"):
+            intake.fetch_url_bytes("http://api.worldbank.org/test")
 
     def test_filters_world_bank_regional_aggregates(self):
         payload = [
