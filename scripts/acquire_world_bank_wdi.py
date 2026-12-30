@@ -44,11 +44,16 @@ def fetch_page(url: str) -> list:
         raise ValueError(
             f"Unexpected World Bank API response shape: {type(payload).__name__}"
         )
+    if not isinstance(payload[0], dict):
+        raise ValueError("Unexpected World Bank API response: pagination metadata is not an object.")
     if payload[1] is None:
         # The API can return a valid empty result set as [metadata, null].
         return [payload[0], []]
     if not isinstance(payload[1], list):
         raise ValueError("Unexpected World Bank API response: data page is not a list.")
+    for index, row in enumerate(payload[1], start=1):
+        if not isinstance(row, dict):
+            raise ValueError(f"Unexpected World Bank API response: data row {index} is not an object.")
     return payload
 
 
@@ -59,7 +64,9 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
     first = fetch_page(f"{API.format(indicator=indicator)}?{params}")
     metadata = first[0]
     rows = list(first[1])
-    pages = int(metadata.get("pages", 1))
+    pages = metadata.get("pages", 1)
+    if isinstance(pages, bool) or not isinstance(pages, int) or pages < 1:
+        raise ValueError("Unexpected World Bank API response: page count must be a positive integer.")
     for page in range(2, pages + 1):
         page_params = urlencode({"format": "json", "date": f"{start_year}:{end_year}", "per_page": 20000, "page": page})
         result = fetch_page(f"{API.format(indicator=indicator)}?{page_params}")
@@ -68,7 +75,14 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
     output = []
     for row in rows:
         country = row.get("country") or {}
+        if not isinstance(country, dict):
+            raise ValueError(f"Unexpected World Bank API response: country metadata in row {index} is not an object.")
         region = country.get("region") or {}
+        if not isinstance(region, dict):
+            raise ValueError(f"Unexpected World Bank API response: region metadata in row {index} is not an object.")
+        indicator_info = row.get("indicator") or {}
+        if not isinstance(indicator_info, dict):
+            raise ValueError(f"Unexpected World Bank API response: indicator metadata in row {index} is not an object.")
         code = str(row.get("countryiso3code") or "").upper()
         year = row.get("date")
         # World Bank uses region.id == "NA" for aggregate groups such as income bands.
@@ -81,7 +95,7 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
             "country_iso3": code,
             "year": int(year),
             "indicator_code": indicator,
-            "indicator_name": (row.get("indicator") or {}).get("value") or INDICATORS[indicator][2],
+            "indicator_name": indicator_info.get("value") or INDICATORS[indicator][2],
             "value": row.get("value"),
             "unit": INDICATORS[indicator][1],
         })
@@ -113,6 +127,7 @@ def write_snapshot(indicator: str, rows: list[dict], start_year: int, end_year: 
         "observed_year_range": [min((r["year"] for r in rows), default=None), max((r["year"] for r in rows), default=None)],
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "rows": len(rows),
+        "columns": fields,
         "file": path.name,
         "sha256": digest,
         "status": "local_snapshot_pending_human_review",
