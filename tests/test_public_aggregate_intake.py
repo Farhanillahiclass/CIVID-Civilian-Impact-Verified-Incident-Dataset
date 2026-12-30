@@ -55,9 +55,12 @@ class AggregateSchemaTests(unittest.TestCase):
         self.assertEqual(CACHE_ROOT, ROOT / ".cache")
         self.assertTrue(str(CACHE_ROOT).startswith(str(ROOT)))
 
-    def test_owid_covid_source_is_country_daily_aggregate(self):
+    def test_owid_covid_source_is_stable_historical_csv(self):
         from scripts.acquire_public_aggregates import SOURCES
-        self.assertIn("catalog.ourworldindata.org", SOURCES["owid-covid"]["url"])
+        self.assertEqual(
+            SOURCES["owid-covid"]["url"],
+            "https://covid.ourworldindata.org/data/owid-covid-data.csv",
+        )
 
 
 if __name__ == "__main__":
