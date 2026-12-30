@@ -50,8 +50,8 @@ Last reviewed: 2026-12-30
 - Extracted the validator's optional foreign-key missing-reference decision into a small helper used by event, person, media, famous-victim, and news linkage checks; added synthetic tests for blank, present, missing, and whitespace-padded identifiers.
 - Added `scripts/audit_structure.py`, a read-only aggregate report for missing files, CSV parse/row-width problems, header quality, and cross-phase header drift.
 - Added synthetic-only tests in `tests/test_audit_structure.py` and usage/safety documentation in [STRUCTURAL_AUDIT.md](STRUCTURAL_AUDIT.md).
-- The new structural-audit tests are authored but have not been executed in this environment.
-- These are structural checks only. The new tests and full pipeline have not been executed in this session.
+- The structural-audit tests are included in the repository-wide Python unit-test suite; the latest successful CI run executed the complete suite.
+- These are structural checks only. The full release pipeline and all local acquisition workflows are not thereby certified.
 
 ## Staging reliability improvement (2026-12-30)
 
@@ -59,13 +59,13 @@ Last reviewed: 2026-12-30
 - Added in-run duplicate suppression so repeated results in one fetch do not create duplicate candidate rows.
 - Changed mismatched staging-header handling to fail safely without renaming, archiving, replacing, or rewriting the existing file. Manual review/migration is required.
 - Added synthetic tests for stable identifiers, identity separation, append preservation, and mismatched-header non-destructive behavior.
-- Tests are authored but have not been executed in this environment. No source dataset rows were changed.
+- The synthetic staging-reliability tests are included in the repository-wide suite and were executed in the latest successful CI run. No source dataset rows were changed.
 
 ## Staging queue audit (2026-12-30)
 
 - Added `scripts/audit_staging.py` for aggregate-only staging metadata checks, including candidate IDs, required metadata, phase, timestamp, URL, status/confidence vocabulary, and row shape.
 - Added synthetic tests and usage/safety documentation. The tool is read-only and never prints candidate row values or promotes records.
-- Tests are authored but have not been executed in this environment; no test pass is claimed.
+- The staging-queue audit tests are included in the repository-wide suite and were executed in the latest successful CI run. The audit remains read-only.
 
 ## Public source catalogue (2026-12-30)
 
@@ -75,7 +75,7 @@ Last reviewed: 2026-12-30
 
 ## Verification status
 
-The repository-wide Python unit-test workflow is now configured in `.github/workflows/python-tests.yml`. GitHub Actions has completed successful runs for the World Bank intake PR, the registry-status update, and the source-registry contract-test PR (2026-12-30). The workflow installs `pandas` and runs `python -m unittest discover -s tests -v` on Python 3.12. This confirms the automated unit-test job passed for those commits; it does **not** establish that every local data-acquisition command, dashboard build, or full release pipeline has been executed on a developer machine. Keep those claims separate and record their results when performed.
+The repository-wide Python unit-test workflow is configured in `.github/workflows/python-tests.yml`. On 2026-12-30, the dashboard-refresh PR #42 completed successfully on GitHub Actions run #52713034790: all 75 Python unit tests passed, and the dashboard-generation verification step passed. The PR also passed GitGuardian checks and was merged into `master` as `9c11655d6f86fcfbdc93a4d2603233d8a8b6fff6`. This confirms the automated suite and dashboard generation ran successfully on GitHub Actions; it does **not** establish that every local data-acquisition command or the full release pipeline has been executed on a developer machine.
 
 ## Next validation tasks
 
@@ -93,3 +93,14 @@ The repository-wide Python unit-test workflow is now configured in `.github/work
 - Added responsive layout, accessible result-count feedback, filter reset, escaped source text and HTTP(S)-only publisher links.
 - Updated focused synthetic tests and dashboard documentation. The generated HTML is kept as a reproducible output.
 - The dashboard reads registry metadata only; it does not expose incident rows, victim/personal information, precise locations or operational details.
+
+
+## Source coverage dashboard and catalogue expansion (2026-12-30)
+
+- Merged PR #42, refreshing the searchable source coverage dashboard and adding a reproducible dashboard-generation check to CI.
+- The canonical source registry now contains 58 catalogue entries across 18 research domains. These are metadata leads, not 58 downloaded, verified or approved datasets.
+- Added two discovery-only food-security source leads: WFP HungerMap LIVE and FAO World Hunger and Food Insecurity Maps (2026 SOFI estimates). Their export/API availability, licensing, schemas, definitions, model/estimate flags and reference periods remain subject to human review.
+- Added `assets/illustrations/civid-aggregate-data-workflow.svg`, a non-violent workflow illustration showing source discovery, human review, aggregate analysis and transparent reporting.
+- The dashboard displays catalogue counts, domain/status summaries, searchable/filterable source rows, and the workflow illustration. It does not display incident rows, personal records, exact locations, victim imagery or operational details.
+- Third-party raw datasets remain local and Git-ignored. New catalogue entries do not imply that data were downloaded or verified.
+- Latest verified CI: 75 tests passed and dashboard generation check passed on run #52713034790.
