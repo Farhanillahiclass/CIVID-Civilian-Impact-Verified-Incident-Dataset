@@ -75,7 +75,7 @@ class LocalDatasetInventoryTests(unittest.TestCase):
             root = Path(directory)
             self.write_snapshot(
                 root, "source-a",
-                b"Country ISO3,Year,Value\\nPAK,2020,1\\n",
+                b"Country ISO3,Year,Value\nPAK,2020,1\n",
                 source_id="source-a",
                 columns=["country_iso3", "year", "value"],
             )
