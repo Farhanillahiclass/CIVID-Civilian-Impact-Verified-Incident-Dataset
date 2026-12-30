@@ -134,7 +134,7 @@ def validate_source(source: object) -> dict:
     if not isinstance(source, dict):
         raise FeedError("Source configuration entry must be an object.")
     required = (
-        "source_id", "publisher", "feed_url", "feed_host", "article_hosts",
+        "source_id", "publisher", "feed_url", "feed_host",
         "language", "terms_url", "attribution",
     )
     if any(not isinstance(source.get(key), str) or not source[key].strip() for key in required):
