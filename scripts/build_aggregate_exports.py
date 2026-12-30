@@ -61,10 +61,10 @@ def _valid_http_url(value: str) -> bool:
 def _valid_review_date(value: str) -> bool:
     candidate = value.strip()
     try:
-        if "T" in candidate or " " in candidate:
-            dt.datetime.fromisoformat(candidate.replace("Z", "+00:00"))
-        else:
-            dt.date.fromisoformat(candidate)
+        if "T" in candidate:
+            parsed = dt.datetime.fromisoformat(candidate.replace("Z", "+00:00"))
+            return parsed.tzinfo is not None and parsed.utcoffset() is not None
+        dt.date.fromisoformat(candidate)
         return True
     except ValueError:
         return False
@@ -257,8 +257,7 @@ def main() -> int:
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     try:
-        manifest, rows = load_reviewed_snapshot(args.manifest, args.intake_root)
-        path = write_export(manifest, rows, args.output_root)
+        path = write_export(args.manifest, args.intake_root, args.output_root)
     except (ExportError, OSError) as exc:
         print(f"[BLOCKED] {exc}", file=sys.stderr)
         return 2
