@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civid.example/schema/news_feed_cache.schema.json",
+  "title": "CIVID public news link cache",
+  "description": "Link-only public headline cache; separate from research observations and aggregate exports.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "last_successful_refresh_at", "status", "source_success_count", "source_count", "items", "sources", "notice"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "last_successful_refresh_at": {"type": ["string", "null"], "format": "date-time"},
+    "status": {"enum": ["fresh", "stale", "unavailable"]},
+    "source_success_count": {"type": "integer", "minimum": 0},
+    "source_count": {"type": "integer", "minimum": 0},
+    "notice": {"type": "string", "minLength": 1},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "source_id", "publisher", "attribution", "title", "url", "published_at", "retrieved_at", "language", "verification_state", "content_kind", "also_listed_by"],
+        "properties": {
+          "item_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "source_id": {"type": "string", "minLength": 1},
+          "publisher": {"type": "string", "minLength": 1},
+          "attribution": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1, "maxLength": 500},
+          "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+          "published_at": {"type": ["string", "null"], "format": "date-time"},
+          "retrieved_at": {"type": "string", "format": "date-time"},
+          "language": {"type": "string", "minLength": 2},
+          "verification_state": {"const": "unreviewed_public_link"},
+          "content_kind": {"const": "headline_link"},
+          "also_listed_by": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source_id", "publisher"],
+              "properties": {
+                "source_id": {"type": "string", "minLength": 1},
+                "publisher": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "publisher", "status", "checked_at", "error"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "publisher": {"type": "string", "minLength": 1},
+          "status": {"enum": ["ok", "error", "disabled"]},
+          "checked_at": {"type": "string", "format": "date-time"},
+          "items_received": {"type": "integer", "minimum": 0},
+          "error": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
