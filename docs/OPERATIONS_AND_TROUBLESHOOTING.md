@@ -1,0 +1,119 @@
+# CIVID operations and troubleshooting
+
+This guide is the practical command reference for the current aggregate-only repository. Run commands from the repository root with Python 3.12 or newer.
+
+## 1. First-time setup
+
+```bash
+bash setup.sh
+```
+
+Expected result includes:
+
+```text
+[ok] Python 3.12...
+[ok] Core dependencies installed.
+[next] Run: python -m unittest discover -s tests -v
+```
+
+The setup installs core/test dependencies only. Optional community and source adapters require:
+
+```bash
+python -m pip install -r requirements-data-intake.txt
+```
+
+## 2. Quality checks
+
+Run the same checks used by GitHub Actions:
+
+```bash
+python -m unittest discover -s tests -v
+python -m compileall -q scripts tests
+ruff check --select E4,E7,E9,F scripts tests
+python scripts/generate_source_coverage_dashboard.py
+```
+
+Expected outcomes:
+- Unit tests finish with `OK`.
+- Compilation exits with code 0 and no error output.
+- Ruff prints `All checks passed!`.
+- Dashboard generation reports the current catalogue count and writes `output/source_coverage.html`.
+
+The unit suite uses synthetic fixtures. It does not download third-party data or approve sources.
+
+## 3. Inspect local data safely
+
+```bash
+bash scripts/check_local_data_status.sh
+```
+
+This reports the current branch/worktree, local files under `data/external/`, manifest status and whether Git ignores the external-data directory.
+
+Audit manifests and CSV structure:
+
+```bash
+python scripts/audit_intake_manifests.py --root data/external
+```
+
+If no local manifest exists yet, the audit intentionally exits non-zero and reports that no snapshots were audited. This is not a test-suite failure; it means no local acquisition is recorded.
+
+## 4. Acquire a supported aggregate snapshot
+
+World Bank country-year intake:
+
+```bash
+python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP --start-year 2010 --end-year 2025
+```
+
+The writer stores a CSV and sidecar manifest under the Git-ignored `data/external/world_bank_wdi/` directory. The manifest remains `local_snapshot_pending_human_review`.
+
+Optional public aggregate adapter:
+
+```bash
+python scripts/acquire_public_aggregates.py --help
+python scripts/acquire_public_aggregates.py --source hcd-country-year
+```
+
+Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures. Permanent HTTP errors fail immediately. TLS verification is not disabled.
+
+## 5. Review before any export
+
+A downloaded file is not verified simply because its checksum and schema are valid. Before considering export, review:
+- Original publisher and authoritative source URL.
+- Licence and attribution.
+- Definitions, units, country/territory scope and reporting period.
+- Observed coverage, missingness, revisions and estimation flags.
+- Duplicate lineage and overlap with other sources.
+- Human reviewer, review date and approval reference.
+
+Do not replace missing values with zero. Do not sum overlapping sources without a documented method. Keep third-party snapshots local and Git-ignored.
+
+## 6. Aggregate-only export
+
+Only a reviewed snapshot with explicit approval metadata can pass the gate. Example for the World Bank forcibly displaced people snapshot:
+
+```bash
+python scripts/build_aggregate_exports.py \
+  --manifest data/external/world_bank_wdi/forcibly_displaced_people.manifest.json \
+  --intake-root data/external \
+  --output-root exports/aggregate
+```
+
+The gate refuses pending-review manifests, incomplete metadata, unsafe paths, checksum/row-count mismatches, unexpected columns, duplicate observations and overwrites. A successful gate result is not source verification or final publication approval. Perform a final human publication review before sharing any output.
+
+## 7. Troubleshooting
+
+| Symptom | Meaning and safe response |
+|---|---|
+| HTTP 429 or 5xx | A temporary service/rate-limit issue may be retried automatically. If retries are exhausted, wait and retry later. |
+| HTTP 400/401/403/404 | Permanent request or access error; it is not retried. Recheck the documented endpoint and source availability. Do not bypass access controls. |
+| Empty API result | No observations were returned for that indicator and period. No snapshot is written; review the official coverage metadata. |
+| Existing CSV or manifest | The writer refuses overwrites to protect prior snapshots. Preserve the existing file and use a separate reviewed workflow for a new version. |
+| Manifest checksum or row-count mismatch | The snapshot and manifest do not agree. Do not export it; investigate provenance and integrity first. |
+| No intake manifests found | No local snapshot has been recorded. The audit reports this state rather than treating an empty folder as verified data. |
+| Dashboard differs from registry | Run the dashboard generator, inspect the generated change, and commit the regenerated HTML with the registry update. |
+| Git shows external data as untracked | Check `.gitignore` with `git check-ignore data/external/example.csv`. Never force-add third-party raw snapshots. |
+
+## 8. Public release boundary
+
+The public product accepts national aggregate research only. Do not add event/incident, person/victim, social-media, precise-location, imagery or operational/tactical records. Historical legacy commits are not erased by current-branch cleanup. The project does not claim to be an official casualty register or an independent source of truth.
