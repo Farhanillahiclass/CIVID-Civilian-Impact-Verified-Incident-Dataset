@@ -20,7 +20,7 @@ The public repository must not contain event-level, person-level, victim-level, 
 - A successful download, checksum, schema check or test does not verify a source's factual accuracy.
 - Missing values remain missing; they are never silently converted to zero.
 - Estimates from overlapping sources are not added together without a documented method.
-- Third-party snapshots stay local under the Git-ignored `data/external/` directory.
+- Third-party snapshots stay local under the Git-ignored data/external/ directory.
 - No source is promoted for publication without documented licence, definitions, coverage, reporting period, estimation flags, overlap review and human approval.
 
 ## Aggregate-only workflow
@@ -43,9 +43,9 @@ single-source aggregate export gate
 final publication review
 ```
 
-The export gate accepts one approved local country/year snapshot at a time. It writes only an allowlisted aggregate schema to `exports/aggregate/`, never reads legacy phase tables, and refuses overwrites. Approval metadata is a workflow gate, not proof of source accuracy.
+The export gate accepts one approved local country/year snapshot at a time. It writes only an allowlisted aggregate schema to exports/aggregate/, never reads legacy phase tables, and refuses overwrites. Approval metadata is a workflow gate, not proof of source accuracy.
 
-See [Project audit and delivery roadmap](docs/PROJECT_AUDIT_AND_ROADMAP.md), [Registry readiness audit](docs/REGISTRY_READINESS_AUDIT.md), [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [Local dataset inventory](docs/LOCAL_DATASET_INVENTORY.md), [UNHCR source review](docs/UNHCR_DATA_REVIEW.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), [SDG API feasibility and licensing gate](docs/SDG_API_FEASIBILITY.md), [Operations and troubleshooting](docs/OPERATIONS_AND_TROUBLESHOOTING.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
+See [Project audit and delivery roadmap](docs/PROJECT_AUDIT_AND_ROADMAP.md), [Global conflict monitoring dashboard specification](docs/GLOBAL_CONFLICT_MONITORING_DASHBOARD.md), [Registry readiness audit](docs/REGISTRY_READINESS_AUDIT.md), [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [Local dataset inventory](docs/LOCAL_DATASET_INVENTORY.md), [UNHCR source review](docs/UNHCR_DATA_REVIEW.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), [SDG API feasibility and licensing gate](docs/SDG_API_FEASIBILITY.md), [Operations and troubleshooting](docs/OPERATIONS_AND_TROUBLESHOOTING.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
 
 ## Public source catalogue
 
@@ -83,7 +83,7 @@ python scripts/inventory_local_datasets.py
 python -m http.server 8000 --directory output
 ```
 
-Open `http://localhost:8000/source_coverage.html` to view the dashboard. If Ruff is missing, run `python -m pip install -r requirements-dev.txt` and then invoke it as `python -m ruff`. The setup script already installs the development requirements.
+Open http://localhost:8000/source_coverage.html to view the dashboard. If Ruff is missing, run `python -m pip install -r requirements-dev.txt` and then invoke it as `python -m ruff`. The setup script already installs the development requirements.
 
 ### Local dataset inventory
 
@@ -97,12 +97,12 @@ The inventory is read-only. It counts local manifests, validates snapshot checks
 ### Optional World Bank aggregate intake
 
 ```bash
-python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP  # dry-run; no download
-python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP --execute  # explicit download
+python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP
+python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP --execute
 python -m unittest tests.test_world_bank_intake -v
 ```
 
-Downloaded snapshots remain local and pending human review. See [World Bank intake](docs/WORLD_BANK_INTAKE.md) and [Data intake guide](docs/DATA_INTAKE_GUIDE.md). The optional source adapters require `requirements-data-intake.txt`.
+Downloaded snapshots remain local and pending human review. See [World Bank intake](docs/WORLD_BANK_INTAKE.md) and [Data intake guide](docs/DATA_INTAKE_GUIDE.md). The optional source adapters require requirements-data-intake.txt.
 
 ## Export safety
 
