@@ -52,6 +52,9 @@ def fetch_url_bytes(url: str, *, timeout: int = 60, attempts: int = MAX_FETCH_AT
     for attempt in range(attempts):
         try:
             with urlopen(request, timeout=timeout) as response:
+                final_url = response.geturl() if hasattr(response, "geturl") else url
+                if not isinstance(final_url, str) or not final_url.startswith("https://"):
+                    raise ValueError("World Bank API redirected to a non-HTTPS URL; refusing the response.")
                 payload = response.read(MAX_RESPONSE_BYTES + 1)
             if not payload:
                 raise ValueError("World Bank API returned an empty response.")
