@@ -34,7 +34,7 @@ class SourceCoverageDashboardTests(unittest.TestCase):
         self.assertEqual(result["statuses"]["discovery_only"], 1)
         self.assertEqual(result["domains"]["health_context"], 1)
         self.assertEqual(result["official_platform_entries"], 1)
-        self.assertEqual(result["aggregate_unit_candidates"], 1)
+        self.assertEqual(result["aggregate_unit_candidates"], 1)\n        self.assertEqual(result["licence_review_flagged"], 1)
 
 
     def test_registry_scope_rejects_event_and_country_pair_units(self):
@@ -54,7 +54,7 @@ class SourceCoverageDashboardTests(unittest.TestCase):
         page = render_dashboard(self.registry)
         self.assertIn("1 means catalogue entries", page)
         self.assertIn("Catalogue entries", page)
-        self.assertIn("Country-aggregate unit candidates", page)
+        self.assertIn("Country-aggregate unit candidates", page)\n        self.assertIn("Licence notes flagged", page)\n        self.assertIn("Text heuristic; all sources need review", page)
         self.assertIn("Sample Country Indicators", page)
         self.assertIn("Human review required", page)
         self.assertIn("civid-aggregate-data-workflow.svg", page)
@@ -64,7 +64,7 @@ class SourceCoverageDashboardTests(unittest.TestCase):
         page = render_dashboard(self.registry)
         self.assertIn('id="search"', page)
         self.assertIn('id="domain"', page)
-        self.assertIn('id="status"', page)
+        self.assertIn('id="status"', page)\n        self.assertIn('id="licence-review"', page)\n        self.assertIn("row.dataset.licenceReview===licenceReview.value", page)\n        self.assertIn("'Licence note','URL'", page)
         self.assertIn('id="reset"', page)
         self.assertIn("Showing '+(filteredRows.length?start+1:0)+'–'+end", page)
         self.assertIn('id="page-size"', page)
