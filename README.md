@@ -70,6 +70,7 @@ Python 3.12 or newer is recommended. From the repository root:
 ```bash
 bash setup.sh
 python -m unittest discover -s tests -v
+python scripts/audit_registry_readiness.py --strict
 python -m compileall -q scripts tests
 python -m pip install -r requirements-dev.txt  # provides Ruff in this environment
 python -m ruff check --select E4,E7,E9,F scripts tests
