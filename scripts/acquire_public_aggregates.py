@@ -106,7 +106,11 @@ def save_frame(frame, source_id: str, metadata: dict) -> None:
     if frame.empty:
         raise ValueError(f"{source_id}: dataset returned no rows.")
 
-    columns = validate_aggregate_columns(frame.columns)
+    # This Hugging Face table is explicitly Pakistan-only and has no country
+    # column, so add its documented national scope before schema validation.
+    if source_id == "hf-pak-health" and "country_iso3" not in frame.columns:
+        frame = frame.copy()
+        frame["country_iso3"] = "PAK"
 
     # Exclude one non-essential series from the health snapshot.
     if source_id == "hf-pak-health":
@@ -114,7 +118,8 @@ def save_frame(frame, source_id: str, metadata: dict) -> None:
             columns=[c for c in frame.columns if normalise_column(c) == "suicide_rate_per_100k"],
             errors="ignore",
         )
-        columns = validate_aggregate_columns(frame.columns)
+
+    columns = validate_aggregate_columns(frame.columns)
 
     destination = OUTPUT_ROOT / metadata["folder"]
     destination.mkdir(parents=True, exist_ok=True)
