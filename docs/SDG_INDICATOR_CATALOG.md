@@ -185,3 +185,8 @@ The UN Statistics Division's Global SDG Indicators Database reports hundreds of 
 - Repeated indicator families can measure related concepts. Do not sum them or treat them as independent corroboration.
 - A source catalogue record is not a verified observation. Downloaded data remain local and Git-ignored until reviewed.
 - The SDG database and custodian agencies may revise series and metadata. Record extraction date and version at acquisition time.
+
+
+## API and reuse gate
+
+See [SDG API feasibility and licensing gate](SDG_API_FEASIBILITY.md). The official SDG API is technically documented, but CIVID does not infer that UNdata website reuse terms automatically cover the separate SDG API or all custodian series. All 119 entries remain discovery-only until exact source-specific terms, series metadata and provenance are reviewed.
