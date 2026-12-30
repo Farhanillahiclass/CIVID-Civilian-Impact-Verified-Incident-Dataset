@@ -16,6 +16,8 @@ REQUIRED_FIELDS = (
     "id",
     "domain",
     "publisher",
+    "platform",
+    "intake_scope",
     "title",
     "coverage",
     "unit",
@@ -93,8 +95,17 @@ class DatasetRegistryContractTests(unittest.TestCase):
         self.assertEqual(len(codes), len(set(codes)))
         for item in sdg_items:
             self.assertRegex(item["series_code"], r"^\d+\.(?:\d+|[a-z])\.\d+$")
+            self.assertEqual(item["id"], "unsd_sdg_" + item["series_code"].replace(".", "_"))
             self.assertEqual(item["unit"], "country_indicator_year")
             self.assertEqual(item["status"], "discovery_only_pending_series_metadata_and_terms_review")
+
+
+    def test_no_catalogue_entry_claims_verification_or_publication_approval(self):
+        forbidden_status_terms = ("approved", "verified", "downloaded", "published")
+        for item in self.datasets:
+            with self.subTest(dataset_id=item.get("id")):
+                status = item["status"].lower()
+                self.assertFalse(any(term in status for term in forbidden_status_terms))
 
     def test_alias_ids_do_not_collide_with_canonical_dataset_ids(self):
         canonical_ids = {item["id"] for item in self.datasets}
