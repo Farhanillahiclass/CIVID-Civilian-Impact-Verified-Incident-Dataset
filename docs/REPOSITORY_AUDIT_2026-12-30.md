@@ -100,3 +100,12 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - The current master documentation baseline is `08b75cded5e1ae7a3e7a368ef59bcf71805180c1`.
 - The development status records PR #72's 110-test verification and the successful post-merge master run #147.
 - The follow-up documentation-only master run #149 also passed.
+
+
+## Fail-closed export API hardening
+
+- The public `write_export` API now accepts a manifest path and intake root, then reloads and validates the source snapshot before publication. Callers cannot pass arbitrary in-memory rows to the public writer.
+- Empty publication snapshots are rejected; the publication manifest schema now requires at least one row.
+- Review timestamps must be ISO dates or timezone-aware RFC 3339 datetimes, matching the schema.
+- The row schema documents that country-code membership is checked at runtime against current/historic ISO 3166 codes plus the explicit `XKX` compatibility exception.
+- Regression tests cover the public writer's pending-review and checksum checks, empty snapshots, naive timestamps and schema/runtime alignment.
