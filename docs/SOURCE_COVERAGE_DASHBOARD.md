@@ -25,3 +25,15 @@ python -m unittest tests.test_source_coverage_dashboard -v
 ~~~
 
 The dashboard is a catalogue view only; a successful build does not establish factual accuracy or dataset verification.
+
+
+## New food-security source leads and workflow illustration
+
+The registry now includes two additional discovery-only leads:
+
+- **WFP HungerMap LIVE**: the current platform describes global monitoring across 95+ countries. Any CIVID intake must be country-level aggregate only and preserve observed-versus-modelled flags, reference periods and source definitions. The platform page does not establish a reusable bulk-download licence or stable schema; those remain review gates. Source: https://hungermap.wfp.org/.
+- **FAO World Hunger and Food Insecurity Maps — 2026 SOFI estimates**: the 2026 map presents country-level prevalence indicators, including three-year averages for 2023–2025. Preserve the three-year window, uncertainty and methodology; do not treat visual map classes as precise values. Source: https://www.fao.org/interactive/hunger-map/en/.
+
+A non-violent SVG workflow illustration is embedded near the top of the dashboard at `assets/illustrations/civid-aggregate-data-workflow.svg`. It depicts source discovery, human review, aggregate analysis and transparent reporting. It contains no incident, weapon, victim or geographic operational imagery.
+
+These two additions are **catalogue leads only**. No data were downloaded or verified by adding the entries.
