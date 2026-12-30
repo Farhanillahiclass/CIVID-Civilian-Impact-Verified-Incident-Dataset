@@ -1,40 +1,24 @@
-# CIVID — Source Reliability Scoring
+# CIVID source review and provenance
 
-Every source carries a `reliability_score` (0.0–1.0). Scores are tiered, not arbitrary.
-Reference table: `data/reference/source_reliability_tiers.csv`.
+CIVID does not assign a universal numeric reliability score to a publisher. A single score can hide differences between indicators, reporting periods, methods and upstream sources.
 
-## Tiers
+## Required source review
 
-| Tier | Range | Meaning | Examples |
-|---|---|---|---|
-| A | 0.95–1.00 | Primary UN humanitarian agency | OCHA, UNRWA, OHCHR, UNHCR, WHO |
-| B | 0.90–0.94 | Established humanitarian / conflict monitor | ICRC, ACLED |
-| C | 0.80–0.89 | Reputable secondary / corroboration | Security Council Report, Reuters, AP, BBC, HRW, Amnesty |
-| D | 0.60–0.79 | Aggregator landing / dataset index | HDX dataset pages, ReliefWeb index |
-| E | 0.00–0.59 | Internal note / unscored / low | batch notes, placeholders |
-| UNSET | blank | Not yet scored | newly staged sources |
+For each aggregate snapshot, document:
 
-## How a score is assigned
+1. **Publisher:** the organization responsible for the original series, not only a mirror or hosting platform.
+2. **Provenance:** source URL, dataset title/version, retrieval time and upstream lineage.
+3. **Licence:** exact terms, attribution requirements and redistribution permissions.
+4. **Methodology:** indicator definition, unit, collection method and known limitations.
+5. **Coverage:** country/territory definition, reporting period and missingness.
+6. **Estimation:** observed, estimated, modelled or projected status and revisions.
+7. **Overlap:** whether the series duplicates or overlaps another publisher's figures.
+8. **Review:** named human reviewer, review date and approval reference.
 
-1. Identify the **publishing** organization (not the aggregator). An HDX page that republishes
-   an OCHA dataset is Tier D *as a landing page*; extract the underlying OCHA report and cite
-   that at Tier A before marking a row `verified`.
-2. Place it in the tier above; pick a point value reflecting directness (first-party field
-   reporting scores higher within a tier than a summary).
-3. Record the score in `sources.csv`.
+## Interpret status correctly
 
-## Interaction with verification
+- `discovery_only`: catalogue lead; not an acquired dataset.
+- `local_snapshot_pending_human_review`: local file acquired; not approved.
+- `approved_for_aggregate_publication`: explicit workflow approval metadata is present; still requires final publication review.
 
-- A high `reliability_score` does **not** by itself make a row `verified`. Verification
-  requires the source to *directly state* the claim.
-- A row may be `verified` off a Tier B source, or `unverified` even next to a Tier A source if
-  the specific claim isn't directly supported.
-- Corroboration by multiple independent sources should be noted and can justify `high`
-  `confidence_level`; a single Tier D aggregator alone cannot.
-
-## Aggregate figures attributed to a third party
-
-When a source reports another body's number (e.g. OCHA citing Gaza MoH figures), CIVID records
-the reporting chain in `notes` and treats the score of the **citing** source, while making
-clear the figure originates with the attributed body. CIVID does not independently re-verify
-such figures.
+A platform label, publisher reputation, checksum or schema match does not prove factual accuracy. Review each indicator and period on its own merits. Mirrors are derivatives, not independent corroboration.
