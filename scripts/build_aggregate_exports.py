@@ -19,6 +19,8 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from scripts.country_codes import is_valid_country_iso3
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = ROOT / "data" / "external"
 DEFAULT_OUTPUT = ROOT / "exports" / "aggregate"
@@ -142,8 +144,10 @@ def load_reviewed_snapshot(manifest_path: Path, intake_root: Path) -> tuple[dict
                 value_text = (row.get("value") or "").strip()
                 if not country_name:
                     raise ExportError(f"Missing country name at CSV line {line}.")
-                if not re.fullmatch(r"[A-Z]{3}", code):
-                    raise ExportError(f"Invalid country ISO3 code at CSV line {line}.")
+                if not is_valid_country_iso3(code):
+                    raise ExportError(
+                        f"Invalid or unrecognized ISO 3166 alpha-3 country code at CSV line {line}."
+                    )
                 if not re.fullmatch(r"\d{4}", year_text) or not 1 <= int(year_text) <= 9999:
                     raise ExportError(f"Invalid year at CSV line {line}.")
                 if not indicator or not indicator_name or not unit:
