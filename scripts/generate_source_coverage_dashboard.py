@@ -107,7 +107,7 @@ button{{cursor:pointer;background:#243b53}}button:hover{{border-color:var(--acce
 .table-wrap{{overflow:auto}}table{{width:100%;border-collapse:collapse;min-width:1080px}}
 th,td{{padding:11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}}
 th{{color:var(--muted);font-size:12px;text-transform:uppercase}}small{{display:block;color:var(--muted)}}
-a{{color:var(--accent)}}.status{{font-size:12px;color:var(--warn)}}.result{{color:var(--muted);margin:8px 0}}
+a{{color:var(--accent)}}.status{{font-size:12px;color:var(--warn)}}.result{{color:var(--muted);margin:8px 0}}.table-actions{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}}.table-actions label{{min-width:130px}}.table-actions select{{width:auto;min-width:110px}}.table-actions button{{width:auto;min-width:150px}}.pagination{{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px}}.pagination button{{width:auto;min-width:100px}}.pagination button:disabled{{opacity:.45;cursor:not-allowed}}th[data-sort]{{cursor:pointer;user-select:none}}th[data-sort]:focus{{outline:2px solid var(--accent);outline-offset:2px}}
 footer{{padding:24px;color:var(--muted);text-align:center}}
 @media(max-width:900px){{.grid{{grid-template-columns:1fr}}.controls{{grid-template-columns:1fr 1fr}}header,main{{padding:16px}}}}
 @media(max-width:520px){{.controls{{grid-template-columns:1fr}}}}
@@ -128,25 +128,58 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 <div><label for="domain">Domain</label><select id="domain"><option value="">All domains</option>{domain_options}</select></div>
 <div><label for="status">Review status</label><select id="status"><option value="">All statuses</option>{status_options}</select></div>
 <div><label>&nbsp;</label><button id="reset" type="button">Reset filters</button></div></div>
-<p id="result" class="result" aria-live="polite"></p><div class="table-wrap"><table><thead><tr>
-<th>Source / publisher</th><th>Domain</th><th>Platform</th><th>Coverage</th><th>Unit</th><th>Status</th><th>Link</th>
-</tr></thead><tbody id="rows">{''.join(rows)}</tbody></table></div></section></div></main>
+<p id="result" class="result" aria-live="polite"></p><div class="table-actions"><label for="page-size">Rows per page<select id="page-size"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></label><button id="export-csv" type="button">Export filtered CSV</button></div><div class="table-wrap"><table><thead><tr>
+<th data-sort tabindex="0">Source / publisher</th><th data-sort tabindex="0">Domain</th><th data-sort tabindex="0">Platform</th><th data-sort tabindex="0">Coverage</th><th data-sort tabindex="0">Unit</th><th data-sort tabindex="0">Status</th><th>Link</th>
+</tr></thead><tbody id="rows">{''.join(rows)}</tbody></table></div><nav class="pagination" aria-label="Source results pages"><button id="previous-page" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav></section></div></main></section></div></main>
 <footer>Generated from data/reference/global_dataset_registry.json · Catalogue metadata only · Human review required</footer>
 <script>
 const search=document.getElementById('search'),domain=document.getElementById('domain'),status=document.getElementById('status'),result=document.getElementById('result');
-const rows=[...document.querySelectorAll('#rows tr')];
+const body=document.getElementById('rows'),rows=[...body.querySelectorAll('tr')];
+const pageSize=document.getElementById('page-size'),pageLabel=document.getElementById('page-label');
+const previous=document.getElementById('previous-page'),next=document.getElementById('next-page');
+let filteredRows=[...rows],page=0,sortColumn=-1,sortAscending=true;
 function applyFilters(){{
- const q=search.value.trim().toLowerCase();let visible=0;
- rows.forEach(row=>{{
-  const matchText=row.innerText.toLowerCase().includes(q);
-  const matchDomain=!domain.value||row.dataset.domain===domain.value;
-  const matchStatus=!status.value||row.dataset.status===status.value;
-  row.hidden=!(matchText&&matchDomain&&matchStatus);if(!row.hidden)visible++;
- }});
- result.textContent='Showing '+visible+' of '+rows.length+' catalogue entries.';
+ const q=search.value.trim().toLowerCase();
+ filteredRows=rows.filter(row=>row.innerText.toLowerCase().includes(q)
+  &&(!domain.value||row.dataset.domain===domain.value)
+  &&(!status.value||row.dataset.status===status.value));
+ page=0;renderPage();
 }}
+function renderPage(){{
+ const size=Number(pageSize.value),pages=Math.max(1,Math.ceil(filteredRows.length/size));
+ page=Math.min(page,pages-1);
+ const start=page*size,end=Math.min(start+size,filteredRows.length);
+ const visible=new Set(filteredRows.slice(start,end));
+ rows.forEach(row=>{{row.hidden=!visible.has(row);}});
+ result.textContent='Showing '+(filteredRows.length?start+1:0)+'–'+end+' of '+filteredRows.length+' matching entries ('+rows.length+' total).';
+ pageLabel.textContent='Page '+(page+1)+' of '+pages;
+ previous.disabled=page===0;next.disabled=page>=pages-1;
+}}
+function sortBy(column){{
+ if(sortColumn===column)sortAscending=!sortAscending;else{{sortColumn=column;sortAscending=true;}}
+ filteredRows.sort((a,b)=>{{
+  const left=a.cells[column].innerText.trim().toLowerCase(),right=b.cells[column].innerText.trim().toLowerCase();
+  return left.localeCompare(right,undefined,{{numeric:true,sensitivity:'base'}})*(sortAscending?1:-1);
+ }});
+ filteredRows.forEach(row=>body.appendChild(row));page=0;renderPage();
+}}
+document.querySelectorAll('thead th[data-sort]').forEach((header,index)=>{{
+ header.addEventListener('click',()=>sortBy(index));
+ header.addEventListener('keydown',event=>{{if(event.key==='Enter'||event.key===' '){{event.preventDefault();sortBy(index);}}}});
+}});
 [search,domain,status].forEach(control=>control.addEventListener('input',applyFilters));
+pageSize.addEventListener('change',()=>{{page=0;renderPage();}});
+previous.addEventListener('click',()=>{{page--;renderPage();}});
+next.addEventListener('click',()=>{{page++;renderPage();}});
 document.getElementById('reset').addEventListener('click',()=>{{search.value='';domain.value='';status.value='';applyFilters();}});
+document.getElementById('export-csv').addEventListener('click',()=>{{
+ const headers=['Source / publisher','Domain','Platform','Coverage','Unit','Status','URL'];
+ const lines=[headers,...filteredRows.map(row=>[row.cells[0].innerText.replace(/\n/g,' — '),row.cells[1].innerText,row.cells[2].innerText,row.cells[3].innerText,row.cells[4].innerText,row.cells[5].innerText,row.cells[6].querySelector('a')?.href||''])];
+ const csv=lines.map(line=>line.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\uFEFF'+csv],{{type:'text/csv;charset=utf-8;'}});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='civid-filtered-source-catalogue.csv';link.click();URL.revokeObjectURL(url);
+}});
 applyFilters();
 </script></body></html>"""
 
