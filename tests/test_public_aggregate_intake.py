@@ -26,6 +26,13 @@ class AggregateSchemaTests(unittest.TestCase):
         )
         self.assertIn("indicator_code", columns)
 
+
+    def test_accepts_country_date_aggregate(self):
+        columns = validate_aggregate_columns(
+            ["iso_code", "location", "date", "total_cases"]
+        )
+        self.assertIn("iso_code", columns)
+
     def test_accepts_hdata_historical_country_year_schema(self):
         from scripts.acquire_public_aggregates import validate_aggregate_columns
 
