@@ -2,7 +2,7 @@
   "registry_version": "1.0",
   "reviewed_on": "2026-12-30",
   "status": "discovery_only",
-  "coverage_note": "Worldwide ambition; global official series plus region-specific African, European, Asia-Pacific and Latin American/Caribbean statistical sources are catalogued. Actual country, year and indicator coverage remains source-specific and incomplete.",
+  "coverage_note": "Worldwide ambition; registry includes global official series plus regional sources for Africa, Europe, Asia-Pacific/Pacific Islands, Arab States/Western Asia, and Latin America/Caribbean. North America has selected national statistical APIs (Canada and United States); coverage is not complete for every country or indicator.",
   "import_policy": "No third-party rows may be promoted without provenance, licence, schema, overlap, privacy and human review.",
   "datasets": [
     {
@@ -355,7 +355,72 @@
       "url": "https://fts.unocha.org/",
       "status": "discovery_only_pending_data_dictionary_and_terms",
       "intake_scope": "published funding/needs aggregates only; do not treat funding as civilian impact"
+    },
+    {
+      "id": "escwa_arab_development_portal_api",
+      "domain": "development_and_health_context",
+      "platform": "official_regional_api",
+      "publisher": "UN Economic and Social Commission for Western Asia / Arab Development Portal",
+      "title": "Arab Development Portal — ESCWA statistical datasets",
+      "coverage": "Arab States; dataset-specific coverage, including published series for 22–24 Arab countries",
+      "unit": "country_indicator_year_aggregate",
+      "licence": "Review dataset-level terms, API conditions and source attribution before acquisition",
+      "url": "https://data.arabdevelopmentportal.org/",
+      "status": "discovery_only_pending_dataset_and_terms_review",
+      "intake_scope": "country-year aggregates only; exclude age/sex/nationality micro-disaggregation unless separately approved"
+    },
+    {
+      "id": "pacific_data_hub_dotstat_api",
+      "domain": "development_and_health_context",
+      "platform": "official_regional_api",
+      "publisher": "Pacific Community (SPC)",
+      "title": "Pacific Data Hub .Stat API",
+      "coverage": "Pacific Island countries and territories; dataflow-specific",
+      "unit": "country_indicator_year_aggregate",
+      "licence": "Review dataflow-specific licensing, source metadata and attribution",
+      "url": "https://docs.pacificdata.org/dotstat/api/interface",
+      "status": "discovery_only_pending_dataflow_and_terms_review",
+      "intake_scope": "national country-year aggregates only"
+    },
+    {
+      "id": "statistics_canada_web_data_service",
+      "domain": "development_and_health_context",
+      "platform": "official_national_api",
+      "publisher": "Statistics Canada",
+      "title": "Statistics Canada Web Data Service",
+      "coverage": "Canada; table and indicator-specific",
+      "unit": "country_indicator_year_aggregate",
+      "licence": "Open Government Licence — Canada stated by Open Government Portal; verify applicable table terms and attribution",
+      "url": "https://www.statcan.gc.ca/en/developers",
+      "status": "discovery_only_pending_table_selection_and_schema_review",
+      "intake_scope": "national Canada aggregates only; no person-level microdata"
+    },
+    {
+      "id": "us_census_international_database_api",
+      "domain": "development_and_health_context",
+      "platform": "official_api",
+      "publisher": "United States Census Bureau",
+      "title": "International Database API",
+      "coverage": "over 200 countries and areas; total population series reported for 227 countries/areas in API catalogue; series-specific years",
+      "unit": "country_area_year_demographic_aggregate",
+      "licence": "Review Census API terms and attribution; API key required",
+      "url": "https://www.census.gov/data/developers/data-sets/international-database.html",
+      "status": "discovery_only_pending_api_key_terms_and_schema_review",
+      "intake_scope": "total population and national annual aggregates only; no age/sex detail for CIVID intake"
+    },
+    {
+      "id": "un_world_population_prospects_2024",
+      "domain": "demography_context",
+      "platform": "official_api_and_download",
+      "publisher": "United Nations Department of Economic and Social Affairs, Population Division",
+      "title": "World Population Prospects 2024",
+      "coverage": "237 countries or areas; estimates 1950-present and projections to 2100",
+      "unit": "country_area_year_demographic_aggregate",
+      "licence": "Review UN data terms and attribution; distinguish estimates from projections",
+      "url": "https://population.un.org/wpp",
+      "status": "discovery_only_pending_api_metadata_and_terms_review",
+      "intake_scope": "national total population series only; keep projections separate from observed estimates"
     }
   ],
-  "intake_note": "Local-only acquisition script supports seven initial sources. Additional official APIs and regional portals are discovery-only candidates; no downloader or automatic import is enabled until source terms, schemas, definitions, geography, overlap and human review are complete."
+  "intake_note": "Local-only acquisition script supports seven initial sources. Additional official APIs and regional portals remain discovery-only; no downloader or automatic import is enabled until source terms, schemas, definitions, geography, overlap and human review are complete."
 }
