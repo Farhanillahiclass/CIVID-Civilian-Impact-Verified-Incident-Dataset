@@ -43,7 +43,7 @@ final publication review
 
 The export gate accepts one approved local country/year snapshot at a time. It writes only an allowlisted aggregate schema to `exports/aggregate/`, never reads legacy phase tables, and refuses overwrites. Approval metadata is a workflow gate, not proof of source accuracy.
 
-See [Registry readiness audit](docs/REGISTRY_READINESS_AUDIT.md), [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), [Operations and troubleshooting](docs/OPERATIONS_AND_TROUBLESHOOTING.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
+See [Registry readiness audit](docs/REGISTRY_READINESS_AUDIT.md), [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), [SDG API feasibility and licensing gate](docs/SDG_API_FEASIBILITY.md), [Operations and troubleshooting](docs/OPERATIONS_AND_TROUBLESHOOTING.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
 
 ## Public source catalogue
 
@@ -72,10 +72,12 @@ bash setup.sh
 python -m unittest discover -s tests -v
 python scripts/audit_registry_readiness.py --strict
 python -m compileall -q scripts tests
+bash -n setup.sh scripts/check_local_data_status.sh
 python -m pip install -r requirements-dev.txt  # provides Ruff in this environment
 python -m ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
 python scripts/generate_dataset_catalog_index.py
+python -m http.server 8000 --directory output  # open localhost:8000/source_coverage.html
 ```
 
 If `ruff` is reported as `command not found`, install the development dependencies first with `python -m pip install -r requirements-dev.txt`, then run `python -m ruff check --select E4,E7,E9,F scripts tests`. Using `python -m ruff` ensures the linter is invoked from the active Python environment.

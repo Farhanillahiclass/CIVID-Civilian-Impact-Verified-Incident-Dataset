@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #78 (`9a478c037f64ec05d6bfd2099a0fea78292746d4`)
+**Current baseline:** `master` after PR #80 (`2a4841324e9139197f2642f5444a839e1385a309`)
 
 ## Current public scope
 
@@ -36,6 +36,8 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Dashboard source explorer with search, domain/status/licence-note filters, sortable columns, pagination and filtered CSV export; all controls operate on canonical registry metadata only.
 - Spreadsheet-formula neutralization for exported catalogue CSV cells that begin with formula characters.
 - Both aggregate acquisition clients reject non-HTTPS redirects before reading response bodies.
+- Dashboard CSV export neutralizes cells beginning with spreadsheet formula characters while preserving UTF-8 and CSV row formatting.
+- GitHub Actions validates the retained Bash setup and local-data status scripts with `bash -n`.
 - Setup and operations guidance in [OPERATIONS_AND_TROUBLESHOOTING.md](OPERATIONS_AND_TROUBLESHOOTING.md).
 - Initial repository audit and cleanup history in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
 - Registry readiness and retained-file audit in [REGISTRY_READINESS_AUDIT.md](REGISTRY_READINESS_AUDIT.md): 153 catalogue leads, 119 SDG indicator families, no committed third-party raw data and no clearly disposable retained files.
@@ -83,6 +85,8 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #76 added the machine-readable registry readiness audit and strict CI smoke check; PR workflow run #173 passed.
 - PR #77 rejected non-HTTPS redirects in both aggregate acquisition clients; PR workflow run #175 and master push run #176 passed.
 - PR #78 added licence-note display/filtering and licence-aware CSV export; PR workflow run #178 passed 129 unit tests, compilation, CLI checks, Ruff and generated-artifact reproducibility.
+- PR #79 hardened filtered CSV exports against spreadsheet-formula injection, reconciled the current development-status document and added Bash syntax checks; PR workflow run #182 and master push run #183 passed.
+- PR #80 documented the official UN SDG API technical path and the separate source-specific licensing gate; PR workflow run #184 passed.
 
 ## Remaining engineering milestones
 
@@ -91,7 +95,7 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 3. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for malformed and boundary inputs.
 4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks passed in CI.
 5. [IN PROGRESS] Continue expanding regression coverage for dashboard export safety and remaining boundary cases; 129 tests passed in PR #78 run #178.
-6. [DONE for PR #78] Full PR CI passed on the exact candidate, including tests, compilation, direct CLI smoke checks, Ruff and both generated-artifact drift checks.
+6. [DONE for PR #79] Full PR CI passed on the exact candidate, including tests, compilation, Bash syntax checks, direct CLI smoke checks, Ruff and both generated-artifact drift checks.
 7. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
 
 ## Release criteria
