@@ -44,25 +44,13 @@ The WDI health subset streams the large WDI release and retains only seven selec
 
 ## Local file status
 
-Run from the repository root in Git Bash:
+Run this one command from the repository root in Git Bash:
 
 ```bash
-echo "=== GIT STATUS ==="
-git branch --show-current
-git status --short
-git log -1 --oneline
-
-echo "=== EXTERNAL DATA FILES ==="
-find data/external -type f 2>/dev/null | sort
-
-echo "=== INTAKE MANIFESTS ==="
-find data/external -name '*.manifest.json' -o -name 'intake_manifest.json' 2>/dev/null | sort
-
-echo "=== DATASET FILE COUNTS ==="
-find data/external -type f \( -iname '*.csv' -o -iname '*.parquet' -o -iname '*.xlsx' -o -iname '*.xls' \) 2>/dev/null | wc -l
+bash scripts/check_local_data_status.sh
 ```
 
-This reports local presence only. A file's presence does not mean it has passed source, licence or quality review.
+It reports the local branch and worktree, lists downloaded files, reads intake manifests, shows checksums/status values, and checks that the external-data ignore rule is active. It reports local presence only; a file's presence does not mean it has passed source, licence or quality review.
 
 ## Output and verification
 
