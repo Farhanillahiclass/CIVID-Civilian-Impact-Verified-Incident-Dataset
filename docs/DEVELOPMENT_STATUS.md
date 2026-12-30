@@ -13,7 +13,8 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 ## Implemented capabilities
 
 - Aggregate-only source registry and searchable source-coverage dashboard.
-- 119 UN SDG indicator-family discovery leads plus 34 other source records; these are catalogue records, not downloaded datasets.
+- 153 catalogue records across 67 research domains: 119 UN SDG indicator-family discovery leads plus 34 other source records; these are catalogue records, not downloaded datasets.
+- Domain-organized 153-record navigation index at [DATASET_CATALOG_INDEX.md](DATASET_CATALOG_INDEX.md), with a contract test ensuring every registry title appears.
 - Registry contracts for required metadata, discovery-only status, indicator-family identifiers and alias/provenance consistency.
 - Local-only aggregate acquisition with source-specific manifests and checksums.
 - World Bank WDI aggregate intake with response and metadata validation.
@@ -69,6 +70,7 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 ## Remaining engineering milestones
 
 1. Complete a file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts.
+2. Reconcile any older local checkout with the current 153-record registry; the reported 58-entry output is stale relative to current master.
 2. Verify that JSON Schemas and runtime validators enforce compatible contracts, including malformed and boundary inputs.
 3. Review dependency pins/ranges, setup behaviour and optional adapter installation for reproducible environments.
 4. Review public docs and generated dashboard for consistent source counts, scope labels, licence caveats and current commands.
