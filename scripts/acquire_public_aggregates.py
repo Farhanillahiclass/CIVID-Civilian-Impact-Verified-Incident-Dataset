@@ -47,6 +47,9 @@ def fetch_source_bytes(url: str, *, timeout: int = 60, attempts: int = 3) -> byt
     for attempt in range(attempts):
         try:
             with urlopen(request, timeout=timeout) as response:
+                final_url = response.geturl() if hasattr(response, "geturl") else url
+                if not isinstance(final_url, str) or not final_url.startswith("https://"):
+                    raise ValueError("Source redirected to a non-HTTPS URL; refusing the response.")
                 payload = response.read(MAX_SOURCE_RESPONSE_BYTES + 1)
             if not payload:
                 raise ValueError("Source returned an empty response.")
