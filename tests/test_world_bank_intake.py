@@ -56,6 +56,21 @@ class WorldBankIntakeTests(unittest.TestCase):
                     intake.fetch_page("https://api.worldbank.org/test")
         sleep.assert_not_called()
 
+    def test_world_bank_request_rejects_non_https_redirect(self):
+        class InsecureRedirectResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def geturl(self):
+                return "http://api.worldbank.org/final"
+            def read(self, size=-1):
+                raise AssertionError("response body must not be read after an insecure redirect")
+
+        with patch.object(intake, "urlopen", return_value=InsecureRedirectResponse()):
+            with self.assertRaisesRegex(ValueError, "non-HTTPS URL"):
+                intake.fetch_url_bytes("https://api.worldbank.org/start")
+
     def test_world_bank_request_rejects_non_https_urls(self):
         with self.assertRaisesRegex(ValueError, "HTTPS"):
             intake.fetch_url_bytes("http://api.worldbank.org/test")
