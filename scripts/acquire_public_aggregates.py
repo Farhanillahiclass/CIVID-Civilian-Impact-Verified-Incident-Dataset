@@ -75,6 +75,20 @@ SOURCES = {
         "licence": "CC BY-SA 4.0 declared by Kaggle card; verify current UNHCR terms",
         "folder": "kaggle_unhcr_refugee_data",
     },
+    "hcd-country-year": {
+        "platform": "official_academic_dataset",
+        "dataset": "H-DATA Historical Conflict Dataset country-year v1.1",
+        "url": "https://www.su.se/download/18.7d392a0b19b2c02e51839b3/1767948924594/HCD_country_year_level_v1_1.csv",
+        "licence": "Review H-DATA dataset terms and citation requirements before reuse",
+        "folder": "historical_conflict_country_year",
+    },
+    "owid-covid": {
+        "platform": "Our World in Data; country-level daily aggregate",
+        "dataset": "OWID COVID-19 compact dataset",
+        "url": "https://catalog.ourworldindata.org/garden/covid/latest/compact/compact.csv",
+        "licence": "Review OWID metadata and variable-level source attribution",
+        "folder": "owid_covid",
+    },
     "kaggle-life-expectancy": {
         "platform": "kaggle",
         "dataset": "programmerrdai/global-life-expectancy-at-birth",
@@ -277,6 +291,37 @@ def acquire_kaggle_life_expectancy() -> None:
     save_frame(frame, "kaggle-life-expectancy", metadata)
 
 
+def acquire_hcd_country_year() -> None:
+    """Download historical country-year conflict participation indicators only."""
+    import pandas as pd
+
+    metadata = SOURCES["hcd-country-year"]
+    frame = pd.read_csv(metadata["url"])
+    save_frame(frame, "hcd-country-year", metadata)
+
+
+def acquire_owid_covid() -> None:
+    """Download daily country-level COVID aggregates; omit OWID regional/world rows."""
+    import pandas as pd
+
+    metadata = SOURCES["owid-covid"]
+    frame = pd.read_csv(metadata["url"], low_memory=False)
+    required = {"iso_code", "location", "date"}
+    if not required.issubset(frame.columns):
+        raise ValueError("Unexpected OWID COVID schema; expected iso_code, location and date.")
+    frame = frame[frame["iso_code"].astype(str).str.fullmatch(r"[A-Z]{3}", na=False)].copy()
+    if frame.empty:
+        raise ValueError("No country-level rows found in OWID COVID dataset.")
+    blocked = [name for name in frame.columns if any(part in normalise_column(name) for part in FORBIDDEN_COLUMN_PARTS)]
+    if blocked:
+        raise ValueError(f"Rejected COVID schema with personal/location fields: {blocked}")
+    destination = OUTPUT_ROOT / metadata["folder"]
+    destination.mkdir(parents=True, exist_ok=True)
+    output_file = destination / "owid_covid_country_daily.csv"
+    frame.to_csv(output_file, index=False)
+    write_manifest("owid-covid", metadata, output_file, int(len(frame)), [normalise_column(c) for c in frame.columns])
+    print(f"Saved OWID COVID country-day aggregates: {len(frame):,} rows -> {output_file}")
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -296,6 +341,10 @@ def main() -> int:
                 acquire_kaggle_unhcr()
             elif source_id == "kaggle-life-expectancy":
                 acquire_kaggle_life_expectancy()
+            elif source_id == "hcd-country-year":
+                acquire_hcd_country_year()
+            elif source_id == "owid-covid":
+                acquire_owid_covid()
         except Exception as exc:
             failures.append((source_id, str(exc)))
             print(f"FAILED {source_id}: {exc}", file=sys.stderr)
