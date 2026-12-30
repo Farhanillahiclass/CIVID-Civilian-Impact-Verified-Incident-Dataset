@@ -59,11 +59,14 @@ def audit_registry(registry: dict) -> dict:
 
         url = item.get("url")
         if isinstance(url, str):
-            parsed = urlparse(url)
-            if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+            try:
+                parsed = urlparse(url)
+                if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+                    errors.append(f"{label}: URL must be absolute HTTP(S)")
+                else:
+                    url_ids[url].append(label)
+            except ValueError:
                 errors.append(f"{label}: URL must be absolute HTTP(S)")
-            else:
-                url_ids[url].append(label)
 
         licence = str(item.get("licence", "")).lower()
         if any(marker in licence for marker in LICENCE_REVIEW_MARKERS):
@@ -79,11 +82,19 @@ def audit_registry(registry: dict) -> dict:
     for duplicate in duplicate_ids:
         errors.append(f"duplicate catalogue ID: {duplicate}")
 
-    aliases = [
-        alias for item in datasets if isinstance(item, dict)
-        for alias in item.get("alias_ids", [])
-        if isinstance(alias, str)
-    ]
+    aliases: list[str] = []
+    for item in datasets:
+        if not isinstance(item, dict):
+            continue
+        raw_aliases = item.get("alias_ids", [])
+        if not isinstance(raw_aliases, list):
+            errors.append(f"{item.get('id', 'unknown')}: alias_ids must be a list")
+            continue
+        for alias in raw_aliases:
+            if not isinstance(alias, str) or not alias.strip():
+                errors.append(f"{item.get('id', 'unknown')}: alias_ids must contain non-empty strings")
+            else:
+                aliases.append(alias)
     alias_collisions = sorted(
         alias for alias, count in Counter(aliases).items()
         if count > 1 or alias in set(ids)
