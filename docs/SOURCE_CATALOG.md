@@ -15,6 +15,20 @@ CIVID should discover public material from multiple publishers, preserve the ori
 | [ACLED conflict data](https://acleddata.com/conflict-data) — [codebook](https://acleddata.com/methodology/acled-codebook) | Structured event-level conflict and political-violence data, with published methodology and update information. | Access and reuse are governed by ACLED's terms and attribution policy. Its event definition and coding rules differ from CIVID's civilian-impact scope; do not merge totals or copy rows without a documented mapping and licence review. |
 | [International Committee of the Red Cross (ICRC)](https://www.icrc.org/en) | Primary humanitarian analysis, protection updates, and reports that may provide context or attributed figures. | Reports are often narrative/context sources rather than a uniform event feed. Capture the exact report and attribution; do not turn broad situation estimates into incident-level records. |
 
+## Initial country-specific discovery leads (metadata only)
+
+These are starting points for source review, not imported records. No figures or event rows have been copied into CIVID.
+
+| Existing phase | Publisher / item | Publication or coverage metadata | Review note |
+|---|---|---|---|
+| Phase 1 — Palestine | [OCHA oPt Humanitarian Situation Report](https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026) | Published 17 December 2026. | Review the report's own attribution and reporting period. It covers humanitarian conditions and may contain different reporting streams; do not flatten them into one event count. |
+| Phase 2 — Sudan | [UNHCR Sudan Situation Map Weekly Regional Update — 21 December 2026](https://data.unhcr.org/en/documents/details/125291) | Published 24 December 2026; weekly regional update. | Primarily a displacement / cross-border context source, not automatically an incident-level source. Check the individual resource licence and definitions. |
+| Phase 2 — Sudan | [OCHA statement on the humanitarian situation in Gedaref](https://www.unocha.org/publications/report/sudan/statement-united-nations-resident-and-humanitarian-coordinator-sudan-denise-brown-escalation-conflict-gedaref) | Published 27 December 2026. | Official statement and contextual lead. Review the full source before deciding whether it supports any discrete CIVID record. |
+| Phase 3 — Iran | [OCHA Iran Humanitarian Update No. 10](https://www.unocha.org/publications/report/iran-islamic-republic/islamic-republic-iran-humanitarian-update-no-10-31-october-2026) | Covers 1–31 October 2026; published in late 2026. | Multi-sector humanitarian update. Separate conflict-related reporting from non-conflict hazards and general needs indicators. |
+| Phase 4 — Additional / Yemen lead | [OCHA Yemen Humanitarian Needs and Response Plan 2026](https://www.unocha.org/publications/report/yemen/yemen-humanitarian-needs-and-response-plan-2026-march-2026) | Published 18 March 2026. | A planning and needs-analysis document, not an incident register. Use for context only unless a clearly attributed, time-bounded claim is identified. |
+
+Before any of these leads becomes a staging record, confirm the exact page/PDF, source author, date, covered period, unit of observation, attribution chain, and licence. A country match alone is not enough.
+
 ## Candidate intake rules
 
 For every discovered item, capture only the minimum source metadata needed for review:
