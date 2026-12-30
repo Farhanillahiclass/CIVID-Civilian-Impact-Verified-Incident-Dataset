@@ -90,7 +90,7 @@ Do not replace missing values with zero. Do not sum overlapping sources without 
 
 ## 6. Aggregate-only export
 
-Only a reviewed snapshot with explicit approval metadata can pass the gate. Example for the World Bank forcibly displaced people snapshot:
+Only a reviewed snapshot with explicit approval metadata can pass the gate. Country identifiers must be recognized ISO 3166 alpha-3 country/territory codes; region/income-group labels such as `HIC` and `WLD` are rejected (with `XKX` explicitly supported for World Bank compatibility). Example for the World Bank forcibly displaced people snapshot:
 
 ```bash
 python scripts/build_aggregate_exports.py \
