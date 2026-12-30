@@ -111,3 +111,8 @@ The current dashboard is static HTML. Real scheduled updates require a server-si
 **Non-negotiable boundary:** no event-level incident maps, exact coordinates, tactical/operational details, person-level victim data, personal tracking or leader/perpetrator galleries. News links remain separate from verified research observations. The existing aggregate-only export gate must remain unchanged.
 
 Implementation sequence: source registry and synthetic tests; public news adapters and cache; read-only feed API; approved aggregate map; cited research briefs; security/accessibility/release testing. See the design specification for data contracts and acceptance criteria.
+
+
+## Public news ingestion foundation
+
+The feature branch `feat/public-news-ingestion-foundation` implements a first source-backed RSS/Atom ingestion layer. It is deliberately separate from aggregate observations and exports. It fetches only publisher-attributed headline links, retains publication and retrieval timestamps, applies HTTPS host allowlists and bounded retries, and preserves last-known-good cache entries on provider failure. The initial source registry enables UN News only; other candidate publishers remain disabled pending terms review. See [PUBLIC_NEWS_INGESTION.md](PUBLIC_NEWS_INGESTION.md). This is a local cache foundation, not yet a scheduled service or dashboard API.
