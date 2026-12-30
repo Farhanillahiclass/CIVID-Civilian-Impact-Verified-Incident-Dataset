@@ -52,6 +52,16 @@ class AggregateSchemaTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "event-level"):
                     validate_aggregate_columns(["year", "country_iso3", column])
 
+    def test_rejects_event_descriptive_and_subannual_fields(self):
+        for column in (
+            "event_name", "event_type", "event_description",
+            "incident_type", "incident_description",
+            "attack_id", "battle_id", "event_year", "event_month", "event_day",
+        ):
+            with self.subTest(column=column):
+                with self.assertRaisesRegex(ValueError, "event-level"):
+                    validate_aggregate_columns(["year", "country_iso3", column])
+
     def test_rejects_precise_coordinates(self):
         with self.assertRaises(ValueError):
             validate_aggregate_columns(
