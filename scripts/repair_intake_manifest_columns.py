@@ -30,6 +30,8 @@ def normalise_column(value: object) -> str:
 
 
 def inspect_manifest(manifest_path: Path, root: Path) -> tuple[list[str] | None, str | None]:
+    if manifest_path.is_symlink():
+        return None, "manifest symlinks are not eligible for repair"
     root = root.resolve()
     manifest_path = manifest_path.resolve()
     try:
@@ -43,6 +45,8 @@ def inspect_manifest(manifest_path: Path, root: Path) -> tuple[list[str] | None,
         return None, f"cannot read valid JSON ({exc})"
     if not isinstance(item, dict):
         return None, "manifest root must be a JSON object"
+    if item.get("status") != "local_snapshot_pending_human_review":
+        return None, "only pending-review snapshots can be repaired"
     if "columns" in item:
         return None, "columns already exist; refusing to overwrite"
     for key in ("file", "sha256", "rows"):
@@ -68,8 +72,8 @@ def inspect_manifest(manifest_path: Path, root: Path) -> tuple[list[str] | None,
     if sha256_file(data_path) != expected_hash.lower():
         return None, "SHA-256 mismatch"
     rows = item["rows"]
-    if isinstance(rows, bool) or not isinstance(rows, int) or rows < 0:
-        return None, "rows must be a non-negative integer"
+    if isinstance(rows, bool) or not isinstance(rows, int) or rows < 1:
+        return None, "rows must be a positive integer for a local snapshot"
 
     if data_path.suffix.lower() != ".csv":
         return None, "only CSV snapshots can be repaired"

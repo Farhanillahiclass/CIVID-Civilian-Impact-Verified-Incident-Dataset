@@ -20,7 +20,8 @@
     },
     "country_iso3": {
       "type": "string",
-      "pattern": "^[A-Z]{3}$"
+      "pattern": "^[A-Z]{3}$",
+      "description": "Three-letter code syntax. Runtime validation additionally checks current and historic ISO 3166 alpha-3 country/territory membership, plus the explicit XKX compatibility exception; regional aggregate codes are rejected."
     },
     "year": {
       "type": "string",

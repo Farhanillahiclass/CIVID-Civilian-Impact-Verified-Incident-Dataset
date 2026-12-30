@@ -91,7 +91,8 @@
     },
     "file": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Relative path to a snapshot file inside the intake root. Runtime validation resolves symlinks and rejects path escapes."
     },
     "sha256": {
       "type": "string",
@@ -99,7 +100,7 @@
     },
     "rows": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 1
     },
     "columns": {
       "const": [

@@ -61,10 +61,17 @@ def _valid_http_url(value: str) -> bool:
 def _valid_review_date(value: str) -> bool:
     candidate = value.strip()
     try:
-        if "T" in candidate or " " in candidate:
-            dt.datetime.fromisoformat(candidate.replace("Z", "+00:00"))
-        else:
-            dt.date.fromisoformat(candidate)
+        if "T" in candidate:
+            if not re.fullmatch(
+                r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})",
+                candidate,
+            ):
+                return False
+            parsed = dt.datetime.fromisoformat(candidate.replace("Z", "+00:00"))
+            return parsed.tzinfo is not None and parsed.utcoffset() is not None
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", candidate):
+            return False
+        dt.date.fromisoformat(candidate)
         return True
     except ValueError:
         return False
@@ -125,8 +132,8 @@ def load_reviewed_snapshot(manifest_path: Path, intake_root: Path) -> tuple[dict
     declared = manifest.get("columns")
     if declared != list(SOURCE_COLUMNS):
         raise ExportError("Snapshot columns do not match the approved aggregate schema.")
-    if isinstance(manifest.get("rows"), bool) or not isinstance(manifest.get("rows"), int) or manifest["rows"] < 0:
-        raise ExportError("Manifest rows must be a non-negative integer.")
+    if isinstance(manifest.get("rows"), bool) or not isinstance(manifest.get("rows"), int) or manifest["rows"] < 1:
+        raise ExportError("Manifest rows must be a positive integer for publication.")
 
     rows: list[dict] = []
     seen: set[tuple[str, str, str]] = set()
@@ -188,7 +195,13 @@ def _write_temp_file(directory: Path, prefix: str, content_writer) -> Path:
     return path
 
 
-def write_export(manifest: dict, rows: list[dict], output_root: Path) -> Path:
+def write_export(manifest_path: Path, intake_root: Path, output_root: Path) -> Path:
+    """Validate a reviewed manifest and its source snapshot before writing exports."""
+    manifest, rows = load_reviewed_snapshot(manifest_path, intake_root)
+    return _write_export(manifest, rows, output_root)
+
+
+def _write_export(manifest: dict, rows: list[dict], output_root: Path) -> Path:
     source_id = manifest.get("source_id")
     if not isinstance(source_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", source_id):
         raise ExportError("source_id must contain only letters, digits, underscores or hyphens.")
@@ -257,12 +270,11 @@ def main() -> int:
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     try:
-        manifest, rows = load_reviewed_snapshot(args.manifest, args.intake_root)
-        path = write_export(manifest, rows, args.output_root)
+        path = write_export(args.manifest, args.intake_root, args.output_root)
     except (ExportError, OSError) as exc:
         print(f"[BLOCKED] {exc}", file=sys.stderr)
         return 2
-    print(f"[OK] Aggregate export generated: {path} ({len(rows)} rows)")
+    print(f"[OK] Aggregate export generated: {path}")
     print("[REVIEW] This output still requires publication review; metadata approval is not source verification.")
     return 0
 
