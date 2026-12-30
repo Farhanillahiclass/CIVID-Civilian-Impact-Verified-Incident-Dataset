@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
 from scripts import acquire_world_bank_wdi as intake
@@ -34,6 +35,47 @@ class WorldBankIntakeTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["country_iso3"], "PAK")
         self.assertEqual(rows[0]["year"], 2020)
+
+
+    def test_retries_transient_network_error(self):
+        payload = [{"pages": 1}, []]
+        with patch.object(
+            intake,
+            "urlopen",
+            side_effect=[URLError("temporary network failure"), self.response(payload)],
+        ) as request, patch.object(intake.time, "sleep") as sleep:
+            result = intake.fetch_page("https://example.invalid/test")
+        self.assertEqual(result, payload)
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    def test_retries_transient_http_503(self):
+        payload = [{"pages": 1}, []]
+        temporary = HTTPError("https://example.invalid/test", 503, "unavailable", {}, None)
+        with patch.object(
+            intake,
+            "urlopen",
+            side_effect=[temporary, self.response(payload)],
+        ) as request, patch.object(intake.time, "sleep") as sleep:
+            result = intake.fetch_page("https://example.invalid/test")
+        self.assertEqual(result, payload)
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    def test_does_not_retry_permanent_http_400(self):
+        permanent = HTTPError("https://example.invalid/test", 400, "bad request", {}, None)
+        with patch.object(intake, "urlopen", side_effect=permanent) as request, patch.object(intake.time, "sleep") as sleep:
+            with self.assertRaises(HTTPError):
+                intake.fetch_page("https://example.invalid/test")
+        self.assertEqual(request.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_stops_after_maximum_network_attempts(self):
+        with patch.object(intake, "urlopen", side_effect=URLError("offline")) as request, patch.object(intake.time, "sleep") as sleep:
+            with self.assertRaises(URLError):
+                intake.fetch_page("https://example.invalid/test")
+        self.assertEqual(request.call_count, intake.MAX_FETCH_ATTEMPTS)
+        self.assertEqual(sleep.call_count, intake.MAX_FETCH_ATTEMPTS - 1)
 
     def test_rejects_non_object_data_rows(self):
         payload = [{"pages": 1}, ["unexpected-row"]]
