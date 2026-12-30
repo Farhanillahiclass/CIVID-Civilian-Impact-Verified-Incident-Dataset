@@ -19,6 +19,14 @@ The script now supports seven sources. All downloaded files stay local under the
 
 The two UNHCR mirrors are not independent evidence. The WDI Kaggle life-expectancy table is also derived from World Bank data; compare packaging/snapshots, not independent source confirmation. The two disaster tables both derive from Our World in Data and describe different measures.
 
+## Additional discovery candidate (not yet downloadable)
+
+| Source | Platform | Unit and coverage | Current decision |
+|---|---|---|---|
+| OCHA Humanitarian Needs and Funding 2010-2024 | HDX/OCHA community-repacked Hugging Face card | Country-level annual aggregates; People in Need, funds required and funds received; 2010-2024 with country coverage varying by year | Catalogue only. Verify the exact upstream HDX record, schema, licence and attribution before adding an acquisition command. Do not count the mirror as independent evidence. |
+
+Reference: https://huggingface.co/datasets/electricsheepasia/asia-aid-flows-global-humanitarian-overview-2024-figure
+
 ## Run locally
 
 From the repository root:
