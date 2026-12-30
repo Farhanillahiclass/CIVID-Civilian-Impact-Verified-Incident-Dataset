@@ -2,7 +2,7 @@
   "registry_version": "1.0",
   "reviewed_on": "2026-12-30",
   "status": "discovery_only",
-  "coverage_note": "Worldwide ambition; actual date and geographic coverage is source-specific and not complete.",
+  "coverage_note": "Worldwide ambition; global official series plus region-specific African, European, Asia-Pacific and Latin American/Caribbean statistical sources are catalogued. Actual country, year and indicator coverage remains source-specific and incomplete.",
   "import_policy": "No third-party rows may be promoted without provenance, licence, schema, overlap, privacy and human review.",
   "datasets": [
     {
@@ -264,7 +264,98 @@
       "url": "https://www.kaggle.com/datasets/programmerrdai/global-life-expectancy-at-birth",
       "status": "local_intake_script_added_pending_download",
       "intake_scope": "life_expectancy_indicator_only"
+    },
+    {
+      "id": "unhcr_official_refugee_data_api",
+      "domain": "displacement",
+      "platform": "official_api",
+      "publisher": "UNHCR",
+      "title": "UNHCR Refugee Data Portal API",
+      "coverage": "global; series-specific, historical population statistics and related displacement series",
+      "unit": "country_year_or_country_pair_year_aggregate",
+      "licence": "UNHCR data terms and attribution apply; review series metadata and use conditions before acquisition",
+      "url": "https://api-data.unhcr.org/api/v0",
+      "status": "priority_pending_series_metadata_and_terms",
+      "intake_scope": "official published aggregate series only; exclude demographic or subnational fields unless separately reviewed"
+    },
+    {
+      "id": "who_global_health_observatory_api",
+      "domain": "health",
+      "platform": "official_api",
+      "publisher": "World Health Organization",
+      "title": "WHO Global Health Observatory API",
+      "coverage": "global; indicator and country coverage varies by series and year",
+      "unit": "country_indicator_year",
+      "licence": "review WHO terms and attribution for each indicator series",
+      "url": "https://ghoapi.azureedge.net/api/",
+      "status": "priority_pending_indicator_metadata_and_terms",
+      "intake_scope": "national country-year indicators only"
+    },
+    {
+      "id": "afdb_africa_statistics_portal",
+      "domain": "development_and_health_context",
+      "platform": "official_portal",
+      "publisher": "African Development Bank",
+      "title": "AfDB Statistical Data Portal / Africa Information Highway",
+      "coverage": "Africa; country and indicator coverage varies",
+      "unit": "country_indicator_year",
+      "licence": "review dataset-level reuse terms and source attribution before acquisition",
+      "url": "https://dataportal.opendataforafrica.org/",
+      "status": "discovery_only_pending_dataset_selection_and_terms",
+      "intake_scope": "country-year aggregates only"
+    },
+    {
+      "id": "eurostat_regional_statistics_api",
+      "domain": "development_and_health_context",
+      "platform": "official_api",
+      "publisher": "Eurostat",
+      "title": "Eurostat Statistics and SDMX APIs",
+      "coverage": "European Union and additional reporting countries; dataset-specific",
+      "unit": "country_indicator_year",
+      "licence": "review Eurostat reuse policy and dataset metadata; preserve revisions and extraction date",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/",
+      "status": "discovery_only_pending_dataset_selection_and_terms",
+      "intake_scope": "country-year aggregates only; avoid subnational geography"
+    },
+    {
+      "id": "adb_asia_pacific_key_indicators",
+      "domain": "development_and_health_context",
+      "platform": "official_api",
+      "publisher": "Asian Development Bank",
+      "title": "ADB Key Indicators Database and Data Library",
+      "coverage": "Asia and Pacific; member-economy and indicator coverage varies",
+      "unit": "economy_indicator_year",
+      "licence": "review dataset-specific licence, attribution and API terms",
+      "url": "https://kidb.adb.org/api",
+      "status": "discovery_only_pending_dataset_selection_and_terms",
+      "intake_scope": "national economy-year aggregates only"
+    },
+    {
+      "id": "cepalstat_lac_open_data_api",
+      "domain": "development_and_health_context",
+      "platform": "official_api",
+      "publisher": "UN Economic Commission for Latin America and the Caribbean",
+      "title": "CEPALSTAT Open Data API",
+      "coverage": "Latin America and Caribbean; indicator-specific country and year coverage",
+      "unit": "country_indicator_year",
+      "licence": "review API terms and indicator source notes before acquisition",
+      "url": "https://statistics.cepal.org/portal/cepalstat/open-data.html?lang=en",
+      "status": "discovery_only_pending_dataset_selection_and_terms",
+      "intake_scope": "country-year aggregates only"
+    },
+    {
+      "id": "ocha_financial_tracking_service",
+      "domain": "humanitarian_funding",
+      "platform": "official_portal",
+      "publisher": "UN Office for the Coordination of Humanitarian Affairs",
+      "title": "OCHA Financial Tracking Service",
+      "coverage": "global humanitarian situations; reported funding and needs vary by crisis and year",
+      "unit": "humanitarian_appeal_or_country_year_funding_aggregate",
+      "licence": "review FTS terms, attribution and any API/download conditions before acquisition",
+      "url": "https://fts.unocha.org/",
+      "status": "discovery_only_pending_data_dictionary_and_terms",
+      "intake_scope": "published funding/needs aggregates only; do not treat funding as civilian impact"
     }
   ],
-  "intake_note": "Local-only acquisition script supports seven sources (five Hugging Face, two Kaggle). No third-party rows downloaded or committed by GitHub automation. Local retrieval, checksums, licence review and human approval remain required."
+  "intake_note": "Local-only acquisition script supports seven initial sources. Additional official APIs and regional portals are discovery-only candidates; no downloader or automatic import is enabled until source terms, schemas, definitions, geography, overlap and human review are complete."
 }
