@@ -106,6 +106,16 @@ class AggregateSchemaTests(unittest.TestCase):
         )
         self.assertIn("country_iso3", columns)
 
+
+    def test_rejects_unstructured_free_text_columns(self):
+        for column in (
+            "description", "event_details", "narrative", "review_notes",
+            "comment", "message_text", "content", "summary",
+        ):
+            with self.subTest(column=column):
+                with self.assertRaisesRegex(ValueError, "unstructured free-text"):
+                    validate_aggregate_columns(["year", "country_iso3", column])
+
     def test_rejects_event_level_identifiers(self):
         for column in ("event_id", "incident_id", "record_id", "case_id"):
             with self.subTest(column=column):
