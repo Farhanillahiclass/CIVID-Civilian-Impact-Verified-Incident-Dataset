@@ -67,6 +67,15 @@ Last reviewed: 2026-12-30
 - Added synthetic tests and usage/safety documentation. The tool is read-only and never prints candidate row values or promotes records.
 - Tests are authored but have not been executed in this environment; no test pass is claimed.
 
+## Historical dashboard and 1900–2026 coverage (2026-12-30)
+
+- Added `scripts/generate_research_dashboard.py`, a read-only dashboard generator with year/country/status/collection filters, record-count charts, and a source-linked event index.
+- Added strict infrastructure-image eligibility: explicit licence, approved ethics status, non-identifiable subject, and non-graphic warning state are required. Current phase media tables contain no image rows, so no images are displayed yet.
+- Dashboard does not display person-level records, precise incident locations, or summed casualty totals. Source CSVs remain unchanged.
+- Added `docs/HISTORICAL_COVERAGE_PLAN.md` documenting PRIO, COW, UCDP/PRIO, UCDP GED, and OWID coverage differences. The 1900–2026 range is a target, not current coverage.
+- Current four-phase event tables contain 57 dated rows (2023–2026); no 1900–2022 historical rows are currently present in these phase event tables.
+- Added synthetic dashboard safety tests; they are authored but have not been executed. No test pass is claimed.
+
 ## Verification status
 
 The repository has not yet had a complete local execution and test pass confirmed in this development session. Do not describe the full pipeline or test suite as passing until the commands have actually been run and their results recorded.
