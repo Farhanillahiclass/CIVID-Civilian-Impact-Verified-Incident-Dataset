@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Farhanillahiclass/CIVID-Civilian-Impact-Verified-Incident-Dataset/master/schema/aggregate_intake_manifest.schema.json",
+  "title": "CIVID local pending-review aggregate intake manifest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "source_id",
+    "platform",
+    "dataset_id",
+    "source_url",
+    "licence_review",
+    "retrieved_at_utc",
+    "rows",
+    "columns",
+    "file",
+    "sha256",
+    "status",
+    "limitations"
+  ],
+  "properties": {
+    "source_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,80}$"},
+    "platform": {"type": "string", "minLength": 1},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "format": "uri", "pattern": "^https?://"},
+    "licence_review": {"type": "string", "minLength": 1},
+    "retrieved_at_utc": {"type": "string", "format": "date-time"},
+    "rows": {"type": "integer", "minimum": 0},
+    "columns": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "file": {"type": "string", "minLength": 1, "pattern": "^[^/\\\\]+$"},
+    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "status": {"const": "local_snapshot_pending_human_review"},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}
