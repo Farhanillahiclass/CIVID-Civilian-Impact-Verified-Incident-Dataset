@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #81 (`0cf98ada06c55d9e6af8b3090a791f257dca58e7`)
+**Current baseline:** `master` after PR #82 (`5879d2d3a77f95b5be9a3e06a285267806965f8d`)
 
 ## Current public scope
 
@@ -89,6 +89,7 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #79 hardened filtered CSV exports against spreadsheet-formula injection, reconciled the current development-status document and added Bash syntax checks; PR workflow run #182 and master push run #183 passed.
 - PR #80 documented the official UN SDG API technical path and the separate source-specific licensing gate; PR workflow run #184 and master push run #185 passed.
 - PR #81 reconciled the README and development status, added local dashboard serving instructions and linked the SDG API feasibility review; PR workflow run #187 and master push run #188 passed.
+- PR #82 added dependency-consistency (`pip check`) and whitespace (`git diff --check`) checks to CI; PR workflow run #189 passed.
 
 ## Remaining engineering milestones
 
