@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` at `13760101a3255ccdeda57fc27381560fe8f7607d`
+**Current baseline:** `master` after PR #65 merge (`c9bc952cfb3b433a24bd518ab130d7d887afb9d6`)
 
 ## Current public scope
 
