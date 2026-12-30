@@ -58,8 +58,12 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
     params = urlencode({"format": "json", "date": f"{start_year}:{end_year}", "per_page": 20000, "page": 1})
     first = fetch_page(f"{API.format(indicator=indicator)}?{params}")
     metadata = first[0]
+    if not isinstance(metadata, dict):
+        raise ValueError("Unexpected World Bank API response: pagination metadata is not an object.")
     rows = list(first[1])
-    pages = int(metadata.get("pages", 1))
+    pages = metadata.get("pages", 1)
+    if isinstance(pages, bool) or not isinstance(pages, int) or pages < 1:
+        raise ValueError("Unexpected World Bank API response: page count must be a positive integer.")
     for page in range(2, pages + 1):
         page_params = urlencode({"format": "json", "date": f"{start_year}:{end_year}", "per_page": 20000, "page": page})
         result = fetch_page(f"{API.format(indicator=indicator)}?{page_params}")

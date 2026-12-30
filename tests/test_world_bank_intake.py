@@ -35,6 +35,12 @@ class WorldBankIntakeTests(unittest.TestCase):
         self.assertEqual(rows[0]["country_iso3"], "PAK")
         self.assertEqual(rows[0]["year"], 2020)
 
+    def test_rejects_invalid_pagination_metadata(self):
+        payload = [{"pages": "many"}, []]
+        with patch.object(intake, "urlopen", return_value=self.response(payload)):
+            with self.assertRaisesRegex(ValueError, "page count must be a positive integer"):
+                intake.fetch_indicator("SP.POP.TOTL", 1900, 2026)
+
     def test_reports_world_bank_api_error_payload(self):
         payload = [{"message": [{"key": "Invalid value", "value": "Indicator unavailable"}]}]
         with patch.object(intake, "urlopen", return_value=self.response(payload)):
