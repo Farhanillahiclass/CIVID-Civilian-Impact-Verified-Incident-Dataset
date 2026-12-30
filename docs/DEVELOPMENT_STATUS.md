@@ -12,9 +12,9 @@ Last reviewed: 2026-12-30
 4. Add isolated tests for validation and export logic, including empty/header-only CSV files.
 5. Separate source-reported claims, human-reviewed records, and computed outputs.
 6. Keep automated source discovery limited to a staging/review queue.
-9. Expand the documented source catalogue and verify source-specific access, licensing, and attribution before adding adapters.
 7. Make generated exports and dashboard outputs reproducible without modifying source records.
 8. Review privacy, licensing, and public-release implications before publishing any sensitive material.
+9. Expand the documented source catalogue and verify source-specific access, licensing, and attribution before adding adapters.
 
 ## Safety and data-integrity rules
 
@@ -58,6 +58,8 @@ Last reviewed: 2026-12-30
 - Linked the source catalogue from the README.
 - Confirmed the current `scripts/daily_update.py` discovers HDX dataset metadata and attempts ReliefWeb report metadata for the configured active phase; it does not ingest incident-level facts from the additional catalogue sources.
 - ReliefWeb API requests require a pre-approved `appname`; the configured value must not be assumed approved.
+- Added metadata-only starting links for OCHA oPt, UNHCR Sudan, OCHA Sudan, OCHA Iran, and OCHA Yemen reports to the source catalogue.
+- These links are discovery leads only. No incident facts, casualty figures, or source rows were imported into the dataset.
 - No new factual incident rows were collected or added. New source leads remain a human-review task.
 
 ## Verification status
