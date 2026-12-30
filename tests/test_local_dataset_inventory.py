@@ -97,6 +97,27 @@ class LocalDatasetInventoryTests(unittest.TestCase):
             result = inspect_manifest(outside, root)
         self.assertEqual(result["state"], "invalid")
 
+    def test_inventory_handles_manifest_symlink_escape_without_crashing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            root = base / "root"
+            root.mkdir()
+            outside = base / "outside.manifest.json"
+            outside.write_text("{}", encoding="utf-8")
+            link = root / "linked.manifest.json"
+            try:
+                link.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symlink creation is unavailable in this environment.")
+            inventory = build_inventory(root)
+        self.assertEqual(inventory["manifest_count"], 1)
+        self.assertEqual(inventory["invalid_snapshot_count"], 1)
+        self.assertEqual(inventory["datasets"][0]["status"], "unknown")
+        self.assertEqual(
+            inventory["datasets"][0]["schema_warnings"],
+            ["manifest_path_outside_inventory_root"],
+        )
+
     def test_inventory_requires_existing_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(FileNotFoundError):
