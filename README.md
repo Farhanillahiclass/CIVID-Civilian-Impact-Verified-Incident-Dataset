@@ -22,7 +22,7 @@ The project prioritizes:
 
 ## Development status
 
-The repository is being modernized in stages. Current work focuses on schema and CSV audits, validation, provenance, documentation, reproducible exports, and safe review workflows.
+The repository is being modernized in stages. Current work focuses on schema and CSV audits, validation, provenance, reproducible aggregate outputs, and safe review workflows.
 
 The [source coverage dashboard](output/source_coverage.html) presents the research-source catalogue with searchable domain and review-status filters, plus an aggregate-only workflow illustration. Its counts describe catalogue metadata only, not downloaded or verified datasets. See [dashboard methodology and limits](docs/SOURCE_COVERAGE_DASHBOARD.md).
 
@@ -32,24 +32,21 @@ The [source coverage dashboard](output/source_coverage.html) presents the resear
 - Historical figures and descriptive counts require source-by-source re-audit before reuse.
 - Local execution of the full test and build workflow must be confirmed before a release is considered.
 
-See [Development status](docs/DEVELOPMENT_STATUS.md) for the current work plan and limitations. The [public source catalogue](docs/SOURCE_CATALOG.md) lists research sources and their reuse limitations. The [global conflict, health and disaster source catalogue](docs/GLOBAL_DATA_SOURCE_CATALOG.md) and [machine-readable dataset registry](data/reference/global_dataset_registry.json) track discovery leads, coverage, provenance and licence-review status; they do not imply that third-party data has been downloaded or verified. The [controlled Kaggle and Hugging Face intake guide](docs/DATA_INTAKE_GUIDE.md) documents a local-only acquisition workflow for reviewed country-level aggregates; downloaded files are Git-ignored and are not committed. The [staging queue audit](docs/STAGING_AUDIT.md) documents a read-only check for candidate metadata. See the [CSV field reference](docs/CSV_FIELD_REFERENCE.md) for the current header-level schema audit, and [events CSV row schema](schema/events_csv_row.schema.json) for the dedicated event-table contract.
+See [Development status](docs/DEVELOPMENT_STATUS.md), the [public source catalogue](docs/SOURCE_CATALOG.md), and the [machine-readable dataset registry](data/reference/global_dataset_registry.json). The [controlled data intake guide](docs/DATA_INTAKE_GUIDE.md) documents local-only acquisition; downloaded files are Git-ignored and are not committed.
 
 ## Repository structure
 
 ```text
 data/
   reference/       Controlled vocabularies and reference tables
-  phase*/          Phase-organized event, person, and source tables
+  phase*/          Phase-organized research tables (legacy/local review scope)
   staging/         Candidate records awaiting human review
 schema/            JSON schema definitions
-scripts/           Validation, discovery, review, export, and dashboard tools
-exports/           Generated export artefacts
-output/            Generated dashboard and visual output
-notebooks/         Exploratory analysis and dashboard notebooks
+scripts/           Validation, discovery, review, and aggregate-data tools
+exports/           Historical local outputs; not approved for public release
+output/            Generated source-coverage dashboard and visual output
 docs/              Methodology, ethics, review, and development documentation
 ```
-
-The exact table coverage and schema requirements are still under audit. Consult the CSV headers and schema files before building downstream integrations.
 
 ## Safe local checks
 
@@ -59,10 +56,17 @@ Run commands from the repository root:
 python scripts/validate_dataset.py
 python scripts/audit_staging.py
 python scripts/audit_intake_manifests.py
-python scripts/build_exports.py
+python -m unittest discover -s tests -v
+python scripts/generate_source_coverage_dashboard.py
 ```
 
-The intake-manifest audit checks local snapshot checksums and CSV structure; it does not verify source accuracy or approve data. If no local manifests exist, it reports that no snapshots were audited.
+The intake-manifest audit checks local snapshot checksums and CSV structure; it does not verify source accuracy or approve data.
+
+### Export safety
+
+The former `scripts/build_exports.py` emitted event/person/victim-level outputs and is now **disabled**. Running it fails closed without reading source tables or changing files. Existing local files under `exports/` are not deleted, rewritten, or approved for publication. Do not upload or share those legacy outputs.
+
+CIVID public research outputs must be aggregate-only (country/year or country/indicator/period), with source provenance, licence, definitions, coverage, units, reporting periods, estimation flags, and human publication review. Missing values remain missing; overlapping estimates must not be summed without a documented method.
 
 Source discovery can stage new leads for review:
 
@@ -97,7 +101,7 @@ source and citation review
       ↓
 human decision: reject, defer, or approve
       ↓
-validation and derived outputs
+aggregate validation and derived outputs
       ↓
 reviewable feature-branch change
       ↓

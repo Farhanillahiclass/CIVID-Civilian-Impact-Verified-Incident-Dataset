@@ -104,3 +104,12 @@ The repository-wide Python unit-test workflow is configured in `.github/workflow
 - The dashboard displays catalogue counts, domain/status summaries, searchable/filterable source rows, and the workflow illustration. It does not display incident rows, personal records, exact locations, victim imagery or operational details.
 - Third-party raw datasets remain local and Git-ignored. New catalogue entries do not imply that data were downloaded or verified.
 - Latest verified CI: 75 tests passed and dashboard generation check passed on run #52713034790.
+
+
+## Legacy export safety boundary (2026-12-30)
+
+- Audited the legacy `scripts/build_exports.py` and confirmed that it generated event-, person-, victim-, media-, leader- and news-level output files under `exports/`. These outputs are not compatible with CIVID's aggregate-only public research scope.
+- Disabled the legacy builder with a fail-closed entry point. It now exits with status 2 before reading source tables or writing files.
+- Added `tests/test_build_exports.py` to verify the blocked status and no-write/no-read guarantee at the command entry point.
+- Updated the README so the legacy builder is no longer presented as a routine safe check. Existing local export files are preserved and are not approved for publication.
+- This change does not delete, rewrite, inspect or publish existing local export files. A separate aggregate-only pipeline still needs to be implemented and tested before public aggregate exports can be generated.
