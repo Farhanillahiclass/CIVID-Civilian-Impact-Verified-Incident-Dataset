@@ -105,6 +105,8 @@ class AggregateExportTests(unittest.TestCase):
             (root / "schema" / "aggregate_snapshot_manifest.schema.json").read_text(encoding="utf-8")
         )
         self.assertEqual(row_schema["required"], list(exports.SOURCE_COLUMNS))
+        self.assertEqual(row_schema["properties"]["year"]["type"], "string")
+        self.assertEqual(row_schema["properties"]["value"]["type"], "string")
         self.assertEqual(
             manifest_schema["properties"]["columns"]["const"],
             list(exports.SOURCE_COLUMNS),
