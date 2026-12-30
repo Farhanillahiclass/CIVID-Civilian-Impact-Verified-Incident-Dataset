@@ -174,7 +174,7 @@ next.addEventListener('click',()=>{{page++;renderPage();}});
 document.getElementById('reset').addEventListener('click',()=>{{search.value='';domain.value='';status.value='';applyFilters();}});
 document.getElementById('export-csv').addEventListener('click',()=>{{
  const headers=['Source / publisher','Domain','Platform','Coverage','Unit','Status','URL'];
- const lines=[headers,...filteredRows.map(row=>[row.cells[0].innerText.replace(/\n/g,' — '),row.cells[1].innerText,row.cells[2].innerText,row.cells[3].innerText,row.cells[4].innerText,row.cells[5].innerText,row.cells[6].querySelector('a')?.href||''])];
+ const lines=[headers,...filteredRows.map(row=>[row.cells[0].innerText.replace(/\\n/g,' — '),row.cells[1].innerText,row.cells[2].innerText,row.cells[3].innerText,row.cells[4].innerText,row.cells[5].innerText,row.cells[6].querySelector('a')?.href||''])];
  const csv=lines.map(line=>line.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const blob=new Blob(['\uFEFF'+csv],{{type:'text/csv;charset=utf-8;'}});
  const url=URL.createObjectURL(blob),link=document.createElement('a');
