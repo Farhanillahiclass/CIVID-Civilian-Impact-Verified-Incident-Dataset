@@ -722,9 +722,35 @@
       "url": "https://www.fao.org/faostat/en/#data",
       "status": "discovery_only_pending_domain_selection_and_terms",
       "intake_scope": "National annual food and agriculture aggregates only; preserve units and estimation flags."
+    },
+    {
+      "id": "wfp_hungermap_live_country_aggregates",
+      "domain": "food_security_context",
+      "platform": "official_dashboard",
+      "publisher": "World Food Programme",
+      "title": "HungerMap LIVE — Country-Level Food Security Indicators",
+      "coverage": "Global monitoring platform covering 95+ countries; current indicator and country availability vary by metric and reporting period",
+      "unit": "country_indicator_period_aggregate",
+      "licence": "Discovery lead only; verify export/API availability, licence, indicator definitions, estimation flags and redistribution terms before acquisition",
+      "url": "https://hungermap.wfp.org/",
+      "status": "discovery_only_pending_export_schema_licence_and_model_review",
+      "intake_scope": "Country-level aggregate food-security indicators only. Exclude subnational layers, location details, individual survey records and operational conflict/hazard layers. Preserve observed-versus-modelled flags and reference periods."
+    },
+    {
+      "id": "fao_sofi_2026_food_security_country_estimates",
+      "domain": "food_security_context",
+      "platform": "official_dashboard_and_report",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "title": "FAO World Hunger and Food Insecurity Maps — 2026 SOFI Estimates",
+      "coverage": "Global country estimates; latest displayed prevalence indicators use three-year averages for 2023–2025; country and indicator availability varies",
+      "unit": "country_indicator_three_year_average",
+      "licence": "Discovery lead only; review SOFI 2026 report, downloadable tables, terms, methodology and country-level uncertainty notes",
+      "url": "https://www.fao.org/interactive/hunger-map/en/",
+      "status": "discovery_only_pending_download_schema_methodology_and_terms",
+      "intake_scope": "National prevalence indicators for undernourishment and moderate/severe food insecurity only. Preserve three-year reference windows, uncertainty and estimates; do not treat map classes as precise values."
     }
   ],
-  "intake_note": "Acquisition remains local-only. Only country-year, country-day health, and conflict-year aggregate products may be considered. Event-level conflict records, precise incident locations, person-level records and social media content are out of scope. All datasets require terms, schema, provenance and overlap review.",
+  "intake_note": "Acquisition remains local-only. Only country-year, country-day health, and conflict-year aggregate products may be considered. Event-level conflict records, precise incident locations, person-level records and social media content are out of scope. All datasets require terms, schema, provenance and overlap review. New FAO SOFI 2026 and WFP HungerMap LIVE entries are discovery leads only; no downloads or verification are implied. See source coverage notes and review source terms and model/estimate flags before acquisition.",
   "priority_geographic_review": {
     "reviewed_on": "2026-12-30",
     "purpose": "Improve country-level historical and humanitarian coverage for Palestine, Iran and Sudan without implying that any single source is complete.",
