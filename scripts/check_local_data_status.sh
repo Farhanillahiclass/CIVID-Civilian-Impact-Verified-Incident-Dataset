@@ -72,7 +72,7 @@ PY
 
 echo
 echo "=== GIT IGNORE CHECK ==="
-if git check-ignore -q data/external/.gitignore 2>/dev/null; then
+if git check-ignore -q data/external/__ignore_check__.tmp 2>/dev/null; then
   echo "External data directory ignore rule is active."
 else
   echo "Review .gitignore: external data directory may not be ignored."
