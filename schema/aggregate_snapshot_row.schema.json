@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://civid.example/schema/aggregate_snapshot_row.schema.json",
+  "$id": "https://raw.githubusercontent.com/Farhanillahiclass/CIVID-Civilian-Impact-Verified-Incident-Dataset/master/schema/aggregate_snapshot_row.schema.json",
   "title": "CIVID national aggregate snapshot row",
   "type": "object",
   "additionalProperties": false,
@@ -14,12 +14,45 @@
     "unit"
   ],
   "properties": {
-    "country_name": {"type": "string", "minLength": 1},
-    "country_iso3": {"type": "string", "pattern": "^[A-Z]{3}$"},
-    "year": {"type": "integer", "minimum": 1, "maximum": 9999},
-    "indicator_code": {"type": "string", "minLength": 1},
-    "indicator_name": {"type": "string", "minLength": 1},
-    "value": {"oneOf": [{"type": "number", "minimum": 0}, {"type": "null"}]},
-    "unit": {"type": "string", "minLength": 1}
+    "country_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country_iso3": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "indicator_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "indicator_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "string",
+          "pattern": "^(?:|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    }
   }
 }
