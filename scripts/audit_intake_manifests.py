@@ -26,6 +26,8 @@ def audit_manifest(manifest_path: Path, root: Path) -> list[str]:
         item = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         return [f"{manifest_path}: cannot read valid JSON ({exc})"]
+    if not isinstance(item, dict):
+        return [f"{manifest_path}: manifest root must be a JSON object"]
     required = ("file", "sha256", "rows", "columns", "status")
     missing = [key for key in required if key not in item]
     if missing:
