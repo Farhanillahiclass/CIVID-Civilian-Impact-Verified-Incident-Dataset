@@ -35,6 +35,12 @@ class WorldBankIntakeTests(unittest.TestCase):
         self.assertEqual(rows[0]["country_iso3"], "PAK")
         self.assertEqual(rows[0]["year"], 2020)
 
+    def test_rejects_non_object_data_rows(self):
+        payload = [{"pages": 1}, ["unexpected-row"]]
+        with patch.object(intake, "urlopen", return_value=self.response(payload)):
+            with self.assertRaisesRegex(ValueError, "data row 1 is not an object"):
+                intake.fetch_indicator("SP.POP.TOTL", 1900, 2026)
+
     def test_rejects_invalid_pagination_metadata(self):
         payload = [{"pages": "many"}, []]
         with patch.object(intake, "urlopen", return_value=self.response(payload)):

@@ -70,9 +70,18 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
         rows.extend(result[1])
 
     output = []
-    for row in rows:
+    for index, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            raise ValueError(f"Unexpected World Bank API response: data row {index} is not an object.")
         country = row.get("country") or {}
+        if not isinstance(country, dict):
+            raise ValueError(f"Unexpected World Bank API response: country metadata in row {index} is not an object.")
         region = country.get("region") or {}
+        if not isinstance(region, dict):
+            raise ValueError(f"Unexpected World Bank API response: region metadata in row {index} is not an object.")
+        indicator_info = row.get("indicator") or {}
+        if not isinstance(indicator_info, dict):
+            raise ValueError(f"Unexpected World Bank API response: indicator metadata in row {index} is not an object.")
         code = str(row.get("countryiso3code") or "").upper()
         year = row.get("date")
         # World Bank uses region.id == "NA" for aggregate groups such as income bands.
@@ -85,7 +94,7 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
             "country_iso3": code,
             "year": int(year),
             "indicator_code": indicator,
-            "indicator_name": (row.get("indicator") or {}).get("value") or INDICATORS[indicator][2],
+            "indicator_name": indicator_info.get("value") or INDICATORS[indicator][2],
             "value": row.get("value"),
             "unit": INDICATORS[indicator][1],
         })
