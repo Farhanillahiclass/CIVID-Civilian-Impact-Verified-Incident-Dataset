@@ -44,7 +44,7 @@ The dashboard summarizes catalogue metadata: record counts, domains, platform la
 
 ## Retained-file review
 
-The audited master tree has 63 files:
+Run the live structural catalogue audit at any time:\n\n\`\`\`bash\npython scripts/audit_registry_readiness.py --strict\n\`\`\`\n\nThe command prints JSON summary counts, source-URL groups, licence-review flags, adapter-status counts and validation errors. It does not fetch sources or approve licences.\n\nThe audited master tree has 63 files:
 
 - **10 root files:** repository policy, licences, README, data dictionary, environment and dependency/setup files.
 - **1 workflow file:** GitHub Actions test and generated-artifact checks.
