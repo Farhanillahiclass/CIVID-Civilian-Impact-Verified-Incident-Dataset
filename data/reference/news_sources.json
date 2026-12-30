@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "description": "Public RSS/Atom headline sources. Each source must be reviewed for terms and attribution before being enabled.",
+  "sources": [
+    {
+      "source_id": "un-news",
+      "publisher": "UN News",
+      "feed_url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "feed_host": "news.un.org",
+      "article_hosts": ["news.un.org"],
+      "language": "en",
+      "enabled": true,
+      "reuse_policy": "headline_link_only",
+      "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+      "attribution": "UN News"
+    },
+    {
+      "source_id": "al-jazeera-english",
+      "publisher": "Al Jazeera English",
+      "feed_url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "feed_host": "www.aljazeera.com",
+      "article_hosts": ["www.aljazeera.com", "aljazeera.com"],
+      "language": "en",
+      "enabled": false,
+      "reuse_policy": "headline_link_only",
+      "terms_url": "https://www.aljazeera.com/terms-and-conditions/",
+      "attribution": "Al Jazeera English",
+      "disabled_reason": "Enable only after project maintainers review the publisher's current feed and reuse terms."
+    },
+    {
+      "source_id": "bbc-world",
+      "publisher": "BBC News",
+      "feed_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "feed_host": "feeds.bbci.co.uk",
+      "article_hosts": ["www.bbc.com", "www.bbc.co.uk", "bbc.com", "bbc.co.uk"],
+      "language": "en",
+      "enabled": false,
+      "reuse_policy": "headline_link_only",
+      "terms_url": "https://www.bbc.co.uk/usingthebbc/terms-of-use/",
+      "attribution": "BBC News",
+      "disabled_reason": "BBC terms distinguish personal from business use; obtain appropriate permission before enabling for a public service."
+    }
+  ]
+}
