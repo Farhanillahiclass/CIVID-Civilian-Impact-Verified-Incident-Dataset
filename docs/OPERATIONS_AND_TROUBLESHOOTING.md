@@ -85,7 +85,7 @@ python scripts/acquire_public_aggregates.py --help
 python scripts/acquire_public_aggregates.py --source hcd-country-year
 ```
 
-Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures and read caps before buffering (512 MiB for the selected public-source adapter and 16 MiB for World Bank API responses). Permanent HTTP errors fail immediately. TLS verification is not disabled. World Bank acquisition and aggregate publication require recognized ISO 3166 alpha-3 country/territory codes; region labels such as `HIC` and `WLD` are rejected, with `XKX` explicitly supported for compatibility.
+Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures and read caps before buffering (512 MiB for the selected public-source adapter and 16 MiB for World Bank API responses). Permanent HTTP errors fail immediately. TLS verification is not disabled, and both download clients reject a redirect whose final URL is not HTTPS. World Bank acquisition and aggregate publication require recognized ISO 3166 alpha-3 country/territory codes; region labels such as `HIC` and `WLD` are rejected, with `XKX` explicitly supported for compatibility.
 
 ## 5. Review before any export
 
