@@ -64,6 +64,10 @@ class AggregateSchemaTests(unittest.TestCase):
                 ["year", "country", "email", "value"]
             )
 
+    def test_rejects_duplicate_columns_after_normalisation(self):
+        with self.assertRaisesRegex(ValueError, "duplicate column names"):
+            validate_aggregate_columns(["year", "Year", "country_iso3", "value"])
+
     def test_rejects_missing_country_key(self):
         with self.assertRaises(ValueError):
             validate_aggregate_columns(["year", "indicator", "value"])

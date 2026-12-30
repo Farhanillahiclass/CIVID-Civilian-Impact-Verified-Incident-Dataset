@@ -131,6 +131,12 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
     names = [normalise_column(column) for column in columns]
     if not names or any(not name for name in names):
         raise ValueError("Dataset has an empty or missing column name.")
+    if len(names) != len(set(names)):
+        duplicates = sorted({name for name in names if names.count(name) > 1})
+        raise ValueError(
+            "Rejected schema: duplicate column names after normalisation: "
+            + ", ".join(duplicates)
+        )
     blocked = [
         name for name in names
         if any(part in name for part in FORBIDDEN_COLUMN_PARTS)
