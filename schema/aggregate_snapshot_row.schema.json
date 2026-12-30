@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civid.example/schema/aggregate_snapshot_row.schema.json",
+  "title": "CIVID national aggregate snapshot row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "country_name",
+    "country_iso3",
+    "year",
+    "indicator_code",
+    "indicator_name",
+    "value",
+    "unit"
+  ],
+  "properties": {
+    "country_name": {"type": "string", "minLength": 1},
+    "country_iso3": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "year": {"type": "integer", "minimum": 1, "maximum": 9999},
+    "indicator_code": {"type": "string", "minLength": 1},
+    "indicator_name": {"type": "string", "minLength": 1},
+    "value": {"oneOf": [{"type": "number", "minimum": 0}, {"type": "null"}]},
+    "unit": {"type": "string", "minLength": 1}
+  }
+}
