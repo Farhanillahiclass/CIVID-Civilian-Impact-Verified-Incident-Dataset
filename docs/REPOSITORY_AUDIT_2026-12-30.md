@@ -83,3 +83,13 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - PR #67's domain index is now backed by `scripts/generate_dataset_catalog_index.py`; CI regenerates the index and dashboard and checks for drift.
 - The index groups all 153 registry records across 67 research domains. Its 119 UN SDG entries remain indicator-family discovery leads, not separate acquired files or independent publishers.
 - ISO 3166 alpha-3 validation is enforced at World Bank acquisition and aggregate publication boundaries; region codes are rejected and `XKX` is explicitly supported for compatibility.
+
+
+## Final master verification after PR #72
+
+- Current master: `e74ee2832a6e558d4d4abe56e0bb75eb1467cfa8`.
+- The domain-organized catalogue index is generated from the canonical registry by `scripts/generate_dataset_catalog_index.py`.
+- CI regenerates both `docs/DATASET_CATALOG_INDEX.md` and `output/source_coverage.html` and fails if either committed artifact drifts.
+- PR #72 workflow run #146 and master push run #147 passed 110 unit tests, Python compilation, direct CLI smoke checks, Ruff and generated-artifact reproducibility.
+- Catalogue scope remains 153 metadata records across 67 domains, including 119 UN SDG indicator-family discovery leads. No raw third-party datasets were downloaded or committed.
+- This verification establishes the repository's current synthetic software checks; it does not establish that catalogue sources have been individually acquired, verified, licensed or approved for publication.
