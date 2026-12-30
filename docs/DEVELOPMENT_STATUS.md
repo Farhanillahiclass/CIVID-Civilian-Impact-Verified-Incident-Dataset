@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #82 (`5879d2d3a77f95b5be9a3e06a285267806965f8d`)
+**Current baseline:** `master` after PR #84 (`fe9161f67cb1a2acc379c674664045b2a0f2f1e2`)
 
 ## Current public scope
 
@@ -90,10 +90,11 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #80 documented the official UN SDG API technical path and the separate source-specific licensing gate; PR workflow run #184 and master push run #185 passed.
 - PR #81 reconciled the README and development status, added local dashboard serving instructions and linked the SDG API feasibility review; PR workflow run #187 and master push run #188 passed.
 - PR #82 added dependency-consistency (`pip check`) and whitespace (`git diff --check`) checks to CI; PR workflow run #189 passed.
+- PR #84 fixed Windows snapshot `fsync` by opening the completed temporary file with a writable handle, added a regression test, and documented clean Windows/Git Bash dependency setup. PR workflow run #193 passed; master push run #194 passed.
 
 ## Remaining engineering milestones
 
-1. [IN PROGRESS] Complete the remaining file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts.
+1. [IN PROGRESS] Complete the remaining file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts; the current recursive tree contains 81 entries including 67 files, and the retained-file audit must be refreshed after each structural change.
 2. [DONE] Reconcile the README, source catalogue, SDG index, domain-organized index and dashboard to the 153-record registry across 67 domains. Older local checkouts may still show the previous 58-entry output until synchronized.
 3. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for malformed and boundary inputs.
 4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks passed in CI.
@@ -112,3 +113,13 @@ A release is not ready until:
 - The complete CI suite passes on the exact release candidate commit.
 - Every published aggregate has a reviewed source, licence, provenance manifest and final human publication approval.
 - No unreviewed third-party snapshot or private local data is included in the public repository.
+
+
+## Windows snapshot writer and setup verification — PR #84
+
+- PR #84 merged as `fe9161f67cb1a2acc379c674664045b2a0f2f1e2`.
+- The snapshot writer now opens the completed temporary CSV with `rb+` before calling `os.fsync`, avoiding the Windows bad-file-descriptor failure seen with a read-only handle.
+- A regression test checks that the writable handle remains in use.
+- `setup.sh` installs `requirements-dev.txt`; this includes `requirements.txt` and Ruff. Run setup once rather than repeating the same pip install command.
+- PR workflow run #193 and master push workflow run #194 completed successfully.
+- The current public tree contains 67 files and 14 directories (81 recursive tree entries). The current registry remains 153 catalogue records across 67 domains; there are still zero committed third-party raw data files.
