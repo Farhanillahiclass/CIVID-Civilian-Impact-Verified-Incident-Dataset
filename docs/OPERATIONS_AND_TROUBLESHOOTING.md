@@ -57,6 +57,15 @@ Audit manifests and CSV structure:
 python scripts/audit_intake_manifests.py --root data/external
 ```
 
+Repair missing column metadata only after reviewing the dry-run report:
+
+```bash
+python scripts/repair_intake_manifest_columns.py --root data/external
+python scripts/repair_intake_manifest_columns.py --root data/external --apply
+```
+
+Repair is restricted to non-empty snapshots explicitly marked `local_snapshot_pending_human_review`. Approved, unknown-status, empty, checksum-mismatched or path-escaping manifests are refused. The default is dry-run; `--apply` is an explicit local metadata change.
+
 If no local manifest exists yet, the audit intentionally exits non-zero and reports that no snapshots were audited. This is not a test-suite failure; it means no local acquisition is recorded.
 
 ## 4. Acquire a supported aggregate snapshot
