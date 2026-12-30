@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #88 (`13ed160417234b36a332c7fb5662e57d46e5830f`)
+**Current baseline:** `master` after PR #94 (`43f03521044852723317afb40d9f5af18280e0fa`)
 
 ## Current public scope
 
@@ -24,6 +24,12 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Bounded HTTPS retries for transient failures, with permanent failures and malformed responses handled without unsafe retry loops.
 - Intake-manifest auditing for path containment, checksum, row count and CSV structure.
 - Read-only local dataset inventory that reports manifest counts, integrity state, review status and byte-identical file groups without exposing values or approving snapshots.
+- Conservative local schema-name screening for personal/contact identifiers, precise locations, event-level fields, free text, country-pair and subnational fields; warnings remain separate from integrity status and a clean name scan is not approval.
+- Safe inventory reporting for manifest symlink/path escapes, with synthetic regression coverage.
+- Record-level licence review queues in the registry readiness audit: 147 descriptions contain review markers and six do not; the six no-marker records still require manual review.
+- Dashboard no-results state, CSV export feedback, accessible sort-direction metadata and input/change filter handling, with deterministic generated HTML.
+- Root ignore rules for local raw downloads, Kaggle credentials and the local WDI metadata folder without broadly ignoring all provenance manifests.
+- Source-specific UNHCR terms and data-structure review; local Kaggle snapshots remain pending because their exact publisher/upstream series and schema review are not yet established.
 - Non-destructive manifest column repair tooling, restricted to non-empty pending-review snapshots; approved or unknown-status manifests are refused.
 - Synthetic unit tests for registry, validation, intake, retry, dashboard and export-safety behaviour.
 - Fail-closed legacy export entry point.
@@ -97,13 +103,16 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 
 ## Remaining engineering milestones
 
-1. [IN PROGRESS] Complete the remaining file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts; after PR #86 the repository tree must be recounted and the retained-file audit refreshed. Do not remove files unless they are proven obsolete and have no active references.
-2. [DONE] Reconcile the README, source catalogue, SDG index, domain-organized index and dashboard to the 153-record registry across 67 domains. Older local checkouts may still show the previous 58-entry output until synchronized.
-3. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for malformed and boundary inputs.
-4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks passed in CI.
-5. [IN PROGRESS] Continue expanding regression coverage for dashboard export safety and remaining boundary cases; 129 tests passed in PR #78 run #178.
-6. [DONE for PR #79] Full PR CI passed on the exact candidate, including tests, compilation, Bash syntax checks, direct CLI smoke checks, Ruff and both generated-artifact drift checks.
-7. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
+1. [IN PROGRESS] Continue a file-by-file review of retained acquisition, audit, repair, export, dashboard, test and setup paths. The current structural audit found no clearly disposable retained files; do not delete files without proving they are obsolete, unreferenced and not required for compatibility or CI.
+2. [DONE] Reconcile the README, source catalogue, SDG index, domain-organized index and dashboard to the 153-record registry across 67 domains. These are catalogue leads, not 153 acquired datasets.
+3. [IN PROGRESS] Continue cross-checking JSON Schemas and runtime validators for malformed and boundary inputs, including local schema-name screening.
+4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks pass in CI.
+5. [DONE] Expand regression coverage for registry licence queues, dashboard empty/accessibility states, local schema screening and manifest path/symlink escape handling.
+6. [DONE] Keep public acquisition dry-run by default, require explicit `--execute`, reject bulk source selection and preserve no-overwrite/local-only behaviour.
+7. [IN PROGRESS] Complete source, licence, schema and safe-granularity review for the seven local snapshots. The latest user-provided inventory reported seven integrity-valid pending-review snapshots; none is approved by checksum or field-name screening.
+8. [NEXT] Expand actual acquisitions only from unique, source-backed datasets with verified terms and safe national aggregate schemas. Do not count mirrors, aliases, indicators from one source or catalogue leads as independent downloaded datasets.
+9. [NEXT] Add country-level aggregate maps only after reviewed country/year values, a valid geography key and publication approval exist. Personal/leader/perpetrator galleries and incident-level maps remain outside project scope.
+10. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
 
 ## Release criteria
 
@@ -131,7 +140,7 @@ A release is not ready until:
 - A regression test checks that the writable handle remains in use.
 - `setup.sh` installs `requirements-dev.txt`; this includes `requirements.txt` and Ruff. Run setup once rather than repeating the same pip install command.
 - PR workflow run #193 and master push workflow run #194 completed successfully.
-- The current public tree contains 67 files and 14 directories (81 recursive tree entries). The current registry remains 153 catalogue records across 67 domains; there are still zero committed third-party raw data files.
+- The registry remains 153 catalogue records across 67 domains. These are discovery leads, not acquired datasets; no third-party raw snapshots are committed.
 
 
 ## Explicit acquisition safeguards — PR #88
@@ -141,10 +150,26 @@ A release is not ready until:
 - Bulk source selection is rejected. The World Bank adapter requires one explicit supported indicator.
 - PR workflow run #52734360248 passed dependency consistency, unit tests, compilation, direct CLI checks, Ruff and generated-artifact reproducibility.
 
-## Read-only local dataset inventory — next candidate
+## Recent merged milestones — PRs #89–#94
 
-- Added `scripts/inventory_local_datasets.py` to enumerate local intake manifests, reuse the established integrity audit, report pending/invalid states and detect byte-identical file content by SHA-256.
-- Added seven synthetic tests for valid pending snapshots, duplicate content, checksum mismatch, path escape, missing roots, empty inventories and a file-change race during hashing.
-- Added `docs/LOCAL_DATASET_INVENTORY.md` and updated the main README with inventory commands.
-- The inventory never prints dataset values, makes network requests, edits snapshots, changes review status or approves publication.
-- Candidate branch: `feat/local-dataset-inventory`. Full CI validation and PR merge are still pending.
+- **PR #89 — read-only local dataset inventory:** merged as `09ab00e0628598b071842c4a21f914f7e8dc7d87`; pull-request CI passed. Added manifest inventory, integrity counts, SHA-256 duplicate detection and local inventory documentation.
+- **PR #90 — project audit and local protections:** merged as `75320fd7182be887f9897e307a373bbe39f9bbf3`; PR run #212 and master push run #214 passed. Added the staged project audit/roadmap, README link and narrow ignore rules for local downloads and credentials.
+- **PR #91 — actionable licence review:** merged as `e2968bfaab635d39fa8adf3b7a176113362d9695`; PR run #213 and master push run #216 passed. The readiness report now exposes record-level licence descriptions with review markers separately from the six descriptions without markers; neither list represents licence approval.
+- **PR #92 — dashboard accessibility and empty states:** merged as `c499d70a34a6a0c80e2d55a686cedc7da411be00`; PR run #217 and master push run #218 passed. Added no-results feedback, CSV export feedback, `aria-sort` state and robust input/change filter events.
+- **PR #93 — local schema safety screening:** merged as `f3a33a0d0f8a9934c70416fe8f1909dabf1d7860`; PR run #221 and master push run #222 passed. Added conservative column-name warnings and symlink/path-escape inventory handling. A clean name scan remains pending human review.
+- **PR #94 — UNHCR source review:** merged as `43f03521044852723317afb40d9f5af18280e0fa`; PR run #223 passed. Added official UNHCR API/terms/data-structure guidance and linked it from the README and local inventory guide. The local Kaggle UNHCR snapshots remain pending source, licence and schema review.
+
+## Local dataset inventory and schema safety
+
+- `scripts/inventory_local_datasets.py` enumerates local intake manifests, reuses the established integrity audit, reports pending/invalid states and detects byte-identical file content by SHA-256.
+- The inventory now also screens manifest-declared field names for obvious personal/contact identifiers, precise locations, event-level fields, free text, country-pair and subnational dimensions.
+- Schema warnings are reported separately from integrity status. A clean name scan does not prove safe aggregation; actual schema semantics, definitions, source lineage, licence and methodology still require human review.
+- The inventory does not publish, approve or delete local snapshots. Local files remain under the ignored data directory.
+
+## Current verification and data-count interpretation
+
+- PR #90–#94 pull-request CI runs passed the full suite, dependency consistency, compilation, CLI checks, Ruff, whitespace and generated-artifact reproducibility.
+- PR #93 master push workflow run #222 passed.
+- The registry contains 153 catalogue records across 67 domains, including 119 SDG indicator-family leads and 34 other source records. This is not a count of 153 downloaded datasets.
+- The latest local inventory supplied in this conversation reported seven integrity-valid snapshots, zero invalid snapshots and zero duplicate-content groups. They all remain pending human review.
+- No verified public dataset release is claimed; no raw third-party snapshots are committed.
