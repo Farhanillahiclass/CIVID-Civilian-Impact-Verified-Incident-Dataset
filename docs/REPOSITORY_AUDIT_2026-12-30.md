@@ -93,3 +93,10 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - PR #72 workflow run #146 and master push run #147 passed 110 unit tests, Python compilation, direct CLI smoke checks, Ruff and generated-artifact reproducibility.
 - Catalogue scope remains 153 metadata records across 67 domains, including 119 UN SDG indicator-family discovery leads. No raw third-party datasets were downloaded or committed.
 - This verification establishes the repository's current synthetic software checks; it does not establish that catalogue sources have been individually acquired, verified, licensed or approved for publication.
+
+
+## Final documentation verification update
+
+- The current master documentation baseline is `08b75cded5e1ae7a3e7a368ef59bcf71805180c1`.
+- The development status records PR #72's 110-test verification and the successful post-merge master run #147.
+- The follow-up documentation-only master run #149 also passed.
