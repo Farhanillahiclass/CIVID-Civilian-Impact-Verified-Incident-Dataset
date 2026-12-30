@@ -1,5 +1,6 @@
 import json
 import unittest
+from pathlib import Path
 
 from scripts.audit_registry_readiness import audit_registry
 
@@ -7,7 +8,8 @@ from scripts.audit_registry_readiness import audit_registry
 class RegistryReadinessAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with open("data/reference/global_dataset_registry.json", encoding="utf-8") as stream:
+        registry_path = Path(__file__).resolve().parents[1] / "data" / "reference" / "global_dataset_registry.json"
+        with registry_path.open(encoding="utf-8") as stream:
             cls.registry = json.load(stream)
         cls.report = audit_registry(cls.registry)
 
@@ -45,6 +47,10 @@ class RegistryReadinessAuditTests(unittest.TestCase):
         self.assertTrue(any("duplicate catalogue ID" in error for error in report["validation_errors"]))
         self.assertTrue(any("URL must be absolute HTTP(S)" in error for error in report["validation_errors"]))
         self.assertTrue(any("missing required fields" in error for error in report["validation_errors"]))
+
+    def test_malformed_alias_ids_are_reported(self):
+        report = audit_registry({"datasets": [{"id": "one", "alias_ids": "not-a-list"}]})
+        self.assertTrue(any("alias_ids must be a list" in error for error in report["validation_errors"]))
 
     def test_alias_collisions_are_reported(self):
         registry = {"datasets": [
