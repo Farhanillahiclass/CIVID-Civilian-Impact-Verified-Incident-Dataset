@@ -15,6 +15,7 @@ class HistoricalCoverageAuditTests(unittest.TestCase):
         self.assertIsNone(parse_year(""))
         self.assertIsNone(parse_year("1900-02-30"))
         self.assertIsNone(parse_year("2026"))
+        self.assertIsNone(parse_year("2026-12-30garbage"))
 
     def test_full_target_range_includes_empty_years(self):
         with tempfile.TemporaryDirectory() as directory:
