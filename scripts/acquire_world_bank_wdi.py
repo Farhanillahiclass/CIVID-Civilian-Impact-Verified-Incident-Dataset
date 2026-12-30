@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Acquire selected World Bank country/economy-year indicators locally.
+"""Acquire selected World Bank national country-year indicators locally.
 
 Third-party snapshots and manifests are written under data/external/ (Git-ignored).
-Only country/economy rows are retained; World Bank regional and income aggregates
+Only ISO3 country/territory rows are retained; World Bank regional and income aggregates
 are excluded. This script does not verify the meaning or quality of source values.
 """
 from __future__ import annotations
@@ -182,8 +182,8 @@ def write_snapshot(indicator: str, rows: list[dict], start_year: int, end_year: 
             "sha256": digest,
             "status": "local_snapshot_pending_human_review",
             "limitations": [
-                "World Bank country/economy coverage varies by indicator and year.",
-                "Regional and income-group aggregate rows are excluded; country and economy definitions still require review.",
+                "World Bank country/territory coverage varies by indicator and year.",
+                "Regional and income-group aggregate rows are excluded; country and territory definitions still require review.",
                 "Missing values are preserved as blank values and are not zero.",
                 "This snapshot is not independently verified and must not be combined with overlapping source estimates.",
             ],
@@ -221,7 +221,7 @@ def main() -> int:
         try:
             rows = fetch_indicator(indicator, args.start_year, args.end_year)
             path = write_snapshot(indicator, rows, args.start_year, args.end_year)
-            print(f"Saved {indicator}: {len(rows):,} country/economy-year rows -> {path}")
+            print(f"Saved {indicator}: {len(rows):,} country-year rows -> {path}")
         except Exception as exc:
             failures.append((indicator, str(exc)))
             print(f"FAILED {indicator}: {exc}")
