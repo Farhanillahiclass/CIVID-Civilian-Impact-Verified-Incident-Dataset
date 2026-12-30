@@ -31,6 +31,7 @@ python -m unittest discover -s tests -v
 python -m compileall -q scripts tests
 python -m ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
+python scripts/generate_dataset_catalog_index.py
 ```
 
 Expected outcomes:
@@ -38,6 +39,7 @@ Expected outcomes:
 - Compilation exits with code 0 and no error output.
 - Ruff prints `All checks passed!`.
 - Dashboard generation reports the current catalogue count and writes `output/source_coverage.html`.
+- Catalogue-index generation writes `docs/DATASET_CATALOG_INDEX.md`, grouping every registry record by research domain.
 
 The unit suite uses synthetic fixtures. It does not download third-party data or approve sources.
 
@@ -74,7 +76,7 @@ python scripts/acquire_public_aggregates.py --help
 python scripts/acquire_public_aggregates.py --source hcd-country-year
 ```
 
-Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures and read caps before buffering (512 MiB for the selected public-source adapter and 16 MiB for World Bank API responses). Permanent HTTP errors fail immediately. TLS verification is not disabled.
+Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures and read caps before buffering (512 MiB for the selected public-source adapter and 16 MiB for World Bank API responses). Permanent HTTP errors fail immediately. TLS verification is not disabled. World Bank acquisition and aggregate publication require recognized ISO 3166 alpha-3 country/territory codes; region labels such as `HIC` and `WLD` are rejected, with `XKX` explicitly supported for compatibility.
 
 ## 5. Review before any export
 

@@ -47,7 +47,7 @@ The default request range is 1900–2026, but this does not imply observations e
 
 CSV snapshots and SHA-256 manifests are written to `data/external/world_bank_wdi/`. The `data/external/` directory is Git-ignored; third-party data is not uploaded to this repository.
 
-Every manifest is marked `local_snapshot_pending_human_review`. Before analysis, check indicator definitions, source metadata, country/territory coverage, revisions, missingness and reuse terms. Regional and income-group aggregates are excluded, but country/territory boundaries and historical names still require review.
+Every manifest is marked `local_snapshot_pending_human_review`. Before analysis, check indicator definitions, source metadata, country/territory coverage, revisions, missingness and reuse terms. Regional and income-group aggregates are excluded. Current and historic ISO 3166 alpha-3 country/territory codes are validated with `pycountry`, with an explicit `XKX` compatibility exception; three-letter region codes such as `HIC` and `WLD` are rejected. Country/territory boundaries and historical naming still require source-level review.
 
 These are contextual development, health and displacement indicators, not direct measures of civilian harm. Do not combine population, health, displacement, conflict and disaster indicators into one score or total. Do not treat missing values as zero or assume overlapping source estimates are independent.
 
