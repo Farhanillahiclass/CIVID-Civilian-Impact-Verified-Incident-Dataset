@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #84 (`fe9161f67cb1a2acc379c674664045b2a0f2f1e2`)
+**Current baseline:** `master` after PR #86 (`488e35712a34dcf252913566797ee4af96161ea8`)
 
 ## Current public scope
 
@@ -34,6 +34,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Atomic aggregate CSV and provenance-sidecar publication with rollback on sidecar failure.
 - Dashboard regression test comparing committed HTML with the registry renderer.
 - Dashboard source explorer with search, domain/platform/status/licence-note filters, sortable columns, pagination and filtered CSV export; all controls operate on canonical registry metadata only.
+- Platform filter options and row attributes are generated from normalized registry platform labels; regression coverage checks platform summary counts, filtering and generated HTML consistency.
 - Spreadsheet-formula neutralization for exported catalogue CSV cells that begin with formula characters.
 - Both aggregate acquisition clients reject non-HTTPS redirects before reading response bodies.
 - Dashboard CSV export neutralizes cells beginning with spreadsheet formula characters while preserving UTF-8 and CSV row formatting.
@@ -91,10 +92,11 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #81 reconciled the README and development status, added local dashboard serving instructions and linked the SDG API feasibility review; PR workflow run #187 and master push run #188 passed.
 - PR #82 added dependency-consistency (`pip check`) and whitespace (`git diff --check`) checks to CI; PR workflow run #189 passed.
 - PR #84 fixed Windows snapshot `fsync` by opening the completed temporary file with a writable handle, added a regression test, and documented clean Windows/Git Bash dependency setup. PR workflow run #193 passed; master push run #194 passed.
+- PR #86 added platform-level filtering to the source-coverage dashboard and updated its generated HTML, tests and documentation. The first CI attempt exposed stale generated platform option values; the fix normalized those values, and workflow run #198 passed before PR #86 was squash-merged as `488e35712a34dcf252913566797ee4af96161ea8`.
 
 ## Remaining engineering milestones
 
-1. [IN PROGRESS] Complete the remaining file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts; the current recursive tree contains 81 entries including 67 files, and the retained-file audit must be refreshed after each structural change.
+1. [IN PROGRESS] Complete the remaining file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts; after PR #86 the repository tree must be recounted and the retained-file audit refreshed. Do not remove files unless they are proven obsolete and have no active references.
 2. [DONE] Reconcile the README, source catalogue, SDG index, domain-organized index and dashboard to the 153-record registry across 67 domains. Older local checkouts may still show the previous 58-entry output until synchronized.
 3. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for malformed and boundary inputs.
 4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks passed in CI.
@@ -114,6 +116,12 @@ A release is not ready until:
 - Every published aggregate has a reviewed source, licence, provenance manifest and final human publication approval.
 - No unreviewed third-party snapshot or private local data is included in the public repository.
 
+
+## Dashboard platform filter — PR #86
+
+- PR #86 merged as `488e35712a34dcf252913566797ee4af96161ea8` after workflow run #198 passed.
+- Added a platform selector alongside domain, status and licence-note filters. Platform values are normalized consistently between registry rows, generated options and browser filtering.
+- The generated dashboard remains reproducible from the registry; no dataset records or raw data were added by this feature.
 
 ## Windows snapshot writer and setup verification — PR #84
 
