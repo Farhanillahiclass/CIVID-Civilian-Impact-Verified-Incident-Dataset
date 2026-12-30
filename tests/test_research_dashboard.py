@@ -18,7 +18,7 @@ class ResearchDashboardTests(unittest.TestCase):
     def test_image_requires_all_review_and_licence_gates(self):
         base = {
             "media_type": "image",
-            "subject_type": "infrastructure",
+            "subject_type": "tower",
             "image_license": "CC BY 4.0",
             "ethics_review_status": "approved",
             "contains_identifiable_person": "false",
