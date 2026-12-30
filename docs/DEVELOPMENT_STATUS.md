@@ -73,6 +73,14 @@ Last reviewed: 2026-12-30
 - Listed metadata-only country-specific discovery leads and source-specific licensing, attribution, unit-of-observation, and overlap cautions.
 - No figures or incident rows were imported. Source discovery remains staging-only and human review is required.
 
+## Historical dashboard and coverage plan (2026-12-30)
+
+- Rebased the read-only dashboard, its synthetic tests, and historical coverage documentation onto the current `master` tip rather than merging the stale dashboard branch.
+- Dashboard output contains source-linked aggregate record counts and evidence-status filters; it excludes person-level records, precise incident locations, free-text notes, and summed casualty totals.
+- Historical year coverage is a research target, not a completeness claim. Current counts must come from the latest read-only coverage audit, not copied branch snapshots.
+- Contextual imagery remains empty unless licence, ethics review, non-identifiability, and non-graphic requirements are all satisfied.
+- Dashboard tests are authored but have not been executed in this environment. No test pass is claimed.
+
 ## Verification status
 
 The repository has not yet had a complete local execution and test pass confirmed in this development session. Do not describe the full pipeline or test suite as passing until the commands have actually been run and their results recorded.
