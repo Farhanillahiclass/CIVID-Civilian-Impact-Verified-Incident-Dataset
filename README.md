@@ -77,6 +77,7 @@ python -m pip install -r requirements-dev.txt  # provides Ruff in this environme
 python -m ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
 python scripts/generate_dataset_catalog_index.py
+python -m http.server 8000 --directory output  # open localhost:8000/source_coverage.html
 ```
 
 If `ruff` is reported as `command not found`, install the development dependencies first with `python -m pip install -r requirements-dev.txt`, then run `python -m ruff check --select E4,E7,E9,F scripts tests`. Using `python -m ruff` ensures the linter is invoked from the active Python environment.
