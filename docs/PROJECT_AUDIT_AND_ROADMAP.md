@@ -76,6 +76,16 @@ The latest user-provided inventory reports seven manifests and seven integrity-v
 - Review all public assets for licence, privacy, safety and relevance.
 - Merge only PRs whose exact head SHA has all required checks passing.
 
+## Delivery progress after the initial audit
+
+- **PR #90:** published this audit/roadmap, linked it from the README and added narrow local data/credential ignore rules.
+- **PR #91:** made the licence review queue actionable at record level; descriptions without review markers are explicitly still pending human review.
+- **PR #92:** improved dashboard no-results feedback, export status feedback and accessible sorting.
+- **PR #93:** added local schema-name screening for obvious personal, event-level, country-pair, subnational and precise-location fields; no-name-flag results still require human review.
+- **PR #94:** documented UNHCR API use limitations, terms, data dimensions and the review requirements for the local Kaggle UNHCR snapshots.
+
+The current delivery priority is source-specific provenance and safe-granularity review of local snapshots, followed by carefully verified source expansion. The existing 153 registry entries remain catalogue leads, not 153 downloaded datasets. Country maps remain deferred until approved country-level values and a valid geography contract exist. Personal/leader/perpetrator image galleries and incident-level maps are not project features.
+
 ## 5. Completion criteria
 
 CIVID is ready for a public research release only when the documented scope is enforced end-to-end; registry records are traceable; each published value has source, licence, methodology, coverage and review provenance; no unsafe granularity is exposed; the dashboard accurately communicates evidence state; generated outputs are reproducible; and all tests and documentation checks pass.
