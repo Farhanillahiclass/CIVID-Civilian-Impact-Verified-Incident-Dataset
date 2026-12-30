@@ -29,11 +29,17 @@ class WorldBankIntakeTests(unittest.TestCase):
                  "countryiso3code": "HIC", "date": "2020", "indicator": {"value": "Population"}, "value": 1},
             ],
         ]
-        with patch("urllib.request.urlopen", return_value=self.response(payload)):
+        with patch.object(intake, "urlopen", return_value=self.response(payload)):
             rows = intake.fetch_indicator("SP.POP.TOTL", 1900, 2026)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["country_iso3"], "PAK")
         self.assertEqual(rows[0]["year"], 2020)
+
+    def test_reports_world_bank_api_error_payload(self):
+        payload = [{"message": [{"key": "Invalid value", "value": "Indicator unavailable"}]}]
+        with patch.object(intake, "urlopen", return_value=self.response(payload)):
+            with self.assertRaisesRegex(ValueError, "Indicator unavailable"):
+                intake.fetch_page("https://example.invalid/test")
 
     def test_rejects_unknown_indicator(self):
         with self.assertRaises(ValueError):
