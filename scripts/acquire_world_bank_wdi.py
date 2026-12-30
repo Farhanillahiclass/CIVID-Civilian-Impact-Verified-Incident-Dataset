@@ -10,13 +10,16 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import math
 import os
 import re
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,12 +31,43 @@ INDICATORS = {
     "SH.DYN.MORT": ("under_five_mortality", "deaths_per_1000_live_births", "Mortality rate, under-5"),
     "SM.POP.FDIP": ("forcibly_displaced_people", "persons", "Forcibly displaced people"),
 }
+LOGGER = logging.getLogger(__name__)
+RETRYABLE_HTTP_STATUSES = {408, 425, 429, 500, 502, 503, 504}
+
+
+def fetch_url_bytes(url: str, *, timeout: int = 60, attempts: int = 3) -> bytes:
+    """Fetch an HTTPS API response with bounded retries for transient failures."""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        raise ValueError("World Bank API requests require an absolute HTTPS URL.")
+    if isinstance(attempts, bool) or not isinstance(attempts, int) or attempts < 1:
+        raise ValueError("attempts must be a positive integer.")
+    request = Request(url, headers={"User-Agent": "CIVID-research/1.0"})
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                payload = response.read()
+            if not payload:
+                raise ValueError("World Bank API returned an empty response.")
+            return payload
+        except HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_STATUSES:
+                raise
+            last_error = exc
+        except (URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+        if attempt + 1 < attempts:
+            delay = 0.5 * (2 ** attempt)
+            LOGGER.warning(
+                "Transient World Bank API failure; retry %s/%s in %.1f seconds.",
+                attempt + 1, attempts, delay,
+            )
+            time.sleep(delay)
+    raise RuntimeError(f"World Bank API request failed after {attempts} attempts: {url}") from last_error
 
 
 def fetch_page(url: str) -> list:
-    request = Request(url, headers={"User-Agent": "CIVID-research/1.0"})
-    with urlopen(request, timeout=60) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    payload = json.loads(fetch_url_bytes(url).decode("utf-8"))
     if isinstance(payload, list) and len(payload) == 1 and isinstance(payload[0], dict):
         messages = payload[0].get("message")
         if messages:
