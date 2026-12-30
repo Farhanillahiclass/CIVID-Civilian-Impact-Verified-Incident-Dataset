@@ -22,7 +22,8 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - World Bank WDI aggregate intake with response and metadata validation.
 - ISO 3166 alpha-3 country/territory validation at World Bank acquisition and aggregate publication boundaries, including historic codes and explicit `XKX` compatibility support; region codes such as `HIC` and `WLD` are rejected.
 - Bounded HTTPS retries for transient failures, with permanent failures and malformed responses handled without unsafe retry loops.
-- Intake-manifest auditing for path containment, checksum, row count and CSV structure.\n- Read-only local dataset inventory that reports manifest counts, integrity state, review status and byte-identical file groups without exposing values or approving snapshots.
+- Intake-manifest auditing for path containment, checksum, row count and CSV structure.
+- Read-only local dataset inventory that reports manifest counts, integrity state, review status and byte-identical file groups without exposing values or approving snapshots.
 - Non-destructive manifest column repair tooling, restricted to non-empty pending-review snapshots; approved or unknown-status manifests are refused.
 - Synthetic unit tests for registry, validation, intake, retry, dashboard and export-safety behaviour.
 - Fail-closed legacy export entry point.
