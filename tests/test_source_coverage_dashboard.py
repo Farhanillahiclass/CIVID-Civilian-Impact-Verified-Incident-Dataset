@@ -1,6 +1,7 @@
 import unittest
+from pathlib import Path
 
-from scripts.generate_source_coverage_dashboard import render_dashboard, summarize_registry, validate_registry_scope
+from scripts.generate_source_coverage_dashboard import load_registry, render_dashboard, summarize_registry, validate_registry_scope
 
 
 class SourceCoverageDashboardTests(unittest.TestCase):
@@ -20,6 +21,12 @@ class SourceCoverageDashboardTests(unittest.TestCase):
                 }
             ]
         }
+
+
+    def test_committed_dashboard_matches_registry_renderer(self):
+        root = Path(__file__).resolve().parents[1]
+        committed = (root / "output" / "source_coverage.html").read_text(encoding="utf-8")
+        self.assertEqual(committed, render_dashboard(load_registry()))
 
     def test_summary_counts_catalogue_entries_and_domains(self):
         result = summarize_registry(self.registry)
