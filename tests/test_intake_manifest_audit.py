@@ -20,8 +20,9 @@ class IntakeManifestAuditTests(unittest.TestCase):
             "columns": ["year", "country_iso3", "value"],
             "status": "local_snapshot_pending_human_review",
         }
-        (folder / "snapshot.manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-        return data, folder / "snapshot.manifest.json"
+        manifest_path = folder / "snapshot.manifest.json"
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        return data, manifest_path
 
     def test_accepts_matching_manifest_and_csv(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -82,6 +83,47 @@ class IntakeManifestAuditTests(unittest.TestCase):
             count, errors = audit_root(Path(tmp))
             self.assertEqual(count, 0)
             self.assertTrue(any("No intake manifests" in error for error in errors))
+
+    def test_rejects_empty_manifest_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, manifest_path = self.write_snapshot(root)
+            item = json.loads(manifest_path.read_text(encoding="utf-8"))
+            item["status"] = " "
+            manifest_path.write_text(json.dumps(item), encoding="utf-8")
+            _, errors = audit_root(root)
+            self.assertTrue(any("status must be a non-empty string" in error for error in errors))
+
+    def test_rejects_duplicate_manifest_columns_after_normalisation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, manifest_path = self.write_snapshot(root)
+            item = json.loads(manifest_path.read_text(encoding="utf-8"))
+            item["columns"] = ["country-code", "country code", "year"]
+            manifest_path.write_text(json.dumps(item), encoding="utf-8")
+            _, errors = audit_root(root)
+            self.assertTrue(any("manifest columns contain duplicates" in error for error in errors))
+
+    def test_detects_malformed_csv_row_width_without_printing_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data, manifest_path = self.write_snapshot(root, "year,country_iso3,value\n2020,PAK\n")
+            item = json.loads(manifest_path.read_text(encoding="utf-8"))
+            item["sha256"] = hashlib.sha256(data.read_bytes()).hexdigest()
+            manifest_path.write_text(json.dumps(item), encoding="utf-8")
+            _, errors = audit_root(root)
+            self.assertTrue(any("field count different from its header" in error for error in errors))
+            self.assertFalse(any("2020" in error or "PAK" in error for error in errors))
+
+    def test_rejects_non_string_file_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, manifest_path = self.write_snapshot(root)
+            item = json.loads(manifest_path.read_text(encoding="utf-8"))
+            item["file"] = None
+            manifest_path.write_text(json.dumps(item), encoding="utf-8")
+            _, errors = audit_root(root)
+            self.assertTrue(any("file must be a non-empty relative path" in error for error in errors))
 
 
 if __name__ == "__main__":
