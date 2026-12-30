@@ -58,8 +58,7 @@ class AggregateExportTests(unittest.TestCase):
         self.manifest_path.write_text(json.dumps(self.manifest), encoding="utf-8")
 
     def test_exports_only_allowlisted_aggregate_columns_and_preserves_missing(self):
-        manifest, rows = exports.load_reviewed_snapshot(self.manifest_path, self.intake)
-        path = exports.write_export(manifest, rows, self.output)
+        path = exports.write_export(self.manifest_path, self.intake, self.output)
         with path.open(encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream)
             self.assertEqual(reader.fieldnames, list(exports.OUTPUT_COLUMNS))
@@ -72,6 +71,20 @@ class AggregateExportTests(unittest.TestCase):
         self.manifest["status"] = "local_snapshot_pending_human_review"
         self.save_manifest()
         with self.assertRaisesRegex(exports.ExportError, "not explicitly approved"):
+            exports.load_reviewed_snapshot(self.manifest_path, self.intake)
+
+
+    def test_rejects_empty_snapshot(self):
+        self.rows = []
+        self.write_rows()
+        self.refresh_integrity()
+        with self.assertRaisesRegex(exports.ExportError, "positive integer"):
+            exports.load_reviewed_snapshot(self.manifest_path, self.intake)
+
+    def test_rejects_naive_review_datetime(self):
+        self.manifest["human_review"]["reviewed_at"] = "2026-12-30T12:00:00"
+        self.save_manifest()
+        with self.assertRaisesRegex(exports.ExportError, "ISO date or datetime"):
             exports.load_reviewed_snapshot(self.manifest_path, self.intake)
 
     def test_rejects_missing_licence_metadata(self):
@@ -123,12 +136,16 @@ class AggregateExportTests(unittest.TestCase):
             manifest_schema["properties"]["status"]["const"],
             exports.APPROVED_STATUS,
         )
+        self.assertEqual(manifest_schema["properties"]["rows"]["minimum"], 1)
+        self.assertIn(
+            "runtime",
+            row_schema["properties"]["country_iso3"]["description"].lower(),
+        )
 
     def test_refuses_overwrite(self):
-        manifest, rows = exports.load_reviewed_snapshot(self.manifest_path, self.intake)
-        exports.write_export(manifest, rows, self.output)
+        exports.write_export(self.manifest_path, self.intake, self.output)
         with self.assertRaisesRegex(exports.ExportError, "overwrite"):
-            exports.write_export(manifest, rows, self.output)
+            exports.write_export(self.manifest_path, self.intake, self.output)
 
     def test_rejects_snapshot_path_escape(self):
         self.manifest["file"] = "../outside.csv"
@@ -167,7 +184,6 @@ class AggregateExportTests(unittest.TestCase):
             exports.load_reviewed_snapshot(self.manifest_path, self.intake)
 
     def test_rolls_back_csv_if_sidecar_publication_fails(self):
-        manifest, rows = exports.load_reviewed_snapshot(self.manifest_path, self.intake)
         real_link = os.link
         calls = 0
 
@@ -180,7 +196,7 @@ class AggregateExportTests(unittest.TestCase):
 
         with patch("scripts.build_aggregate_exports.os.link", side_effect=fail_second_link):
             with self.assertRaisesRegex(OSError, "simulated"):
-                exports.write_export(manifest, rows, self.output)
+                exports.write_export(self.manifest_path, self.intake, self.output)
         self.assertFalse((self.output / "sample_source.csv").exists())
         self.assertFalse((self.output / "sample_source.manifest.json").exists())
         self.assertEqual(list(self.output.iterdir()), [])
@@ -188,9 +204,8 @@ class AggregateExportTests(unittest.TestCase):
     def test_refuses_existing_sidecar_without_creating_csv(self):
         self.output.mkdir()
         (self.output / "sample_source.manifest.json").write_text("reserved", encoding="utf-8")
-        manifest, rows = exports.load_reviewed_snapshot(self.manifest_path, self.intake)
         with self.assertRaisesRegex(exports.ExportError, "overwrite"):
-            exports.write_export(manifest, rows, self.output)
+            exports.write_export(self.manifest_path, self.intake, self.output)
         self.assertFalse((self.output / "sample_source.csv").exists())
 
 
