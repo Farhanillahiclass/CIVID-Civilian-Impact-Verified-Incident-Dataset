@@ -141,6 +141,11 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
             "country_iso3", "country_of_origin", "country_of_asylum",
             "country_of_residence", "country_of_origin_iso",
             "country_of_asylum_iso",
+            # Historical H-DATA country identifiers; keep source systems distinct.
+            "isd_country", "isd_code",
+            "cow_country", "cow_code",
+            "v_dem_country", "v_dem_code",
+            "gw_code",
         } or name.startswith("country_")
         for name in names
     )
