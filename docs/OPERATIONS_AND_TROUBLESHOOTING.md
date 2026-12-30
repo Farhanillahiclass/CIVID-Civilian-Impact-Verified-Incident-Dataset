@@ -16,7 +16,7 @@ Expected result includes:
 [next] Run: python -m unittest discover -s tests -v
 ```
 
-The setup installs core/test dependencies only. Optional community and source adapters require:
+The setup installs core/test dependencies, including Ruff. If Ruff is unavailable in the active Python environment, run `python -m pip install -r requirements-dev.txt` and invoke it as `python -m ruff`. Optional community and source adapters require:
 
 ```bash
 python -m pip install -r requirements-data-intake.txt
@@ -29,7 +29,7 @@ Run the same checks used by GitHub Actions:
 ```bash
 python -m unittest discover -s tests -v
 python -m compileall -q scripts tests
-ruff check --select E4,E7,E9,F scripts tests
+python -m ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
 ```
 
@@ -74,7 +74,7 @@ python scripts/acquire_public_aggregates.py --help
 python scripts/acquire_public_aggregates.py --source hcd-country-year
 ```
 
-Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures. Permanent HTTP errors fail immediately. TLS verification is not disabled.
+Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures and read caps before buffering (512 MiB for the selected public-source adapter and 16 MiB for World Bank API responses). Permanent HTTP errors fail immediately. TLS verification is not disabled.
 
 ## 5. Review before any export
 
@@ -107,6 +107,7 @@ The gate refuses pending-review manifests, incomplete metadata, unsafe paths, ch
 |---|---|
 | HTTP 429 or 5xx | A temporary service/rate-limit issue may be retried automatically. If retries are exhausted, wait and retry later. |
 | HTTP 400/401/403/404 | Permanent request or access error; it is not retried. Recheck the documented endpoint and source availability. Do not bypass access controls. |
+| Response exceeds the configured size cap | The download is rejected before the full response is buffered. Review whether the endpoint or requested product is appropriate; do not simply remove the cap. |
 | Empty API result | No observations were returned for that indicator and period. No snapshot is written; review the official coverage metadata. |
 | Existing CSV or manifest | The writer refuses overwrites to protect prior snapshots. Preserve the existing file and use a separate reviewed workflow for a new version. |
 | Manifest checksum or row-count mismatch | The snapshot and manifest do not agree. Do not export it; investigate provenance and integrity first. |
@@ -114,6 +115,10 @@ The gate refuses pending-review manifests, incomplete metadata, unsafe paths, ch
 | Dashboard differs from registry | Run the dashboard generator, inspect the generated change, and commit the regenerated HTML with the registry update. |
 | Git shows external data as untracked | Check `.gitignore` with `git check-ignore data/external/example.csv`. Never force-add third-party raw snapshots. |
 
-## 8. Public release boundary
+## 8. Catalogue navigation
+
+The canonical registry contains 153 discovery records across 67 research domains. Browse them in the [domain-organized catalogue index](DATASET_CATALOG_INDEX.md). These are catalogue records, not downloaded or verified datasets; the 119 SDG indicator-family entries refer to one official database and require series-level review.
+
+## 9. Public release boundary
 
 The public product accepts national aggregate research only. Do not add event/incident, person/victim, social-media, precise-location, imagery or operational/tactical records. Historical legacy commits are not erased by current-branch cleanup. The project does not claim to be an official casualty register or an independent source of truth.
