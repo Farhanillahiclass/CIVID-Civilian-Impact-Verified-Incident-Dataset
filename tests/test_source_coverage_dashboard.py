@@ -17,6 +17,7 @@ class SourceCoverageDashboardTests(unittest.TestCase):
                     "coverage": "Global country-year series",
                     "unit": "country_indicator_year",
                     "status": "discovery_only",
+                    "licence": "Review exact source terms before reuse",
                     "url": "https://example.org/data",
                 }
             ]
