@@ -79,6 +79,33 @@ class DatasetRegistryContractTests(unittest.TestCase):
     def test_registry_declares_aggregate_only_status(self):
         self.assertEqual(self.registry["status"], "aggregate_discovery_only")
 
+    def test_registry_has_more_than_100_catalogue_records(self):
+        self.assertGreaterEqual(len(self.datasets), 100)
+
+    def test_sdg_indicator_family_codes_are_present_and_unique(self):
+        sdg_items = [
+            item for item in self.datasets
+            if item.get("catalogue_group") == "UN Global SDG Indicator Database"
+        ]
+        self.assertGreaterEqual(len(sdg_items), 100)
+        codes = [item.get("series_code") for item in sdg_items]
+        self.assertTrue(all(isinstance(code, str) and code.strip() for code in codes))
+        self.assertEqual(len(codes), len(set(codes)))
+        for item in sdg_items:
+            self.assertRegex(item["series_code"], r"^\\d+\\.(?:\\d+|[a-z])\\.\\d+$")
+            self.assertEqual(item["unit"], "country_indicator_year")
+            self.assertEqual(item["status"], "discovery_only_pending_series_metadata_and_terms_review")
+
+    def test_alias_ids_do_not_collide_with_canonical_dataset_ids(self):
+        canonical_ids = {item["id"] for item in self.datasets}
+        alias_ids = [
+            alias
+            for item in self.datasets
+            for alias in item.get("alias_ids", [])
+        ]
+        self.assertEqual(len(alias_ids), len(set(alias_ids)))
+        self.assertFalse(canonical_ids.intersection(alias_ids))
+
 
 if __name__ == "__main__":
     unittest.main()
