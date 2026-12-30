@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import io
 import json
 import tempfile
 import unittest
@@ -68,12 +67,10 @@ class FakeResponse:
 
 class PublicNewsTests(unittest.TestCase):
     def test_source_requires_https_and_matching_feed_host(self):
-        bad = dict(SOURCE, feed_url="http://feeds.example.test/world.xml")
         with self.assertRaises(FeedError):
-            validate_source(bad)
-        bad = dict(SOURCE, feed_url="https://evil.example/world.xml")
+            validate_source(dict(SOURCE, feed_url="http://feeds.example.test/world.xml"))
         with self.assertRaises(FeedError):
-            validate_source(bad)
+            validate_source(dict(SOURCE, feed_url="https://evil.example/world.xml"))
 
     def test_source_rejects_non_link_reuse_policy(self):
         with self.assertRaises(FeedError):
@@ -110,9 +107,13 @@ class PublicNewsTests(unittest.TestCase):
         with self.assertRaises(FeedError):
             parse_feed(b"<html></html>", SOURCE)
 
-    def test_parse_enforces_payload_limit(self):
+    def test_parse_enforces_payload_and_item_limits(self):
         with self.assertRaises(FeedError):
             parse_feed(b"x" * (2 * 1024 * 1024 + 1), SOURCE)
+        with self.assertRaises(FeedError):
+            parse_feed(RSS, SOURCE, max_items=0)
+        with self.assertRaises(FeedError):
+            parse_feed(RSS, SOURCE, max_items=101)
 
     def test_download_rejects_redirect_to_unapproved_host(self):
         def opener(*_args, **_kwargs):
@@ -125,6 +126,12 @@ class PublicNewsTests(unittest.TestCase):
             return FakeResponse(RSS, content_type="text/html")
         with self.assertRaises(FeedError):
             download_feed(SOURCE, opener=opener, retries=0)
+
+    def test_download_rejects_oversize_response(self):
+        def opener(*_args, **_kwargs):
+            return FakeResponse(b"x" * 32)
+        with self.assertRaises(FeedError):
+            download_feed(SOURCE, opener=opener, retries=0, max_bytes=16)
 
     def test_download_retries_transient_http_error(self):
         attempts = {"count": 0}
@@ -164,7 +171,7 @@ class PublicNewsTests(unittest.TestCase):
             self.assertEqual(result["items"][0]["item_id"], "old")
             self.assertEqual(result["last_successful_refresh_at"], "2026-12-29T12:00:00Z")
 
-    def test_refresh_deduplicates_across_sources_and_writes_json(self):
+    def test_refresh_deduplicates_same_url_across_sources(self):
         second = dict(SOURCE, source_id="test-news-2", publisher="Second Publisher")
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "news.json"
@@ -173,7 +180,7 @@ class PublicNewsTests(unittest.TestCase):
             result = refresh_news_cache([SOURCE, second], output, opener=opener, retries=0, now=FIXED_NOW)
             self.assertEqual(result["status"], "fresh")
             self.assertEqual(result["source_success_count"], 2)
-            self.assertEqual(len(result["items"]), 2)
+            self.assertEqual(len(result["items"]), 1)
             self.assertTrue(output.is_file())
             json.loads(output.read_text(encoding="utf-8"))
 
