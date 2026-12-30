@@ -58,8 +58,11 @@ Run commands from the repository root:
 ```bash
 python scripts/validate_dataset.py
 python scripts/audit_staging.py
+python scripts/audit_intake_manifests.py
 python scripts/build_exports.py
 ```
+
+The intake-manifest audit checks local snapshot checksums and CSV structure; it does not verify source accuracy or approve data. If no local manifests exist, it reports that no snapshots were audited.
 
 Source discovery can stage new leads for review:
 
