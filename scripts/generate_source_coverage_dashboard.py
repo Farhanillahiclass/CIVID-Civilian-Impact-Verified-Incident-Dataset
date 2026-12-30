@@ -39,6 +39,7 @@ def summarize_registry(registry: dict) -> dict:
     datasets = registry["datasets"]
     domains = Counter(str(x.get("domain", "unspecified")) for x in datasets)
     statuses = Counter(str(x.get("status", "unspecified")) for x in datasets)
+    platforms = Counter(str(x.get("platform", "unspecified")).replace("_", " ") for x in datasets)
     aggregate_units = sum(
         "country" in str(x.get("unit", "")).lower()
         and not any(t in str(x.get("unit", "")).lower()
@@ -52,6 +53,7 @@ def summarize_registry(registry: dict) -> dict:
     )
     return {"total": len(datasets), "domains": dict(sorted(domains.items())),
             "statuses": dict(sorted(statuses.items())),
+            "platforms": dict(sorted(platforms.items())),
             "aggregate_unit_candidates": aggregate_units,
             "official_platform_entries": official,
             "licence_review_flagged": licence_review_flagged}
@@ -83,7 +85,7 @@ def render_dashboard(registry: dict) -> str:
         link = (f'<a href="{html.escape(url_raw, quote=True)}" rel="noopener noreferrer" target="_blank">Publisher source</a>'
                 if url_raw.startswith(("https://", "http://")) else "No public URL")
         rows.append(
-            f'<tr data-domain="{html.escape(domain_raw, quote=True)}" data-status="{html.escape(status_raw, quote=True)}" data-licence-review="{licence_review}">'
+            f'<tr data-domain="{html.escape(domain_raw, quote=True)}" data-status="{html.escape(status_raw, quote=True)}" data-platform="{html.escape(platform_raw.replace("_", " "), quote=True)}" data-licence-review="{licence_review}">'
             f'<td><strong>{title}</strong><small>{publisher}</small></td><td>{domain}</td>'
             f'<td>{platform}</td><td>{coverage}</td><td>{unit}</td>'
             f'<td><span class="status">{status}</span></td><td><span class="licence-note">{licence}</span></td><td>{link}</td></tr>')
@@ -93,6 +95,9 @@ def render_dashboard(registry: dict) -> str:
     status_options = "".join(
         f'<option value="{html.escape(k, quote=True)}">{html.escape(k.replace("_", " "))} ({v})</option>'
         for k, v in summary["statuses"].items())
+    platform_options = "".join(
+        f'<option value="{html.escape(k, quote=True)}">{html.escape(k)} ({v})</option>'
+        for k, v in summary["platforms"].items())
     domain_items = "".join(
         f'<li>{html.escape(k.replace("_", " "))}<b>{v}</b></li>'
         for k, v in summary["domains"].items())
@@ -139,6 +144,7 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 <section class="panel"><h2>Source register</h2><div class="controls">
 <div><label for="search">Search sources</label><input id="search" type="search" placeholder="Publisher, title, coverage, unit..."></div>
 <div><label for="domain">Domain</label><select id="domain"><option value="">All domains</option>{domain_options}</select></div>
+<div><label for="platform">Platform</label><select id="platform"><option value="">All platforms</option>{platform_options}</select></div>
 <div><label for="status">Review status</label><select id="status"><option value="">All statuses</option>{status_options}</select></div>
 <div><label for="licence-review">Licence note</label><select id="licence-review"><option value="">All licence notes</option><option value="review">Review caveat present</option><option value="no-marker">No caveat marker (still verify)</option></select></div>
 <div><label>&nbsp;</label><button id="reset" type="button">Reset filters</button></div></div>
@@ -147,7 +153,7 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 </tr></thead><tbody id="rows">{''.join(rows)}</tbody></table></div><nav class="pagination" aria-label="Source results pages"><button id="previous-page" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav></section></div></main>
 <footer>Generated from data/reference/global_dataset_registry.json · Catalogue metadata only · Human review required</footer>
 <script>
-const search=document.getElementById('search'),domain=document.getElementById('domain'),status=document.getElementById('status'),licenceReview=document.getElementById('licence-review'),result=document.getElementById('result');
+const search=document.getElementById('search'),domain=document.getElementById('domain'),platform=document.getElementById('platform'),status=document.getElementById('status'),licenceReview=document.getElementById('licence-review'),result=document.getElementById('result');
 const body=document.getElementById('rows'),rows=[...body.querySelectorAll('tr')];
 const pageSize=document.getElementById('page-size'),pageLabel=document.getElementById('page-label');
 const previous=document.getElementById('previous-page'),next=document.getElementById('next-page');
@@ -156,6 +162,7 @@ function applyFilters(){{
  const q=search.value.trim().toLowerCase();
  filteredRows=rows.filter(row=>row.innerText.toLowerCase().includes(q)
   &&(!domain.value||row.dataset.domain===domain.value)
+  &&(!platform.value||row.dataset.platform===platform.value)
   &&(!status.value||row.dataset.status===status.value)\n  &&(!licenceReview.value||row.dataset.licenceReview===licenceReview.value));
  page=0;renderPage();
 }}
@@ -181,11 +188,11 @@ document.querySelectorAll('thead th[data-sort]').forEach((header,index)=>{{
  header.addEventListener('click',()=>sortBy(index));
  header.addEventListener('keydown',event=>{{if(event.key==='Enter'||event.key===' '){{event.preventDefault();sortBy(index);}}}});
 }});
-[search,domain,status,licenceReview].forEach(control=>control.addEventListener('input',applyFilters));
+[search,domain,platform,status,licenceReview].forEach(control=>control.addEventListener('input',applyFilters));
 pageSize.addEventListener('change',()=>{{page=0;renderPage();}});
 previous.addEventListener('click',()=>{{page--;renderPage();}});
 next.addEventListener('click',()=>{{page++;renderPage();}});
-document.getElementById('reset').addEventListener('click',()=>{{search.value='';domain.value='';status.value='';licenceReview.value='';applyFilters();}});
+document.getElementById('reset').addEventListener('click',()=>{{search.value='';domain.value='';platform.value='';status.value='';licenceReview.value='';applyFilters();}});
 document.getElementById('export-csv').addEventListener('click',()=>{{
  const headers=['Source / publisher','Domain','Platform','Coverage','Unit','Status','Licence note','URL'];
  const lines=[headers,...filteredRows.map(row=>[row.cells[0].innerText.replace(/\\n/g,' — '),row.cells[1].innerText,row.cells[2].innerText,row.cells[3].innerText,row.cells[4].innerText,row.cells[5].innerText,row.cells[6].innerText,row.cells[7].querySelector('a')?.href||''])];
