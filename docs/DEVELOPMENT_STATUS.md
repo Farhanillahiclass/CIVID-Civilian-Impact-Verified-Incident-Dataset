@@ -26,6 +26,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Separate aggregate-only export gate requiring explicit approval and human-review metadata.
 - Aggregate row, local intake manifest and approved publication manifest JSON Schemas.
 - No-overwrite local acquisition and export writers.
+- Bounded response reads before buffering: 512 MiB for selected public-source adapters and 16 MiB for World Bank API responses, with synthetic oversize-response tests.
 - Atomic aggregate CSV and provenance-sidecar publication with rollback on sidecar failure.
 - Dashboard regression test comparing committed HTML with the registry renderer.
 - Setup and operations guidance in [OPERATIONS_AND_TROUBLESHOOTING.md](OPERATIONS_AND_TROUBLESHOOTING.md).
@@ -65,11 +66,13 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #60 added bounded HTTPS retry handling; its pull-request workflow passed 92 unit tests, Python compilation, Ruff checks and dashboard reproducibility.
 - PR #61 corrected the SDG indicator-family code field.
 - PR #63 strengthened registry provenance and intake retry tests; its pull-request workflow passed 97 unit tests, Python compilation, Ruff checks and dashboard reproducibility. The subsequent master push workflow also passed.
+- PR #67 added the domain-organized 153-record catalogue index and README guidance; master workflow run #139 passed.
+- PR #69 bounded HTTP response reads before buffering and added oversize-response tests; pull-request workflow run #140 passed all unit, compile, CLI, Ruff and dashboard checks. A later documentation-only adjustment records the response limits in the operations guide.
 - The latest operations/CI documentation update passed PR workflow run #128. Master push run #129 was in progress at the time of this review; its final result must be checked before a release decision.
 
 ## Remaining engineering milestones
 
-1. Complete a file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts.
+1. Complete the remaining file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts.
 2. Reconcile any older local checkout with the current 153-record registry; the reported 58-entry output is stale relative to current master.
 2. Verify that JSON Schemas and runtime validators enforce compatible contracts, including malformed and boundary inputs.
 3. Review dependency pins/ranges, setup behaviour and optional adapter installation for reproducible environments.
