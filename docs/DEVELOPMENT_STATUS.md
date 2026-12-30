@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #72 and final verification-documentation update (`08b75cded5e1ae7a3e7a368ef59bcf71805180c1`)
+**Current baseline:** `master` after PR #74 (`b249cd0162a8350ea7255bd546c36bcc672c7697`)
 
 ## Current public scope
 
@@ -25,6 +25,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Synthetic unit tests for registry, validation, intake, retry, dashboard and export-safety behaviour.
 - Fail-closed legacy export entry point.
 - Separate aggregate-only export gate requiring explicit approval and human-review metadata. Its public writer accepts only manifest/intake paths and revalidates the source snapshot; zero-row publications and timezone-naive review datetimes are rejected.
+- Intake audit and repair utilities enforce pending-review status and non-empty snapshots; repair is dry-run by default and refuses approved or unknown-status manifests.
 - Aggregate row, local intake manifest and approved publication manifest JSON Schemas, aligned with runtime row-count, review-date and country-code checks.
 - No-overwrite local acquisition and export writers.
 - Bounded response reads before buffering: 512 MiB for selected public-source adapters and 16 MiB for World Bank API responses, with synthetic oversize-response tests.
@@ -71,7 +72,7 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #69 bounded HTTP response reads before buffering and added oversize-response tests; pull-request workflow run #140 passed all unit, compile, CLI, Ruff and dashboard checks.
 - PR #70 reconciled the development status with the bounded-download changes.
 - PR #72 added a deterministic catalogue-index generator and exact-output regression tests; PR workflow run #146 and master push run #147 both passed 110 unit tests, compilation, direct CLI checks, Ruff, dashboard regeneration and catalogue-index drift checks.
-- The final verification-documentation update passed master push run #149.
+- PR #74 closed the public export-writer validation bypass, aligned schema/runtime non-empty-row and timestamp contracts, and restricted manifest audit/repair to pending non-empty snapshots. PR workflow run #160 and master push run #161 both passed 120 unit tests, compilation, direct CLI checks, Ruff and generated-artifact reproducibility.
 
 ## Remaining engineering milestones
 
@@ -79,8 +80,8 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 2. [DONE] Reconcile the README, source catalogue, SDG index, domain-organized index and dashboard to the 153-record registry across 67 domains. Older local checkouts may still show the previous 58-entry output until synchronized.
 3. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for malformed and boundary inputs.
 4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks passed in CI.
-5. [DONE for currently identified gaps] Registry, retry, ISO country-code, direct CLI and exact index-reproducibility tests are in place; 110 tests passed in both PR #72 run #146 and master push run #147.
-6. [DONE for current master] Full CI passed on master commit `e74ee283` (run #147), including tests, compilation, direct CLI smoke checks, Ruff and both generated-artifact drift checks. The subsequent documentation-only master commit `08b75cd` also passed run #149.
+5. [DONE for currently identified gaps] Registry, retry, ISO country-code, export-writer, manifest-status, empty-snapshot, timestamp and index-reproducibility tests are in place; 120 tests passed in PR #74 run #160 and master push run #161.
+6. [DONE for current master] Full CI passed on master commit `b249cd01` (run #161), including tests, compilation, direct CLI smoke checks, Ruff and both generated-artifact drift checks.
 7. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
 
 ## Release criteria
