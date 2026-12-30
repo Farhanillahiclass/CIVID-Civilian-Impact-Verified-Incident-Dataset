@@ -47,7 +47,7 @@ See [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](
 
 ## Public source catalogue
 
-The registry currently contains **153 catalogue records**, including **119 UN SDG indicator-family discovery leads** and 34 other source records after alias consolidation. These are not 153 downloaded datasets: the SDG entries are indicator families from one official database, and every entry remains subject to series-level metadata, licence, schema, coverage and overlap review. Browse all 153 records in the [domain-organized dataset catalogue index](docs/DATASET_CATALOG_INDEX.md). The [source catalogue](docs/SOURCE_CATALOG.md) explains the discovery policy, the [SDG indicator-family index](docs/SDG_INDICATOR_CATALOG.md) lists the 119 UN indicator-family leads, and the [interactive coverage dashboard](docs/SOURCE_COVERAGE_DASHBOARD.md) provides searchable filters.
+The registry currently contains **153 catalogue records**, including **119 UN SDG indicator-family discovery leads** and 34 other source records after alias consolidation. These are not 153 downloaded datasets: the SDG entries are indicator families from one official database, and every entry remains subject to series-level metadata, licence, schema, coverage and overlap review. Browse all 153 records in the [domain-organized dataset catalogue index](docs/DATASET_CATALOG_INDEX.md). The [source catalogue](docs/SOURCE_CATALOG.md) explains the discovery policy, the [SDG indicator-family index](docs/SDG_INDICATOR_CATALOG.md) lists the 119 UN indicator-family leads, and the [interactive coverage dashboard](docs/SOURCE_COVERAGE_DASHBOARD.md) provides searchable filters. Regenerate the domain index with `python scripts/generate_dataset_catalog_index.py` after editing the registry.
 
 ## Repository layout
 
@@ -74,6 +74,7 @@ python -m compileall -q scripts tests
 python -m pip install -r requirements-dev.txt  # provides Ruff in this environment
 python -m ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
+python scripts/generate_dataset_catalog_index.py
 ```
 
 If `ruff` is reported as `command not found`, install the development dependencies first with `python -m pip install -r requirements-dev.txt`, then run `python -m ruff check --select E4,E7,E9,F scripts tests`. Using `python -m ruff` ensures the linter is invoked from the active Python environment.
