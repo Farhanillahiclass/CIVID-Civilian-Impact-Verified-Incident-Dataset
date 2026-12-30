@@ -31,13 +31,15 @@ python -m unittest discover -s tests -v
 python -m compileall -q scripts tests
 ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
+python scripts/generate_dataset_catalog_index.py
 ```
 
 Expected outcomes:
 - Unit tests finish with `OK`.
 - Compilation exits with code 0 and no error output.
-- Ruff prints `All checks passed!`.
+- `python -m ruff` prints `All checks passed!`.
 - Dashboard generation reports the current catalogue count and writes `output/source_coverage.html`.
+- Catalogue index generation writes `docs/DATASET_CATALOG_INDEX.md` with every registry record grouped by research domain.
 
 The unit suite uses synthetic fixtures. It does not download third-party data or approve sources.
 
@@ -99,7 +101,7 @@ python scripts/build_aggregate_exports.py \
   --output-root exports/aggregate
 ```
 
-The gate refuses pending-review manifests, incomplete metadata, unsafe paths, checksum/row-count mismatches, unexpected columns, duplicate observations and overwrites. A successful gate result is not source verification or final publication approval. Perform a final human publication review before sharing any output.
+The gate refuses pending-review manifests, incomplete metadata, unsafe paths, invalid ISO 3166 alpha-3 country codes (including region labels such as `HIC` and `WLD`), checksum/row-count mismatches, unexpected columns, duplicate observations and overwrites. A successful gate result is not source verification or final publication approval. Perform a final human publication review before sharing any output.
 
 ## 7. Troubleshooting
 
