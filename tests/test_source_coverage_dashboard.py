@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.generate_source_coverage_dashboard import render_dashboard, summarize_registry
+from scripts.generate_source_coverage_dashboard import render_dashboard, summarize_registry, validate_registry_scope
 
 
 class SourceCoverageDashboardTests(unittest.TestCase):
@@ -28,6 +28,20 @@ class SourceCoverageDashboardTests(unittest.TestCase):
         self.assertEqual(result["domains"]["health_context"], 1)
         self.assertEqual(result["official_platform_entries"], 1)
         self.assertEqual(result["aggregate_unit_candidates"], 1)
+
+
+    def test_registry_scope_rejects_event_and_country_pair_units(self):
+        for unit in ("event", "country_pair_year", "country_indicator_year_event"):
+            with self.subTest(unit=unit):
+                with self.assertRaises(ValueError):
+                    validate_registry_scope({"datasets": [{"unit": unit}]})
+
+    def test_registry_scope_accepts_country_year_and_country_period_units(self):
+        validate_registry_scope({"datasets": [
+            {"unit": "country_indicator_year"},
+            {"unit": "country_indicator_period_aggregate"},
+            {"unit": "country_day_health_aggregate"},
+        ]})
 
     def test_dashboard_displays_catalogue_only_warning_and_metrics(self):
         page = render_dashboard(self.registry)
