@@ -73,7 +73,6 @@ class LocalDatasetInventoryTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 build_inventory(Path(directory) / "missing")
 
-
     def test_inventory_reports_file_race_during_checksum(self):
         from unittest.mock import patch
         from scripts import inventory_local_datasets as inventory_module
@@ -81,7 +80,7 @@ class LocalDatasetInventoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.write_snapshot(
-                root, "source-a", b"country_iso3,year,value\\nPAK,2020,1\\n", source_id="source-a"
+                root, "source-a", b"country_iso3,year,value\nPAK,2020,1\n", source_id="source-a"
             )
             with patch.object(inventory_module, "sha256_file", side_effect=OSError("file disappeared")):
                 inventory = build_inventory(root)
