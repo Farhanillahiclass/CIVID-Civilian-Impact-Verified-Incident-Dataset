@@ -41,7 +41,7 @@ Choose a narrower period:
 python scripts/acquire_world_bank_wdi.py --start-year 2010 --end-year 2025 --indicator SM.POP.FDIP
 ```
 
-The default request range is 1900–2026, but this does not imply observations exist for every year. For SM.POP.FDIP, the published reference period is 2010–2025.
+The default request range is 1900–2026, but this does not imply observations exist for every year. For SM.POP.FDIP, the published reference period is 2010–2025. Network requests use HTTPS, a 60-second timeout and up to three attempts for transient network errors and retryable HTTP responses (408, 425, 429 and 5xx). Permanent HTTP errors fail immediately; TLS verification is never disabled.
 
 ## Storage and review
 
@@ -59,4 +59,4 @@ Run:
 python -m unittest tests.test_world_bank_intake -v
 ```
 
-The tests use synthetic API responses and do not download external data.
+The tests use synthetic API responses and do not download external data. They cover pagination, aggregate-row filtering, malformed responses, transient retry behavior and permanent HTTP failures.
