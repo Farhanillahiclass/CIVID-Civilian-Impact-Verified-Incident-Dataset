@@ -1,40 +1,46 @@
 # CIVID Development Status
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
-**Last reviewed:** 2026-12-30
+**Last reviewed:** 2026-12-30  
+**Current baseline:** `master` at `13760101a3255ccdeda57fc27381560fe8f7607d`
 
 ## Current public scope
 
 CIVID is a reproducible humanitarian research project limited to national country/year and country/indicator/period aggregate research, source-catalogue metadata, provenance controls and human-reviewed aggregate exports. Event-level, person-level, victim-level, imagery, precise incident locations, social-media intelligence and operational/tactical material are outside the public product scope.
 
-The public tree cleanup was merged in PR #57. It removed obsolete detailed-data scripts, adapters, schemas, configurations, tests and documentation without rewriting Git history. Third-party raw aggregate snapshots remain local and Git-ignored.
+The current public tree contains aggregate intake and review tooling, schemas, source registry, documentation, synthetic tests and a generated source-coverage dashboard. Obsolete detailed-data scripts, adapters, schemas, configurations, tests and documentation were retired in PR #57. Third-party raw aggregate snapshots remain local and Git-ignored. Historical Git commits were not rewritten.
 
 ## Implemented capabilities
 
 - Aggregate-only source registry and searchable source-coverage dashboard.
 - 119 UN SDG indicator-family discovery leads plus 34 other source records; these are catalogue records, not downloaded datasets.
+- Registry contracts for required metadata, discovery-only status, indicator-family identifiers and alias/provenance consistency.
 - Local-only aggregate acquisition with source-specific manifests and checksums.
 - World Bank WDI aggregate intake with response and metadata validation.
+- Bounded HTTPS retries for transient failures, with permanent failures and malformed responses handled without unsafe retry loops.
 - Intake-manifest auditing for path containment, checksum, row count and CSV structure.
 - Non-destructive manifest column repair tooling.
-- Synthetic unit tests for validation, intake, registry contracts and export safety.
+- Synthetic unit tests for registry, validation, intake, retry, dashboard and export-safety behaviour.
 - Fail-closed legacy export entry point.
 - Separate aggregate-only export gate requiring explicit approval and human-review metadata.
 - Aggregate row, local intake manifest and approved publication manifest JSON Schemas.
-- No-overwrite local acquisition writers.
+- No-overwrite local acquisition and export writers.
+- Atomic aggregate CSV and provenance-sidecar publication with rollback on sidecar failure.
 - Dashboard regression test comparing committed HTML with the registry renderer.
-- Repository audit recorded in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
+- Setup and operations guidance in [OPERATIONS_AND_TROUBLESHOOTING.md](OPERATIONS_AND_TROUBLESHOOTING.md).
+- Initial repository audit and cleanup history in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
 
 ## Aggregate publication contract
 
 A publishable snapshot must have:
 - A single source and a local manifest within the configured intake root.
-- Publisher, source URL, licence, definitions, coverage, reporting period, estimation flags and overlap review.
-- Human-review metadata: reviewer, review date and approval reference.
+- Publisher, absolute HTTP(S) source URL, licence, definitions, coverage, reporting period, estimation flags and overlap review.
+- Human-review metadata: reviewer, ISO review date/datetime and approval reference.
 - Exact approved CSV columns, matching checksum and row count.
 - Valid country ISO3, year and indicator fields, with duplicate country/year/indicator observations rejected.
+- A final human publication review after export.
 
-The export gate writes only allowlisted aggregate columns. Blank values remain blank. It does not combine sources or read legacy phase tables. Manifest approval is a process control, not evidence that a source is accurate or that an approval is genuine. Every generated output requires final publication review.
+The export gate writes only allowlisted aggregate columns. Blank values remain blank. It does not combine sources or read legacy phase tables. Manifest approval is a process control, not evidence that a source is accurate or that an approval is genuine.
 
 ## Data integrity and ethics
 
@@ -53,27 +59,31 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #51 disabled the legacy detailed export builder.
 - PR #52 added the aggregate-only export gate and synthetic tests.
 - PR #53 removed an initial set of legacy public artifacts.
-- PR #54 was followed by a live-tree audit that detected legacy paths reintroduced from an earlier branch.
 - PR #57 retired the obsolete detailed-data implementation and merged after its GitHub Actions test workflow succeeded.
 - PR #59 expanded the registry and dashboard; its pull-request and master push workflows passed.
-- PR #60 added bounded HTTPS retry handling; its pull-request workflow passed 92 unit tests, Python compilation, Ruff checks and dashboard reproducibility. The post-merge master workflow passed on commit `8c0a2efd` (run #123); PR #61 corrected the SDG indicator-family field name and passed its full CI workflow.
+- PR #60 added bounded HTTPS retry handling; its pull-request workflow passed 92 unit tests, Python compilation, Ruff checks and dashboard reproducibility.
+- PR #61 corrected the SDG indicator-family code field.
+- PR #63 strengthened registry provenance and intake retry tests; its pull-request workflow passed 97 unit tests, Python compilation, Ruff checks and dashboard reproducibility. The subsequent master push workflow also passed.
+- The latest operations/CI documentation update passed PR workflow run #128. Master push run #129 was in progress at the time of this review; its final result must be checked before a release decision.
 
-## Remaining milestones
+## Remaining engineering milestones
 
-1. Expand and deduplicate source catalogue metadata while retaining accurate discovery-only labels.
-2. Add stronger registry contracts for indicator-family codes, aliases, and metadata quality.
-3. Review aggregate acquisition error handling, retries, manifests, and path safety.
-4. Review aggregate export atomicity, metadata validation and malformed-input handling.
-5. Reconcile registry, schemas, docs and dashboard claims.
-6. Complete setup, troubleshooting and maintainer documentation.
-7. Run the complete test suite and dashboard reproducibility checks on the final candidate commit.
+1. Complete a file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts.
+2. Verify that JSON Schemas and runtime validators enforce compatible contracts, including malformed and boundary inputs.
+3. Review dependency pins/ranges, setup behaviour and optional adapter installation for reproducible environments.
+4. Review public docs and generated dashboard for consistent source counts, scope labels, licence caveats and current commands.
+5. Add tests for any newly identified correctness or safety gaps.
+6. Run the complete CI suite on the final release candidate and confirm the master push workflow.
+7. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
 
 ## Release criteria
 
 A release is not ready until:
 - The current public tree contains no legacy detailed data or generated artifacts.
+- All supported scripts have clear scope, input/output contracts and safe failure behaviour.
 - The aggregate export gate and failure paths are covered by synthetic tests.
-- All supported scripts have clear scope, input/output contracts and safe failure behavior.
 - Registry, schemas, docs and dashboard descriptions agree.
+- Setup and dependency instructions work from a clean environment.
 - The complete CI suite passes on the exact release candidate commit.
 - Every published aggregate has a reviewed source, licence, provenance manifest and final human publication approval.
+- No unreviewed third-party snapshot or private local data is included in the public repository.
