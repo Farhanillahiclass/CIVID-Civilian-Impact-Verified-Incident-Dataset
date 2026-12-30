@@ -41,6 +41,19 @@ class WorldBankIntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "data row 1 is not an object"):
                 intake.fetch_indicator("SP.POP.TOTL", 1900, 2026)
 
+    def test_rejects_non_object_nested_metadata_with_row_context(self):
+        cases = [
+            ({"region": "not-an-object"}, "region metadata in row 1 is not an object"),
+            ({"country": "not-an-object"}, "country metadata in row 1 is not an object"),
+            ({"indicator": "not-an-object"}, "indicator metadata in row 1 is not an object"),
+        ]
+        for row, message in cases:
+            payload = [{"pages": 1}, [row]]
+            with self.subTest(message=message):
+                with patch.object(intake, "urlopen", return_value=self.response(payload)):
+                    with self.assertRaisesRegex(ValueError, message.replace("(", r"\\(").replace(")", r"\\)")):
+                        intake.fetch_indicator("SP.POP.TOTL", 1900, 2026)
+
     def test_accepts_valid_empty_api_response(self):
         with patch.object(intake, "urlopen", return_value=self.response([{"pages": 1}, None])):
             self.assertEqual(intake.fetch_indicator("SP.POP.TOTL", 1900, 2026), [])
