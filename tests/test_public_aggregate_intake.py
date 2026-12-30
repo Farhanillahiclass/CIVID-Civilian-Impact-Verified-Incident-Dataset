@@ -231,6 +231,14 @@ class AggregateSchemaTests(unittest.TestCase):
                 self.assertEqual(csv_path.read_bytes(), original)
                 self.assertEqual(json.loads(manifest_path.read_text(encoding="utf-8")), manifest)
 
+    def test_snapshot_fsync_uses_writable_file_handle_on_windows(self):
+        import inspect
+        from scripts import acquire_public_aggregates as intake
+
+        source = inspect.getsource(intake.save_frame)
+        self.assertIn('temporary.open("rb+")', source)
+        self.assertNotIn('temporary.open("rb")', source)
+
     def test_dataset_caches_are_project_local(self):
         from scripts.acquire_public_aggregates import CACHE_ROOT, ROOT
         self.assertEqual(CACHE_ROOT, ROOT / ".cache")
