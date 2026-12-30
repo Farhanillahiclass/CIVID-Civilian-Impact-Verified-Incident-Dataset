@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no finalized release is claimed.**
 
-Last reviewed: 2026-12-29
+Last reviewed: 2026-12-30
 
 ## Current priorities
 
@@ -50,6 +50,14 @@ Last reviewed: 2026-12-29
 - Extracted the validator's optional foreign-key missing-reference decision into a small helper used by event, person, media, famous-victim, and news linkage checks; added synthetic tests for blank, present, missing, and whitespace-padded identifiers.
 - The new foreign-key helper tests are authored but have not been executed in this environment.
 - These are structural checks only. The new tests and full pipeline have not been executed in this session.
+
+## Staging reliability improvement (2026-12-30)
+
+- Replaced process-randomized Python `hash()` staging identifiers with deterministic SHA-256 identifiers derived from phase, source system, and source URL.
+- Added in-run duplicate suppression so repeated results in one fetch do not create duplicate candidate rows.
+- Changed mismatched staging-header handling to fail safely without renaming, archiving, replacing, or rewriting the existing file. Manual review/migration is required.
+- Added synthetic tests for stable identifiers, identity separation, append preservation, and mismatched-header non-destructive behavior.
+- Tests are authored but have not been executed in this environment. No source dataset rows were changed.
 
 ## Verification status
 
