@@ -131,7 +131,8 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 <div class="card"><b>Catalogue entries</b><span>{summary["total"]}</span><small>Metadata records only</small></div>
 <div class="card"><b>Research domains</b><span>{len(summary["domains"])}</span><small>Distinct registry domains</small></div>
 <div class="card"><b>Official-platform entries</b><span>{summary["official_platform_entries"]}</span><small>Platform label only; not verified</small></div>
-<div class="card"><b>Country-aggregate unit candidates</b><span>{summary["aggregate_unit_candidates"]}</span><small>Unit-name heuristic; not approval</small></div>\n<div class="card"><b>Licence notes flagged</b><span>{summary["licence_review_flagged"]}</span><small>Text heuristic; all sources need review</small></div></section>
+<div class="card"><b>Country-aggregate unit candidates</b><span>{summary["aggregate_unit_candidates"]}</span><small>Unit-name heuristic; not approval</small></div>
+<div class="card"><b>Licence notes flagged</b><span>{summary["licence_review_flagged"]}</span><small>Text heuristic; all sources need review</small></div></section>
 <div class="grid"><aside class="panel"><h2>Domain coverage</h2><ul>{domain_items}</ul>
 <h2>Review status</h2><ul>{status_items}</ul>
 <h2>Data governance</h2><p>Country-level and other approved aggregate context only. Missing is not zero. Do not add overlapping measures without documented reconciliation. Third-party snapshots remain local and Git-ignored.</p></aside>
