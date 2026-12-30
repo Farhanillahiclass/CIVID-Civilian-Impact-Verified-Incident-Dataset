@@ -81,7 +81,7 @@ def render_dashboard(registry: dict) -> str:
 :root{{--bg:#101827;--panel:#19263a;--ink:#edf4ff;--muted:#aab9ce;--line:#34445c;--accent:#65c7d8;--warn:#f4d79b}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,sans-serif}}
 header,main{{max-width:1480px;margin:auto;padding:24px}}header{{padding-top:34px}}h1{{margin:0;font-size:clamp(26px,4vw,40px)}}
-.sub{{color:var(--muted);max-width:950px}}.notice{{border-left:4px solid var(--warn);padding:12px 16px;background:#2b2a25;border-radius:8px;max-width:1100px}}
+.sub{{color:var(--muted);max-width:950px}}.workflow-figure{{margin:20px 0 4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}}.workflow-figure img{{display:block;width:100%;height:auto}}.workflow-figure figcaption{{color:var(--muted);font-size:13px;text-align:center;padding:6px}}.notice{{border-left:4px solid var(--warn);padding:12px 16px;background:#2b2a25;border-radius:8px;max-width:1100px}}
 .cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}}
 .card,.panel{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}}
 .card span{{display:block;font-size:30px;font-weight:700;color:var(--accent)}}.card small{{color:var(--muted)}}
@@ -100,7 +100,7 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 </style></head><body>
 <header><h1>CIVID — Public Source Coverage</h1>
 <p class="sub">A transparent overview of the CIVID source catalogue, its research domains and review statuses.</p>
-<p class="notice"><strong>Read this correctly:</strong> {summary["total"]} means catalogue entries, not {summary["total"]} downloaded, verified or approved datasets. A source entry is a research lead until its licence, schema, definitions, coverage, provenance and overlap have been reviewed.</p></header>
+<p class="notice"><strong>Read this correctly:</strong> {summary["total"]} means catalogue entries, not {summary["total"]} downloaded, verified or approved datasets. A source entry is a research lead until its licence, schema, definitions, coverage, provenance and overlap have been reviewed.</p><figure class="workflow-figure"><img src="../assets/illustrations/civid-aggregate-data-workflow.svg" alt="CIVID workflow: public sources, human review, aggregate analysis and public dashboard"><figcaption>Evidence-first workflow: source discovery → human review → aggregate analysis → transparent reporting.</figcaption></figure></header>
 <main><section class="cards" aria-label="Catalogue summary">
 <div class="card"><b>Catalogue entries</b><span>{summary["total"]}</span><small>Metadata records only</small></div>
 <div class="card"><b>Research domains</b><span>{len(summary["domains"])}</span><small>Distinct registry domains</small></div>
