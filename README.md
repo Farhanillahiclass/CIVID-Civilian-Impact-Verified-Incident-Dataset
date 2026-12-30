@@ -70,8 +70,6 @@ Python 3.12 or newer is recommended. From the repository root:
 ```bash
 bash setup.sh
 python -m pip check
-python -m pip install -r requirements-dev.txt
-python -m pip check
 python -m unittest discover -s tests -v
 python scripts/audit_registry_readiness.py --strict
 python -m compileall -q scripts tests
@@ -85,7 +83,7 @@ python -m http.server 8000 --directory output  # open localhost:8000/source_cove
 
 If `ruff` is reported as `command not found`, install the development dependencies first with `python -m pip install -r requirements-dev.txt`, then run `python -m ruff check --select E4,E7,E9,F scripts tests`. Using `python -m ruff` ensures the linter is invoked from the active Python environment.
 
-The tests use synthetic fixtures. The intake-manifest audit only checks local file integrity and declared metadata; it does not approve datasets or establish factual accuracy. Optional source adapters require the additional packages in `requirements-data-intake.txt`.
+The tests use synthetic fixtures. The intake-manifest audit only checks local file integrity and declared metadata; it does not approve datasets or establish factual accuracy. Optional source adapters require the additional packages in `requirements-data-intake.txt`. The setup script already installs `requirements-dev.txt`, which includes the core requirements and Ruff; there is no need to install the same file a second time.
 
 ### Optional World Bank aggregate intake
 
