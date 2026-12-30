@@ -148,3 +148,82 @@ The catalogue now identifies sources relevant to Africa, Europe, Asia-Pacific/Pa
 - Statistics Canada Web Data Service: https://www.statcan.gc.ca/en/microdata/api
 - U.S. Census International Database API: https://www.census.gov/data/developers/data-sets/international-database.html
 - UN World Population Prospects 2024: https://population.un.org/wpp
+
+
+## Historical conflict, disaster and health expansion (1900–2026)
+
+The catalogue and local intake script have been expanded for safe, non-operational aggregate research. This is **not a complete global event register**. There is no single consistent source covering every country and every year from 1900 through 2026.
+
+### Historical conflict coverage
+
+| Dataset | Period | Unit | Treatment |
+|---|---:|---|---|
+| H-DATA Historical Conflict Dataset — country-year | 1816–1945 | Country-year participation indicators | Download only the country-year table; do not acquire war-level or incident-level extracts. |
+| PRIO Battle Deaths historical series | 1900–2008 | Conflict-year aggregate | Historical annual conflict aggregate; preserve its coding/version limitations. |
+| UCDP/PRIO Armed Conflict Dataset 26.1 | 1946–2025 | Conflict-year | Annual conflict-level summaries only. |
+| UCDP Country-Year Organized Violence Dataset 26.1 | 1989–2025 | Country-year | Country-level annual aggregates only. |
+| UCDP Battle-Related Deaths Dataset 26.1 — conflict level | 1989–2023 | Conflict-year aggregate | Conflict-level annual summary only. |
+
+These sources overlap and use different definitions. Do not add their counts together. H-DATA helps cover the pre-1946 period; PRIO extends historical battle-death estimates back to 1900; UCDP/PRIO provides later annual series. **2026 is not a complete historical year**: any 2026 observations must be labelled provisional, dated, and kept separate from final annual statistics. Current UCDP yearly releases listed here end in 2025.
+
+### Regions and country coverage
+
+Use neutral geographic and political categories rather than labelling a conflict as religious based on the population. The catalogue is intended to support country/territory-year coverage checks for Palestine, Israel, Lebanon, Iran, Iraq, Kuwait, Gulf states, Pakistan, Afghanistan, other Arab countries, Africa, Europe, the Americas and other regions. Historical state borders, names and country codes change over time; preserve source identifiers and do not silently map historical polities to modern countries.
+
+### Natural disasters
+
+| Dataset | Period | Unit | Treatment |
+|---|---:|---|---|
+| EM-DAT / HDX Country Profiles | 1900–present; exact series coverage varies | Country × disaster type × year | Annual aggregates only; check EM-DAT/HDX reuse terms and attribution. |
+| Existing Asia OWID disaster impact/deaths candidates | Source-specific, mostly historical through recent years | Country-year | Regional OWID-derived measures only; not global disaster coverage. |
+
+EM-DAT public data requires registration for non-commercial use; the archive carries CC BY-NC-ND 4.0 terms. HDX Country Profiles provide annual country-level aggregates and are a safer fit for this aggregate intake, subject to terms and provenance review.
+
+### Health and COVID-19
+
+| Dataset | Period | Unit | Treatment |
+|---|---:|---|---|
+| OWID COVID-19 compact dataset | 2020 onward; latest reporting varies | Country-day | Country/territory daily totals only; discard OWID world/region aggregates. |
+| WHO COVID-19 Dashboard downloads | 2020 onward; reporting cadence varies | Country-date aggregate | Preserve reporting dates and weekly/daily reporting differences. |
+| WHO GHO and World Bank WDI | Indicator-specific historical series | Country-indicator-year | Select indicators individually and retain metadata/definitions. |
+
+OWID's older GitHub repository is archived and no longer updated; its current data catalogue is the preferred entry point. WHO reporting changed from daily to weekly in many places, so apparent drops or gaps must not be interpreted as zero incidence.
+
+### Local storage — keep downloads on the CIVID drive
+
+The intake script now sets these cache locations relative to the repository root before loading Hugging Face or Kaggle libraries:
+
+- Downloaded, reviewed source snapshots: `data/external/`
+- Hugging Face cache: `.cache/huggingface/`
+- KaggleHub cache: `.cache/kagglehub/`
+- General application cache: `.cache/`
+
+All of `.cache/` and `data/external/` must remain Git-ignored. The script does not save these datasets under the Windows user profile's C: cache when run normally from the CIVID repository. Python packages installed by pip/conda may still reside in the active environment (often C:); that is separate from dataset storage.
+
+### Current local download commands
+
+Run from the CIVID repository root in Git Bash:
+
+```bash
+python scripts/acquire_public_aggregates.py --source hcd-country-year
+python scripts/acquire_public_aggregates.py --source owid-covid
+```
+
+The existing seven-source intake options remain available. Use `--source all` only when you want to retry all supported sources; it may take time and some sources may still fail or require separate credentials. Never interpret a successful download as verification. Review the generated manifest, checksum, source licence, year coverage, units, missingness and country identifiers before using data.
+
+### Explicit exclusions
+
+- No georeferenced conflict incident/event files, tactical details, precise incident locations, person-level victim records, social-media posts or raw images are downloaded by this workflow.
+- The UCDP GED incident-level product is excluded from CIVID's public intake scope; use reviewed country-year/conflict-year aggregates instead.
+- EM-DAT event-level data remains registration/terms-controlled and is not automatically downloaded.
+- Do not classify conflicts by assumed religion or ethnicity. Use documented conflict categories, geography and source-defined parties.
+- Do not merge conflicts, disaster impacts, displacement, disease and funding into a single casualty/impact total.
+
+### Additional primary references
+
+- H-DATA historical conflict country-year dataset: https://www.su.se/english/research/research-catalogue/research-projects/6/h-data--/datasets
+- PRIO Battle Deaths Dataset: https://www.prio.org/data/1
+- UCDP Dataset Download Center and codebooks: https://ucdp.uu.se/downloads/
+- EM-DAT access and HDX country profile documentation: https://doc.emdat.be/docs/data-accessibility/
+- OWID COVID-19 current compact dataset and documentation: https://catalog.ourworldindata.org/garden/covid/latest/compact/compact.csv
+- WHO COVID-19 Dashboard: https://data.who.int/dashboards/covid19/about
