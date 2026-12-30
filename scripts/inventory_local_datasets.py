@@ -35,7 +35,19 @@ def inspect_manifest(manifest_path: Path, root: Path) -> dict:
     try:
         resolved_manifest.relative_to(resolved_root)
     except ValueError:
-        return {"manifest": str(manifest_path), "state": "invalid", "errors": ["Manifest escapes inventory root."]}
+        return {
+            "manifest": str(manifest_path),
+            "dataset_id": manifest_path.stem,
+            "publisher": None,
+            "status": "unknown",
+            "file": None,
+            "rows": None,
+            "sha256": None,
+            "state": "invalid",
+            "schema_review_state": "flagged_for_manual_schema_review",
+            "schema_warnings": ["manifest_path_outside_inventory_root"],
+            "errors": ["Manifest escapes inventory root."],
+        }
 
     errors = audit_manifest(resolved_manifest, resolved_root)
     try:
