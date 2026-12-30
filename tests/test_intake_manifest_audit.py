@@ -6,8 +6,9 @@ from pathlib import Path
 
 from scripts.audit_intake_manifests import audit_root
 
+
 class IntakeManifestAuditTests(unittest.TestCase):
-    def write_snapshot(self, root: Path, content: str = "year,country_iso3,value\n2020,PAK,12\n"):
+    def write_snapshot(self, root: Path, content: str = "year,country_iso3,value\\n2020,PAK,12\\n"):
         folder = root / "source"
         folder.mkdir()
         data = folder / "snapshot.csv"
@@ -34,7 +35,7 @@ class IntakeManifestAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             data, _ = self.write_snapshot(root)
-            data.write_text("year,country_iso3,value\n2020,PAK,99\n", encoding="utf-8")
+            data.write_text("year,country_iso3,value\\n2020,PAK,99\\n", encoding="utf-8")
             _, errors = audit_root(root)
             self.assertTrue(any("SHA-256 mismatch" in error for error in errors))
 
@@ -55,22 +56,17 @@ class IntakeManifestAuditTests(unittest.TestCase):
             folder = root / "source"
             folder.mkdir()
             outside = root.parent / "outside.csv"
-            outside.write_text("year,country_iso3\n2020,PAK\n", encoding="utf-8")
-            item = {"file": "../../outside.csv",
-                    "sha256": hashlib.sha256(outside.read_bytes()).hexdigest(),
-                    "rows": 1, "columns": ["year", "country_iso3"], "status": "pending"}
+            outside.write_text("year,country_iso3\\n2020,PAK\\n", encoding="utf-8")
+            item = {
+                "file": "../../outside.csv",
+                "sha256": hashlib.sha256(outside.read_bytes()).hexdigest(),
+                "rows": 1,
+                "columns": ["year", "country_iso3"],
+                "status": "pending",
+            }
             (folder / "escape.manifest.json").write_text(json.dumps(item), encoding="utf-8")
             _, errors = audit_root(root)
             self.assertTrue(any("escapes the audit root" in error for error in errors))
-
-    def test_reports_empty_root(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            count, errors = audit_root(Path(tmp))
-            self.assertEqual(count, 0)
-            self.assertTrue(any("No intake manifests" in error for error in errors))
-
-if __name__ == "__main__":
-    unittest.main()
 
     def test_rejects_non_object_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -80,3 +76,13 @@ if __name__ == "__main__":
             (folder / "invalid.manifest.json").write_text("[]", encoding="utf-8")
             _, errors = audit_root(root)
             self.assertTrue(any("root must be a JSON object" in error for error in errors))
+
+    def test_reports_empty_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            count, errors = audit_root(Path(tmp))
+            self.assertEqual(count, 0)
+            self.assertTrue(any("No intake manifests" in error for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()
