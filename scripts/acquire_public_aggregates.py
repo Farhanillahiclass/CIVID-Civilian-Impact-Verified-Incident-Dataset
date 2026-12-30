@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -17,6 +18,13 @@ from pathlib import Path
 from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
+# Keep third-party caches on the CIVID drive, not the Windows C: profile.
+CACHE_ROOT = ROOT / ".cache"
+os.environ["XDG_CACHE_HOME"] = str(CACHE_ROOT)
+os.environ["HF_HOME"] = str(CACHE_ROOT / "huggingface")
+os.environ["HF_HUB_CACHE"] = str(CACHE_ROOT / "huggingface" / "hub")
+os.environ["HF_DATASETS_CACHE"] = str(CACHE_ROOT / "huggingface" / "datasets")
+os.environ["KAGGLEHUB_CACHE"] = str(CACHE_ROOT / "kagglehub")
 OUTPUT_ROOT = ROOT / "data" / "external"
 
 SOURCES = {
