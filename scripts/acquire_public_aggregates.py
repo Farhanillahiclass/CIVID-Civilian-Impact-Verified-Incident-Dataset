@@ -424,11 +424,27 @@ def main() -> int:
     parser.add_argument(
         "--source",
         required=True,
-        choices=[*SOURCES.keys(), "all"],
+        choices=list(SOURCES),
+        help="One explicitly selected, allowlisted source identifier.",
+    )
+    parser.add_argument(
+        "--execute",
+        action="store_true",
+        help="Perform the network download. Without this flag, show a dry-run only.",
     )
     args = parser.parse_args()
+    selected = [args.source]
+    if not args.execute:
+        metadata = SOURCES[args.source]
+        print("DRY RUN — no network request or local file write was performed.")
+        print(f"Source: {args.source}")
+        print(f"Platform: {metadata['platform']}")
+        print(f"Dataset: {metadata['dataset']}")
+        print(f"Source URL: {metadata['url']}")
+        print(f"Declared licence note: {metadata['licence']}")
+        print("Review the publisher terms and scope, then repeat with --execute to download.")
+        return 0
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
-    selected = list(SOURCES) if args.source == "all" else [args.source]
     failures = []
     for source_id in selected:
         try:
