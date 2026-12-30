@@ -30,7 +30,7 @@ The repository is being modernized in stages. Current work focuses on schema and
 - Historical figures and descriptive counts require source-by-source re-audit before reuse.
 - Local execution of the full test and build workflow must be confirmed before a release is considered.
 
-See [Development status](docs/DEVELOPMENT_STATUS.md) for the current work plan and limitations. The [public source catalogue](docs/SOURCE_CATALOG.md) lists research sources and their reuse limitations. The [staging queue audit](docs/STAGING_AUDIT.md) documents a read-only check for candidate metadata. See the [CSV field reference](docs/CSV_FIELD_REFERENCE.md) for the current header-level schema audit, and [events CSV row schema](schema/events_csv_row.schema.json) for the dedicated event-table contract.
+See [Development status](docs/DEVELOPMENT_STATUS.md) for the current work plan and limitations. The [Research Dashboard](docs/RESEARCH_DASHBOARD.md) and [historical coverage plan](docs/HISTORICAL_COVERAGE_PLAN.md) describe the read-only dashboard and 1900–2026 research target. The [public source catalogue](docs/SOURCE_CATALOG.md) lists research sources and their reuse limitations. The [staging queue audit](docs/STAGING_AUDIT.md) documents a read-only check for candidate metadata. See the [CSV field reference](docs/CSV_FIELD_REFERENCE.md) for the current header-level schema audit, and [events CSV row schema](schema/events_csv_row.schema.json) for the dedicated event-table contract.
 
 ## Repository structure
 
@@ -56,6 +56,7 @@ Run commands from the repository root:
 ```bash
 python scripts/validate_dataset.py
 python scripts/audit_staging.py
+python scripts/generate_research_dashboard.py
 python scripts/build_exports.py
 ```
 
