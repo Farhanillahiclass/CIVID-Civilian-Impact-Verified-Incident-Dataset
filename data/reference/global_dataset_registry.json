@@ -1,8 +1,8 @@
 {
-  "registry_version": "1.2",
+  "registry_version": "1.3",
   "reviewed_on": "2026-12-30",
   "status": "aggregate_discovery_only",
-  "coverage_note": "The registry contains source and indicator-series discovery leads for national country/year and country/indicator/period aggregates. The 100+ UN SDG records are indicator-family catalogue leads, not separate downloaded files. Coverage, availability, definitions, custodian agencies and reuse terms vary by series. No catalogue entry implies acquisition, independent verification, redistribution permission or publication approval.",
+  "coverage_note": "The registry contains source and indicator-series discovery leads for national country/year and country/indicator/period aggregates. The 100+ UN SDG records are indicator-family catalogue leads, not separate downloaded files. Coverage, availability, definitions, custodian agencies and reuse terms vary by series. No catalogue entry implies acquisition, independent verification, redistribution permission or publication approval. The field sdg_indicator_code identifies an SDG indicator family, not a specific database series code; exact series identifiers must be selected from the current UN metadata at acquisition time.",
   "import_policy": "Only national country/year or country/indicator/period aggregate series may be considered. Require exact series provenance, custodian agency, licence, definitions, coverage, units, reporting periods, estimation flags, revisions, overlap review and human approval. Exclude event, conflict-year-only, person, victim, social-media, precise-location, route, site and operational datasets.",
   "datasets": [
     {
@@ -468,10 +468,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.1.1"
     },
     {
       "id": "unsd_sdg_1_2_1",
@@ -484,10 +484,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.2.1"
     },
     {
       "id": "unsd_sdg_1_2_2",
@@ -500,10 +500,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.2.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.2.2"
     },
     {
       "id": "unsd_sdg_1_3_1",
@@ -516,10 +516,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.3.1"
     },
     {
       "id": "unsd_sdg_1_4_1",
@@ -532,10 +532,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.4.1"
     },
     {
       "id": "unsd_sdg_1_4_2",
@@ -548,10 +548,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.4.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.4.2"
     },
     {
       "id": "unsd_sdg_1_5_1",
@@ -564,10 +564,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.5.1"
     },
     {
       "id": "unsd_sdg_1_5_2",
@@ -580,10 +580,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.5.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.5.2"
     },
     {
       "id": "unsd_sdg_1_5_3",
@@ -596,10 +596,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.5.3",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.5.3"
     },
     {
       "id": "unsd_sdg_1_5_4",
@@ -612,10 +612,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.5.4",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.5.4"
     },
     {
       "id": "unsd_sdg_1_a_1",
@@ -628,10 +628,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.a.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.a.1"
     },
     {
       "id": "unsd_sdg_1_a_2",
@@ -644,10 +644,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.a.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.a.2"
     },
     {
       "id": "unsd_sdg_1_b_1",
@@ -660,10 +660,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "1.b.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "1.b.1"
     },
     {
       "id": "unsd_sdg_2_1_1",
@@ -676,10 +676,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.1.1"
     },
     {
       "id": "unsd_sdg_2_1_2",
@@ -692,10 +692,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.1.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.1.2"
     },
     {
       "id": "unsd_sdg_2_2_1",
@@ -708,10 +708,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.2.1"
     },
     {
       "id": "unsd_sdg_2_2_2",
@@ -724,10 +724,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.2.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.2.2"
     },
     {
       "id": "unsd_sdg_2_3_1",
@@ -740,10 +740,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.3.1"
     },
     {
       "id": "unsd_sdg_2_3_2",
@@ -756,10 +756,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.3.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.3.2"
     },
     {
       "id": "unsd_sdg_2_4_1",
@@ -772,10 +772,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.4.1"
     },
     {
       "id": "unsd_sdg_2_5_1",
@@ -788,10 +788,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.5.1"
     },
     {
       "id": "unsd_sdg_2_a_1",
@@ -804,10 +804,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.a.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.a.1"
     },
     {
       "id": "unsd_sdg_2_c_1",
@@ -820,10 +820,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "2.c.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "2.c.1"
     },
     {
       "id": "unsd_sdg_3_1_1",
@@ -836,10 +836,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.1.1"
     },
     {
       "id": "unsd_sdg_3_1_2",
@@ -852,10 +852,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.1.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.1.2"
     },
     {
       "id": "unsd_sdg_3_2_1",
@@ -868,10 +868,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.2.1"
     },
     {
       "id": "unsd_sdg_3_2_2",
@@ -884,10 +884,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.2.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.2.2"
     },
     {
       "id": "unsd_sdg_3_3_1",
@@ -900,10 +900,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.3.1"
     },
     {
       "id": "unsd_sdg_3_3_2",
@@ -916,10 +916,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.3.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.3.2"
     },
     {
       "id": "unsd_sdg_3_3_3",
@@ -932,10 +932,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.3.3",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.3.3"
     },
     {
       "id": "unsd_sdg_3_3_4",
@@ -948,10 +948,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.3.4",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.3.4"
     },
     {
       "id": "unsd_sdg_3_4_1",
@@ -964,10 +964,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.4.1"
     },
     {
       "id": "unsd_sdg_3_6_1",
@@ -980,10 +980,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.6.1"
     },
     {
       "id": "unsd_sdg_3_7_1",
@@ -996,10 +996,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.7.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.7.1"
     },
     {
       "id": "unsd_sdg_3_7_2",
@@ -1012,10 +1012,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.7.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.7.2"
     },
     {
       "id": "unsd_sdg_3_8_1",
@@ -1028,10 +1028,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.8.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.8.1"
     },
     {
       "id": "unsd_sdg_3_8_2",
@@ -1044,10 +1044,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.8.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.8.2"
     },
     {
       "id": "unsd_sdg_3_9_1",
@@ -1060,10 +1060,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.9.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.9.1"
     },
     {
       "id": "unsd_sdg_3_9_2",
@@ -1076,10 +1076,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.9.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.9.2"
     },
     {
       "id": "unsd_sdg_3_b_1",
@@ -1092,10 +1092,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.b.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.b.1"
     },
     {
       "id": "unsd_sdg_3_c_1",
@@ -1108,10 +1108,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "3.c.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "3.c.1"
     },
     {
       "id": "unsd_sdg_4_1_1",
@@ -1124,10 +1124,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.1.1"
     },
     {
       "id": "unsd_sdg_4_1_2",
@@ -1140,10 +1140,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.1.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.1.2"
     },
     {
       "id": "unsd_sdg_4_2_1",
@@ -1156,10 +1156,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.2.1"
     },
     {
       "id": "unsd_sdg_4_2_2",
@@ -1172,10 +1172,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.2.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.2.2"
     },
     {
       "id": "unsd_sdg_4_3_1",
@@ -1188,10 +1188,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.3.1"
     },
     {
       "id": "unsd_sdg_4_4_1",
@@ -1204,10 +1204,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.4.1"
     },
     {
       "id": "unsd_sdg_4_5_1",
@@ -1220,10 +1220,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.5.1"
     },
     {
       "id": "unsd_sdg_4_6_1",
@@ -1236,10 +1236,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.6.1"
     },
     {
       "id": "unsd_sdg_4_7_1",
@@ -1252,10 +1252,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "4.7.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "4.7.1"
     },
     {
       "id": "unsd_sdg_5_1_1",
@@ -1268,10 +1268,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "5.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "5.1.1"
     },
     {
       "id": "unsd_sdg_5_4_1",
@@ -1284,10 +1284,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "5.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "5.4.1"
     },
     {
       "id": "unsd_sdg_5_5_1",
@@ -1300,10 +1300,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "5.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "5.5.1"
     },
     {
       "id": "unsd_sdg_5_5_2",
@@ -1316,10 +1316,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "5.5.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "5.5.2"
     },
     {
       "id": "unsd_sdg_5_a_1",
@@ -1332,10 +1332,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "5.a.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "5.a.1"
     },
     {
       "id": "unsd_sdg_5_b_1",
@@ -1348,10 +1348,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "5.b.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "5.b.1"
     },
     {
       "id": "unsd_sdg_6_1_1",
@@ -1364,10 +1364,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "6.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "6.1.1"
     },
     {
       "id": "unsd_sdg_6_2_1",
@@ -1380,10 +1380,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "6.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "6.2.1"
     },
     {
       "id": "unsd_sdg_6_3_1",
@@ -1396,10 +1396,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "6.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "6.3.1"
     },
     {
       "id": "unsd_sdg_6_3_2",
@@ -1412,10 +1412,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "6.3.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "6.3.2"
     },
     {
       "id": "unsd_sdg_6_4_1",
@@ -1428,10 +1428,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "6.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "6.4.1"
     },
     {
       "id": "unsd_sdg_6_4_2",
@@ -1444,10 +1444,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "6.4.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "6.4.2"
     },
     {
       "id": "unsd_sdg_6_5_1",
@@ -1460,10 +1460,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "6.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "6.5.1"
     },
     {
       "id": "unsd_sdg_6_6_1",
@@ -1476,10 +1476,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "6.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "6.6.1"
     },
     {
       "id": "unsd_sdg_7_1_1",
@@ -1492,10 +1492,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "7.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "7.1.1"
     },
     {
       "id": "unsd_sdg_7_1_2",
@@ -1508,10 +1508,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "7.1.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "7.1.2"
     },
     {
       "id": "unsd_sdg_7_2_1",
@@ -1524,10 +1524,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "7.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "7.2.1"
     },
     {
       "id": "unsd_sdg_7_3_1",
@@ -1540,10 +1540,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "7.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "7.3.1"
     },
     {
       "id": "unsd_sdg_8_1_1",
@@ -1556,10 +1556,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "8.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "8.1.1"
     },
     {
       "id": "unsd_sdg_8_2_1",
@@ -1572,10 +1572,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "8.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "8.2.1"
     },
     {
       "id": "unsd_sdg_8_3_1",
@@ -1588,10 +1588,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "8.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "8.3.1"
     },
     {
       "id": "unsd_sdg_8_5_1",
@@ -1604,10 +1604,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "8.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "8.5.1"
     },
     {
       "id": "unsd_sdg_8_5_2",
@@ -1620,10 +1620,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "8.5.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "8.5.2"
     },
     {
       "id": "unsd_sdg_8_6_1",
@@ -1636,10 +1636,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "8.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "8.6.1"
     },
     {
       "id": "unsd_sdg_8_7_1",
@@ -1652,10 +1652,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "8.7.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "8.7.1"
     },
     {
       "id": "unsd_sdg_8_8_1",
@@ -1668,10 +1668,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "8.8.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "8.8.1"
     },
     {
       "id": "unsd_sdg_9_1_1",
@@ -1684,10 +1684,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.1.1"
     },
     {
       "id": "unsd_sdg_9_2_1",
@@ -1700,10 +1700,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.2.1"
     },
     {
       "id": "unsd_sdg_9_2_2",
@@ -1716,10 +1716,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.2.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.2.2"
     },
     {
       "id": "unsd_sdg_9_3_1",
@@ -1732,10 +1732,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.3.1"
     },
     {
       "id": "unsd_sdg_9_3_2",
@@ -1748,10 +1748,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.3.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.3.2"
     },
     {
       "id": "unsd_sdg_9_4_1",
@@ -1764,10 +1764,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.4.1"
     },
     {
       "id": "unsd_sdg_9_5_1",
@@ -1780,10 +1780,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.5.1"
     },
     {
       "id": "unsd_sdg_9_5_2",
@@ -1796,10 +1796,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.5.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.5.2"
     },
     {
       "id": "unsd_sdg_9_c_1",
@@ -1812,10 +1812,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "9.c.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "9.c.1"
     },
     {
       "id": "unsd_sdg_10_1_1",
@@ -1828,10 +1828,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "10.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "10.1.1"
     },
     {
       "id": "unsd_sdg_10_2_1",
@@ -1844,10 +1844,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "10.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "10.2.1"
     },
     {
       "id": "unsd_sdg_10_3_1",
@@ -1860,10 +1860,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "10.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "10.3.1"
     },
     {
       "id": "unsd_sdg_10_4_1",
@@ -1876,10 +1876,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "10.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "10.4.1"
     },
     {
       "id": "unsd_sdg_10_c_1",
@@ -1892,10 +1892,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "10.c.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "10.c.1"
     },
     {
       "id": "unsd_sdg_11_1_1",
@@ -1908,10 +1908,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "11.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "11.1.1"
     },
     {
       "id": "unsd_sdg_11_2_1",
@@ -1924,10 +1924,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "11.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "11.2.1"
     },
     {
       "id": "unsd_sdg_11_3_1",
@@ -1940,10 +1940,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "11.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "11.3.1"
     },
     {
       "id": "unsd_sdg_11_6_1",
@@ -1956,10 +1956,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "11.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "11.6.1"
     },
     {
       "id": "unsd_sdg_11_6_2",
@@ -1972,10 +1972,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "11.6.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "11.6.2"
     },
     {
       "id": "unsd_sdg_12_2_1",
@@ -1988,10 +1988,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "12.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "12.2.1"
     },
     {
       "id": "unsd_sdg_12_3_1",
@@ -2004,10 +2004,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "12.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "12.3.1"
     },
     {
       "id": "unsd_sdg_12_4_2",
@@ -2020,10 +2020,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "12.4.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "12.4.2"
     },
     {
       "id": "unsd_sdg_12_5_1",
@@ -2036,10 +2036,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "12.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "12.5.1"
     },
     {
       "id": "unsd_sdg_12_6_1",
@@ -2052,10 +2052,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "12.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "12.6.1"
     },
     {
       "id": "unsd_sdg_13_2_2",
@@ -2068,10 +2068,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "13.2.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "13.2.2"
     },
     {
       "id": "unsd_sdg_14_1_1",
@@ -2084,10 +2084,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "14.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "14.1.1"
     },
     {
       "id": "unsd_sdg_14_5_1",
@@ -2100,10 +2100,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "14.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "14.5.1"
     },
     {
       "id": "unsd_sdg_14_6_1",
@@ -2116,10 +2116,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "14.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "14.6.1"
     },
     {
       "id": "unsd_sdg_15_1_1",
@@ -2132,10 +2132,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "15.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "15.1.1"
     },
     {
       "id": "unsd_sdg_15_1_2",
@@ -2148,10 +2148,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "15.1.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "15.1.2"
     },
     {
       "id": "unsd_sdg_15_3_1",
@@ -2164,10 +2164,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "15.3.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "15.3.1"
     },
     {
       "id": "unsd_sdg_15_5_1",
@@ -2180,10 +2180,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "15.5.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "15.5.1"
     },
     {
       "id": "unsd_sdg_16_1_1",
@@ -2196,10 +2196,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "16.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "16.1.1"
     },
     {
       "id": "unsd_sdg_16_1_2",
@@ -2212,10 +2212,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "16.1.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "16.1.2"
     },
     {
       "id": "unsd_sdg_16_6_1",
@@ -2228,10 +2228,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "16.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "16.6.1"
     },
     {
       "id": "unsd_sdg_16_7_1",
@@ -2244,10 +2244,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "16.7.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "16.7.1"
     },
     {
       "id": "unsd_sdg_16_9_1",
@@ -2260,10 +2260,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "16.9.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "16.9.1"
     },
     {
       "id": "unsd_sdg_16_a_1",
@@ -2276,10 +2276,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "16.a.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "16.a.1"
     },
     {
       "id": "unsd_sdg_17_1_1",
@@ -2292,10 +2292,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "17.1.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "17.1.1"
     },
     {
       "id": "unsd_sdg_17_2_1",
@@ -2308,10 +2308,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "17.2.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "17.2.1"
     },
     {
       "id": "unsd_sdg_17_3_2",
@@ -2324,10 +2324,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "17.3.2",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "17.3.2"
     },
     {
       "id": "unsd_sdg_17_4_1",
@@ -2340,10 +2340,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "17.4.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "17.4.1"
     },
     {
       "id": "unsd_sdg_17_6_1",
@@ -2356,10 +2356,10 @@
       "licence": "Review current UN Global SDG Database terms and indicator-specific custodian metadata before reuse; no blanket redistribution licence is assumed.",
       "url": "https://unstats.un.org/sdgs/indicators/database/",
       "status": "discovery_only_pending_series_metadata_and_terms_review",
-      "series_code": "17.6.1",
       "catalogue_group": "UN Global SDG Indicator Database",
       "intake_scope": "National country/year aggregate series only; exclude subnational, person-level, event-level and other disaggregated records.",
-      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition."
+      "notes": "Indicator-family discovery record, not a downloaded dataset. Verify current series availability, exact definitions, units, custodian agency, estimation flags, revisions, country coverage and reuse terms in official metadata before acquisition.",
+      "sdg_indicator_code": "17.6.1"
     }
   ],
   "intake_note": "Acquisition is local-only. Keep each source separate and retain its original definitions, units, reporting period, revisions and model/estimate flags. Reject event-level, person-level, social-media, precise-location, route, site-level and operational material. Discovery leads are not downloads or verified datasets. Do not combine sources or treat missing values as zero.",
