@@ -130,7 +130,7 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 <div><label>&nbsp;</label><button id="reset" type="button">Reset filters</button></div></div>
 <p id="result" class="result" aria-live="polite"></p><div class="table-actions"><label for="page-size">Rows per page<select id="page-size"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></label><button id="export-csv" type="button">Export filtered CSV</button></div><div class="table-wrap"><table><thead><tr>
 <th data-sort tabindex="0">Source / publisher</th><th data-sort tabindex="0">Domain</th><th data-sort tabindex="0">Platform</th><th data-sort tabindex="0">Coverage</th><th data-sort tabindex="0">Unit</th><th data-sort tabindex="0">Status</th><th>Link</th>
-</tr></thead><tbody id="rows">{''.join(rows)}</tbody></table></div><nav class="pagination" aria-label="Source results pages"><button id="previous-page" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav></section></div></main></section></div></main>
+</tr></thead><tbody id="rows">{''.join(rows)}</tbody></table></div><nav class="pagination" aria-label="Source results pages"><button id="previous-page" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav></section></div></main>
 <footer>Generated from data/reference/global_dataset_registry.json · Catalogue metadata only · Human review required</footer>
 <script>
 const search=document.getElementById('search'),domain=document.getElementById('domain'),status=document.getElementById('status'),result=document.getElementById('result');
