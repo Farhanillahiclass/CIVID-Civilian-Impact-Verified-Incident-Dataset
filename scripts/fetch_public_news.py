@@ -372,7 +372,18 @@ def refresh_news_cache(
                 payload, source, retrieved_at=now, max_items=max_items
             )
             for item in parsed_items:
-                by_id[item["item_id"]] = item
+                existing = by_id.get(item["item_id"])
+                if existing is None:
+                    item["also_listed_by"] = []
+                    by_id[item["item_id"]] = item
+                else:
+                    listed_by = existing.setdefault("also_listed_by", [])
+                    source_reference = {
+                        "source_id": item["source_id"],
+                        "publisher": item["publisher"],
+                    }
+                    if source_reference not in listed_by and existing.get("source_id") != item["source_id"]:
+                        listed_by.append(source_reference)
             success_count += 1
             health.append({
                 "source_id": source["source_id"], "publisher": source["publisher"],
