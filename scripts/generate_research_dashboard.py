@@ -99,7 +99,7 @@ def collect() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
 
 def build_html(events: list[dict[str, str]], images: list[dict[str, str]]) -> str:
     payload = json.dumps({"events": events, "images": images}, ensure_ascii=False)
-    payload = payload.replace("</", "<\\/")
+    payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     return """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CIVID | Historical Conflict Research Dashboard</title>
