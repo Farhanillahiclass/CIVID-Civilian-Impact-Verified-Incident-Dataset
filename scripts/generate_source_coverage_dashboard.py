@@ -189,11 +189,11 @@ document.getElementById('reset').addEventListener('click',()=>{{search.value='';
 document.getElementById('export-csv').addEventListener('click',()=>{{
  const headers=['Source / publisher','Domain','Platform','Coverage','Unit','Status','Licence note','URL'];
  const lines=[headers,...filteredRows.map(row=>[row.cells[0].innerText.replace(/\\n/g,' — '),row.cells[1].innerText,row.cells[2].innerText,row.cells[3].innerText,row.cells[4].innerText,row.cells[5].innerText,row.cells[6].innerText,row.cells[7].querySelector('a')?.href||''])];
- const csvCell=value=>{
+ const csvCell=value=>{{
   let text=String(value??'');
   if(/^[\\s]*[=+\\-@]/.test(text))text="'"+text;
   return '"'+text.replace(/"/g,'""')+'"';
- };
+ }};
  const csv=lines.map(line=>line.map(csvCell).join(',')).join('\\r\\n');
  const blob=new Blob(['\\uFEFF'+csv],{{type:'text/csv;charset=utf-8;'}});
  const url=URL.createObjectURL(blob),link=document.createElement('a');
