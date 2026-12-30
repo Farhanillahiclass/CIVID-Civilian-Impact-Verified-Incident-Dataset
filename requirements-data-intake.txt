@@ -6,3 +6,4 @@ kagglehub>=0.3
 xlrd>=2.0
 openpyxl>=3.1
 truststore>=0.10
+pycountry>=24.6.1
