@@ -73,7 +73,7 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
         rows.extend(result[1])
 
     output = []
-    for index, row in enumerate(rows, start=1):
+    for row in rows:
         country = row.get("country") or {}
         if not isinstance(country, dict):
             raise ValueError(f"Unexpected World Bank API response: country metadata in row {index} is not an object.")

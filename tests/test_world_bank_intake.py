@@ -43,7 +43,7 @@ class WorldBankIntakeTests(unittest.TestCase):
 
     def test_rejects_non_object_nested_metadata_with_row_context(self):
         cases = [
-            ({"region": "not-an-object"}, "region metadata in row 1 is not an object"),
+            ({"country": {"region": "not-an-object"}}, "region metadata in row 1 is not an object"),
             ({"country": "not-an-object"}, "country metadata in row 1 is not an object"),
             ({"indicator": "not-an-object"}, "indicator metadata in row 1 is not an object"),
         ]
