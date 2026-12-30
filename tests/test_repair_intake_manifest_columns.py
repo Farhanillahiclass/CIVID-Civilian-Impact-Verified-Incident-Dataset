@@ -46,6 +46,34 @@ class ManifestColumnRepairTests(unittest.TestCase):
             self.assertEqual(item["status"], "local_snapshot_pending_human_review")
             self.assertEqual(hashlib.sha256(data.read_bytes()).hexdigest(), before_hash)
 
+
+    def test_refuses_approved_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, path = self.write_snapshot(root)
+            item = json.loads(path.read_text(encoding="utf-8"))
+            item["status"] = "approved_for_aggregate_publication"
+            path.write_text(json.dumps(item), encoding="utf-8")
+            before = path.read_bytes()
+            ok, message = repair_manifest(path, root, apply=True)
+            self.assertFalse(ok)
+            self.assertIn("only pending-review", message)
+            self.assertEqual(path.read_bytes(), before)
+            self.assertNotIn("columns", json.loads(path.read_text(encoding="utf-8")))
+
+    def test_refuses_empty_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data, path = self.write_snapshot(root, "year,country_iso3,value\\n")
+            item = json.loads(path.read_text(encoding="utf-8"))
+            item["rows"] = 0
+            item["sha256"] = hashlib.sha256(data.read_bytes()).hexdigest()
+            path.write_text(json.dumps(item), encoding="utf-8")
+            ok, message = repair_manifest(path, root, apply=True)
+            self.assertFalse(ok)
+            self.assertIn("positive integer", message)
+            self.assertNotIn("columns", json.loads(path.read_text(encoding="utf-8")))
+
     def test_refuses_checksum_mismatch(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
