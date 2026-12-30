@@ -51,7 +51,7 @@ def fetch_page(url: str) -> list:
         return [payload[0], []]
     if not isinstance(payload[1], list):
         raise ValueError("Unexpected World Bank API response: data page is not a list.")
-    for index, row in enumerate(payload[1], start=1):
+    for row_index, row in enumerate(payload[1], start=1):
         if not isinstance(row, dict):
             raise ValueError(f"Unexpected World Bank API response: data row {row_index} is not an object.")
     return payload
