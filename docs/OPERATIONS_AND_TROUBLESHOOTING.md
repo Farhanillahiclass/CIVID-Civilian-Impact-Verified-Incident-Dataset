@@ -16,7 +16,7 @@ Expected result includes:
 [next] Run: python -m unittest discover -s tests -v
 ```
 
-The setup installs core/test dependencies only. Optional community and source adapters require:
+The setup installs core, test and Ruff dependencies from `requirements-dev.txt`. Optional community and source adapters require:
 
 ```bash
 python -m pip install -r requirements-data-intake.txt
@@ -29,7 +29,7 @@ Run the same checks used by GitHub Actions:
 ```bash
 python -m unittest discover -s tests -v
 python -m compileall -q scripts tests
-ruff check --select E4,E7,E9,F scripts tests
+python -m ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
 python scripts/generate_dataset_catalog_index.py
 ```
@@ -76,7 +76,7 @@ python scripts/acquire_public_aggregates.py --help
 python scripts/acquire_public_aggregates.py --source hcd-country-year
 ```
 
-Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures. Permanent HTTP errors fail immediately. TLS verification is not disabled.
+Only run a source after checking the original publisher, exact observation unit, licence, schema and coverage. Direct HTTPS requests use bounded retries for transient failures. Permanent HTTP errors fail immediately. TLS verification is not disabled. The World Bank and aggregate publication paths require recognized ISO 3166 alpha-3 country/territory codes; region labels such as `HIC` and `WLD` are rejected, with `XKX` explicitly supported for compatibility.
 
 ## 5. Review before any export
 
