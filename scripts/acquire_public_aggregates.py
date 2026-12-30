@@ -143,6 +143,13 @@ FORBIDDEN_EVENT_LEVEL_COLUMNS = {
     "event_year", "event_month", "event_day",
 }
 
+# Unstructured text cannot be safely screened as a national aggregate field.
+# Definitions and methodological notes belong in reviewed manifests instead.
+FORBIDDEN_UNSTRUCTURED_TEXT_PARTS = (
+    "description", "details", "narrative", "notes", "comment",
+    "message", "text", "content", "summary",
+)
+
 
 def normalise_column(value: object) -> str:
     return re.sub(r"[^a-z0-9]+", "_", str(value).strip().lower()).strip("_")
@@ -172,6 +179,15 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
         raise ValueError(
             "Rejected schema: event-level identifiers or dates are not allowed "
             f"in national aggregate intake: {', '.join(event_level)}"
+        )
+    unstructured_text = [
+        name for name in names
+        if any(part in name for part in FORBIDDEN_UNSTRUCTURED_TEXT_PARTS)
+    ]
+    if unstructured_text:
+        raise ValueError(
+            "Rejected schema: unstructured free-text fields are not allowed "
+            f"in national aggregate intake: {', '.join(unstructured_text)}"
         )
     country_pair_fields = [
         name for name in names
