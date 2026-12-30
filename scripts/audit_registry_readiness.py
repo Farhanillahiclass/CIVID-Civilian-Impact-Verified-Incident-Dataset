@@ -34,6 +34,8 @@ def audit_registry(registry: dict) -> dict:
     licence_review_required = 0
     adapter_status_records = 0
     positive_claims = 0
+    licence_review_records: list[dict[str, str]] = []
+    licence_no_marker_records: list[dict[str, str]] = []
 
     for index, item in enumerate(datasets):
         if not isinstance(item, dict):
@@ -67,9 +69,20 @@ def audit_registry(registry: dict) -> dict:
             except ValueError:
                 errors.append(f"{label}: URL must be absolute HTTP(S)")
 
-        licence = str(item.get("licence", "")).lower()
+        licence_text = str(item.get("licence", ""))
+        licence = licence_text.lower()
+        licence_detail = {
+            "dataset_id": label,
+            "title": str(item.get("title", "")),
+            "publisher": str(item.get("publisher", "")),
+            "url": str(item.get("url", "")),
+            "licence": licence_text,
+        }
         if any(marker in licence for marker in LICENCE_REVIEW_MARKERS):
             licence_review_required += 1
+            licence_review_records.append(licence_detail)
+        else:
+            licence_no_marker_records.append(licence_detail)
         if "adapter_available" in status or "intake_script_added" in status:
             adapter_status_records += 1
         if any(token in status.lower() for token in ("approved_for", "verified", "downloaded", "published")):
@@ -115,6 +128,10 @@ def audit_registry(registry: dict) -> dict:
         "other_source_records": len(datasets) - sdg_records,
         "licence_descriptions_flagged_for_review": licence_review_required,
         "licence_descriptions_without_review_markers": len(datasets) - licence_review_required,
+        "licence_review_records": sorted(licence_review_records, key=lambda item: item["dataset_id"]),
+        "licence_no_marker_records_still_requiring_human_check": sorted(
+            licence_no_marker_records, key=lambda item: item["dataset_id"]
+        ),
         "records_with_adapter_or_intake_script_status": adapter_status_records,
         "records_claiming_download_verification_or_approval_in_status": positive_claims,
         "unique_source_urls": len(url_ids),
