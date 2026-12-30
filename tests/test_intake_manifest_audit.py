@@ -24,7 +24,6 @@ class IntakeManifestAuditTests(unittest.TestCase):
 
     def test_accepts_matching_manifest_and_csv(self):
         with tempfile.TemporaryDirectory() as tmp:
-            count, errors = audit_root(Path(tmp)) if False else (None, None)
             root = Path(tmp)
             self.write_snapshot(root)
             count, errors = audit_root(root)
