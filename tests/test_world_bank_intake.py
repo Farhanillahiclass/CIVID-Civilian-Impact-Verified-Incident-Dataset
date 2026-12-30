@@ -41,6 +41,14 @@ class WorldBankIntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Indicator unavailable"):
                 intake.fetch_page("https://example.invalid/test")
 
+    def test_forcibly_displaced_indicator_is_supported(self):
+        self.assertIn("SM.POP.FDIP", intake.INDICATORS)
+        self.assertEqual(intake.INDICATORS["SM.POP.FDIP"][0], "forcibly_displaced_people")
+
+    def test_rejects_retired_refugee_indicator_candidate(self):
+        with self.assertRaises(ValueError):
+            intake.fetch_indicator("SM.POP.REFG", 1900, 2026)
+
     def test_rejects_unknown_indicator(self):
         with self.assertRaises(ValueError):
             intake.fetch_indicator("UNKNOWN", 1900, 2026)
