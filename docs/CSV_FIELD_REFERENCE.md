@@ -67,9 +67,9 @@ Entity records require their own scope and publication review. Do not infer that
 
 ## Schema alignment findings
 
-The repository contains multiple JSON schemas, including `civid_schema.json`, `persons_schema.json`, `sources_schema.json`, and `entities_schema.json`.
+The repository contains legacy JSON schemas and dedicated raw-CSV row contracts. `schema/events_csv_row.schema.json` and `schema/sources_csv_row.schema.json` describe the canonical event and source CSV rows.
 
-- `events.csv` has event-specific columns such as `fatalities`, `injuries`, `missing`, `arrests`, and `detention`. Its 18-column raw CSV contract is now represented by `schema/events_csv_row.schema.json`; CSV values remain strings, and blank numeric fields mean unknown rather than zero.
+- `sources.csv` now has a dedicated seven-column raw-row contract in `schema/sources_csv_row.schema.json`; the reliability score remains a project assessment, not a publisher rating.\n- `events.csv` has event-specific columns such as `fatalities`, `injuries`, `missing`, `arrests`, and `detention`. Its 18-column raw CSV contract is now represented by `schema/events_csv_row.schema.json`; CSV values remain strings, and blank numeric fields mean unknown rather than zero.
 - `persons.csv` has person-level columns and flags.
 - `civid_schema.json` currently combines event-level and person-level properties, including fields not present in the raw `events.csv` header. It should not be treated as an exact validator for the raw event CSV until a dedicated event schema is defined and tested.
 - The validator checks the complete observed event, source, person, and entity headers, including header-only files. These checks are structural only and do not establish complete JSON-schema compliance.
