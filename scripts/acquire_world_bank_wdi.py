@@ -23,7 +23,7 @@ INDICATORS = {
     "SP.POP.TOTL": ("total_population", "persons", "Population, total"),
     "SP.DYN.LE00.IN": ("life_expectancy_at_birth", "years", "Life expectancy at birth, total"),
     "SH.DYN.MORT": ("under_five_mortality", "deaths_per_1000_live_births", "Mortality rate, under-5"),
-    "SM.POP.REFG": ("refugee_population_asylum", "persons", "Refugee population by country or territory of asylum"),
+    "SM.POP.FDIP": ("forcibly_displaced_people", "persons", "Forcibly displaced people"),
 }
 
 
