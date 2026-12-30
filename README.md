@@ -47,7 +47,7 @@ See [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](
 
 ## Public source catalogue
 
-The registry currently contains **153 catalogue records**, including **119 UN SDG indicator-family discovery leads** and 34 other source records after alias consolidation. These are not 153 downloaded datasets: the SDG entries are indicator families from one official database, and every entry remains subject to series-level metadata, licence, schema, coverage and overlap review. See the [source catalogue](docs/SOURCE_CATALOG.md), [SDG indicator-family index](docs/SDG_INDICATOR_CATALOG.md), and [interactive coverage dashboard](docs/SOURCE_COVERAGE_DASHBOARD.md).
+The registry currently contains **153 catalogue records**, including **119 UN SDG indicator-family discovery leads** and 34 other source records after alias consolidation. These are not 153 downloaded datasets: the SDG entries are indicator families from one official database, and every entry remains subject to series-level metadata, licence, schema, coverage and overlap review. Browse all 153 records in the [domain-organized dataset catalogue index](docs/DATASET_CATALOG_INDEX.md). The [source catalogue](docs/SOURCE_CATALOG.md) explains the discovery policy, the [SDG indicator-family index](docs/SDG_INDICATOR_CATALOG.md) lists the 119 UN indicator-family leads, and the [interactive coverage dashboard](docs/SOURCE_COVERAGE_DASHBOARD.md) provides searchable filters.
 
 ## Repository layout
 
@@ -71,9 +71,12 @@ Python 3.12 or newer is recommended. From the repository root:
 bash setup.sh
 python -m unittest discover -s tests -v
 python -m compileall -q scripts tests
-ruff check --select E4,E7,E9,F scripts tests
+python -m pip install -r requirements-dev.txt  # provides Ruff in this environment
+python -m ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
 ```
+
+If `ruff` is reported as `command not found`, install the development dependencies first with `python -m pip install -r requirements-dev.txt`, then run `python -m ruff check --select E4,E7,E9,F scripts tests`. Using `python -m ruff` ensures the linter is invoked from the active Python environment.
 
 The tests use synthetic fixtures. The intake-manifest audit only checks local file integrity and declared metadata; it does not approve datasets or establish factual accuracy. Optional source adapters require the additional packages in `requirements-data-intake.txt`.
 
