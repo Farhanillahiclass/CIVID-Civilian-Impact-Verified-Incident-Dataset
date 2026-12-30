@@ -252,6 +252,20 @@ def save_frame(frame, source_id: str, metadata: dict) -> None:
     print(f"Saved {source_id}: {len(frame):,} rows -> {output_file}")
 
 
+
+def acquire_huggingface(source_id: str) -> None:
+    """Acquire one allowlisted country-level aggregate dataset from Hugging Face."""
+    from datasets import load_dataset
+
+    metadata = SOURCES[source_id]
+    kwargs = {"split": "train"}
+    if metadata.get("config"):
+        kwargs["name"] = metadata["config"]
+    dataset = load_dataset(metadata["dataset"], **kwargs)
+    save_frame(dataset.to_pandas(), source_id, metadata)
+
+
+
 def acquire_kaggle_life_expectancy() -> None:
     import pandas as pd
     import kagglehub
