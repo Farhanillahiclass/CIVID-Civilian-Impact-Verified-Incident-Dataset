@@ -261,11 +261,25 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-year", type=int, default=1900)
     parser.add_argument("--end-year", type=int, default=2026)
-    parser.add_argument("--indicator", choices=["all", *INDICATORS], default="all")
+    parser.add_argument("--indicator", choices=list(INDICATORS), required=True)
+    parser.add_argument(
+        "--execute",
+        action="store_true",
+        help="Perform the network download. Without this flag, show a dry-run only.",
+    )
     args = parser.parse_args()
     if args.start_year > args.end_year:
         parser.error("--start-year must not be later than --end-year")
-    selected = list(INDICATORS) if args.indicator == "all" else [args.indicator]
+    if not args.execute:
+        slug, unit, title = INDICATORS[args.indicator]
+        print("DRY RUN — no network request or local file write was performed.")
+        print(f"Indicator: {args.indicator} — {title}")
+        print(f"Unit: {unit}")
+        print(f"Requested period: {args.start_year}-{args.end_year}")
+        print(f"Source: {API.format(indicator=args.indicator)}")
+        print("Review source metadata and terms, then repeat with --execute to download.")
+        return 0
+    selected = [args.indicator]
     failures = []
     for indicator in selected:
         try:

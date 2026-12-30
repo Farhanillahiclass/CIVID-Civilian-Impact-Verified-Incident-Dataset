@@ -31,13 +31,13 @@ List the supported source identifiers:
 python scripts/acquire_public_aggregates.py --help
 ```
 
-Acquire one source only after checking its publisher, licence, schema and scope:
+The command is **dry-run by default**: it prints the selected source metadata and performs no network request or local write. Bulk `--source all` is intentionally unsupported. Acquire one source only after checking its publisher, licence, schema and scope:
 
 ```bash
-python scripts/acquire_public_aggregates.py --source hf-pak-health
+python scripts/acquire_public_aggregates.py --source hf-pak-health --execute
 ```
 
-The command writes under the Git-ignored `data/external/` directory. Do not run an acquisition if the source terms or exact unit have not been reviewed. The adapter does not approve data for publication.
+The explicit `--execute` flag writes under the Git-ignored `data/external/` directory. Do not run an acquisition if the source terms or exact unit have not been reviewed. The adapter does not approve data for publication.
 
 ## Required manifest and review
 

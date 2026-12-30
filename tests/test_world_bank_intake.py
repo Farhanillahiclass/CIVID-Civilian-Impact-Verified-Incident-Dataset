@@ -232,6 +232,37 @@ class WorldBankIntakeTests(unittest.TestCase):
             "unit": "persons",
         }]
 
+    def test_world_bank_cli_defaults_to_network_free_dry_run(self):
+        import sys
+        from scripts import acquire_world_bank_wdi as intake
+
+        with patch.object(sys, "argv", [
+            "acquire_world_bank_wdi.py", "--indicator", "SM.POP.FDIP"
+        ]):
+            with patch.object(intake, "fetch_indicator") as fetch:
+                self.assertEqual(intake.main(), 0)
+        fetch.assert_not_called()
+
+    def test_world_bank_cli_requires_one_explicit_indicator(self):
+        import sys
+        from scripts import acquire_world_bank_wdi as intake
+
+        with patch.object(sys, "argv", ["acquire_world_bank_wdi.py"]):
+            with self.assertRaises(SystemExit) as raised:
+                intake.main()
+        self.assertEqual(raised.exception.code, 2)
+
+    def test_world_bank_cli_rejects_bulk_indicator_all(self):
+        import sys
+        from scripts import acquire_world_bank_wdi as intake
+
+        with patch.object(sys, "argv", [
+            "acquire_world_bank_wdi.py", "--indicator", "all"
+        ]):
+            with self.assertRaises(SystemExit) as raised:
+                intake.main()
+        self.assertEqual(raised.exception.code, 2)
+
     def test_snapshot_writer_refuses_overwrite_and_preserves_original(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(intake, "OUTPUT", Path(directory)):

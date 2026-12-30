@@ -244,6 +244,28 @@ class AggregateSchemaTests(unittest.TestCase):
         self.assertEqual(CACHE_ROOT, ROOT / ".cache")
         self.assertTrue(str(CACHE_ROOT).startswith(str(ROOT)))
 
+    def test_public_aggregate_cli_defaults_to_network_free_dry_run(self):
+        import sys
+        from scripts import acquire_public_aggregates as intake
+
+        with tempfile.TemporaryDirectory() as directory:
+            output_root = Path(directory) / "external"
+            with patch.object(intake, "OUTPUT_ROOT", output_root):
+                with patch.object(sys, "argv", ["acquire_public_aggregates.py", "--source", "owid-covid"]):
+                    with patch.object(intake, "acquire_owid_covid") as acquire:
+                        self.assertEqual(intake.main(), 0)
+                acquire.assert_not_called()
+            self.assertFalse(output_root.exists())
+
+    def test_public_aggregate_cli_rejects_bulk_all_selector(self):
+        import sys
+        from scripts import acquire_public_aggregates as intake
+
+        with patch.object(sys, "argv", ["acquire_public_aggregates.py", "--source", "all"]):
+            with self.assertRaises(SystemExit) as raised:
+                intake.main()
+        self.assertEqual(raised.exception.code, 2)
+
     def test_owid_covid_source_is_stable_historical_csv(self):
         from scripts.acquire_public_aggregates import SOURCES
         self.assertEqual(
