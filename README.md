@@ -30,7 +30,7 @@ The repository is being modernized in stages. Current work focuses on schema and
 - Historical figures and descriptive counts require source-by-source re-audit before reuse.
 - Local execution of the full test and build workflow must be confirmed before a release is considered.
 
-See [Development status](docs/DEVELOPMENT_STATUS.md) for the current work plan and limitations. See the [CSV field reference](docs/CSV_FIELD_REFERENCE.md) for the current header-level schema audit, and [events CSV row schema](schema/events_csv_row.schema.json) for the dedicated event-table contract.
+See [Development status](docs/DEVELOPMENT_STATUS.md) for the current work plan and limitations, the [public source catalogue](docs/SOURCE_CATALOG.md) for reviewed discovery sources and collection rules, and the [CSV field reference](docs/CSV_FIELD_REFERENCE.md) for the current header-level schema audit. The [events CSV row schema](schema/events_csv_row.schema.json) defines the dedicated event-table contract.
 
 ## Repository structure
 
