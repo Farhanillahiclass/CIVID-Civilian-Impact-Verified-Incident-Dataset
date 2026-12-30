@@ -12,7 +12,7 @@ From the repository root:
 python scripts/inventory_local_datasets.py
 ```
 
-The command recursively finds `*.manifest.json` files under `data/external/`, validates each using the existing intake-manifest audit, counts status and integrity states, and reports duplicate content by SHA-256. It does not print data values, edit files, make network requests, approve datasets or publish anything.
+The command recursively finds `*.manifest.json` files under `data/external/`, validates each using the existing intake-manifest audit, counts status and integrity states, and reports duplicate content by SHA-256. It also screens manifest-declared column names for obvious person/contact identifiers, precise locations, event-level fields, free text, country-pair fields and subnational fields. The screen does not read or print data values. It does not edit files, make network requests, approve datasets or publish anything.
 
 For machine-readable output:
 
@@ -35,15 +35,17 @@ Exit codes: `0` means the inventory completed with no integrity failures; `1` me
 - **Invalid snapshots:** manifests with missing files, invalid metadata, checksum mismatches or structural failures.
 - **Duplicate content groups:** different manifests referencing byte-identical files. These may be duplicate downloads; investigate lineage before counting them as distinct datasets.
 - **Status:** the source workflow status copied from the manifest. This inventory never changes it.
+- **Schema review flags:** field-name warnings that require manual review. A flagged field does not automatically prove that every row is person-level; a field with no warning does not prove that the dataset is safely aggregated. Review actual schema semantics, aggregation level and methodology before use.
 
 ## Safe review sequence
 
 1. Run the inventory and resolve integrity failures without overwriting the original snapshot.
-2. Confirm the original publisher, exact dataset/indicator, source URL and retrieval date.
-3. Review licence terms, attribution, definitions, units, country coverage and time coverage.
-4. Identify modelled/estimated/observed values, revisions, missingness and methodological breaks.
-5. Check duplicate lineage and overlapping estimates; do not add overlapping sources together.
-6. Record a human review decision using the approved project workflow.
-7. Only then consider the separate aggregate publication gate and its final review.
+2. Investigate every schema-name warning. Exclude person-level, victim-level, event-level, country-pair, subnational, free-text and precise-location material from the public aggregate workflow.
+3. Confirm the original publisher, exact dataset/indicator, source URL and retrieval date.
+4. Review licence terms, attribution, definitions, units, country coverage and time coverage.
+5. Identify modelled/estimated/observed values, revisions, missingness and methodological breaks.
+6. Check duplicate lineage and overlapping estimates; do not add overlapping sources together.
+7. Record a human review decision using the approved project workflow.
+8. Only then consider the separate aggregate publication gate and its final review.
 
 Raw snapshots remain local under the Git-ignored `data/external/` directory. Never commit credentials, raw third-party files or unreviewed private material.
