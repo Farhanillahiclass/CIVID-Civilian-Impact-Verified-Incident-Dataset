@@ -44,8 +44,9 @@ class ResearchDashboardTests(unittest.TestCase):
             "source_url": "https://example.org/source?a=1&b=2",
             "phase": "phase1_palestine",
         }], [])
-        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html)
-        self.assertIn("https://example.org/source?a=1&amp;b=2", html)
+        self.assertNotIn("<script>alert(1)", html)
+        self.assertIn("\\\\u003cscript\\\\u003ealert(1)\\\\u003c/script\\\\u003e", html)
+        self.assertIn("https://example.org/source?a=1\\\\u0026b=2", html)
         self.assertIn("No eligible infrastructure images", html)
 
     def test_dashboard_does_not_add_casualty_total_fields(self):
