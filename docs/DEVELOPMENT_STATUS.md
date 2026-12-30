@@ -31,6 +31,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Bounded response reads before buffering: 512 MiB for selected public-source adapters and 16 MiB for World Bank API responses, with synthetic oversize-response tests.
 - Atomic aggregate CSV and provenance-sidecar publication with rollback on sidecar failure.
 - Dashboard regression test comparing committed HTML with the registry renderer.
+- Dashboard source explorer with sortable columns, pagination and filtered CSV export; all controls operate on canonical registry metadata only.
 - Setup and operations guidance in [OPERATIONS_AND_TROUBLESHOOTING.md](OPERATIONS_AND_TROUBLESHOOTING.md).
 - Initial repository audit and cleanup history in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
 
