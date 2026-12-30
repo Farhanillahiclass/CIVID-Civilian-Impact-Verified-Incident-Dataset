@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acquire selected public country/economy-year aggregates locally.
+"""Acquire selected public national aggregate time series locally.
 
 Downloaded third-party files stay under data/external/ (Git-ignored).
 The script excludes person-level records, social posts and precise locations.
@@ -131,7 +131,7 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
     if event_level:
         raise ValueError(
             "Rejected schema: event-level identifiers or dates are not allowed "
-            f"in country-year intake: {', '.join(event_level)}"
+            f"in national aggregate intake: {', '.join(event_level)}"
         )
     country_pair_fields = [
         name for name in names
@@ -146,11 +146,11 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
             "Rejected schema: country-pair observations are outside national aggregate intake: "
             + ", ".join(country_pair_fields)
         )
-    has_year = any(name in {"year", "year_display", "start_year"} for name in names)
+    has_year = any(name in {"year", "year_display", "start_year", "date", "reporting_date", "period", "period_start", "week", "month"} for name in names)
     has_country = any(
         name in {
             "country", "country_name", "country_code", "country_iso",
-            "country_iso3", "country_of_residence",
+            "country_iso3", "iso_code", "country_of_residence",
             # Historical H-DATA country identifiers; keep source systems distinct.
             "isd_country", "isd_code",
             "cow_country", "cow_code",
@@ -160,7 +160,7 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
         for name in names
     )
     if not has_year:
-        raise ValueError("Rejected schema: no annual time key was found.")
+        raise ValueError("Rejected schema: no aggregate reporting-period key was found.")
     if not has_country:
         raise ValueError("Rejected schema: no country/economy-level key was found.")
     return names
