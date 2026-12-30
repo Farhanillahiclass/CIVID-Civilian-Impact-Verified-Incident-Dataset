@@ -227,3 +227,22 @@ The existing seven-source intake options remain available. Use `--source all` on
 - EM-DAT access and HDX country profile documentation: https://doc.emdat.be/docs/data-accessibility/
 - OWID COVID-19 current compact dataset and documentation: https://catalog.ourworldindata.org/garden/covid/latest/compact/compact.csv
 - WHO COVID-19 Dashboard: https://data.who.int/dashboards/covid19/about
+
+
+### OWID COVID endpoint compatibility note (2026-12-30)
+
+The live OWID compact catalogue endpoint has changed its exported schema and no longer matches the legacy wide CSV contract expected by this intake adapter. To avoid silently misreading or dropping columns, the automated adapter now uses OWID's documented stable historical CSV URL:
+
+`https://covid.ourworldindata.org/data/owid-covid-data.csv`
+
+**Important limitation:** the legacy OWID GitHub dataset was last updated on 2024-08-19. This adapter therefore provides a historical COVID series through that archived snapshot, not a complete 2025–2026 feed. The newer OWID catalogue and WHO dashboard remain discovery-only until their current schema, reporting cadence, source metadata and reuse terms are validated. The adapter continues to require `iso_code`, `location` and `date`, and filters out OWID regional/world aggregates.
+
+### H-DATA HTTPS certificate troubleshooting
+
+The H-DATA downloader now uses the operating system certificate trust store through the `truststore` package, while keeping normal TLS certificate verification enabled. Install the updated optional dependencies before retrying:
+
+```bash
+python -m pip install -r requirements-data-intake.txt
+```
+
+If the HTTPS request still fails with a self-signed certificate error, do not disable certificate verification or use an insecure download. The machine's trusted root certificate configuration may need to be corrected by its administrator; keep the source pending until a verified HTTPS download is possible.
