@@ -70,7 +70,7 @@ class HistoricalEncodingTests(unittest.TestCase):
     def test_hdata_cp1252_csv_decodes_legacy_accented_text(self):
         from scripts.acquire_public_aggregates import decode_hcd_csv
 
-        payload = "country_name,year\\nCaf\xe9,1938\\n".encode("cp1252")
+        payload = "country_name,year\nCaf\xe9,1938\n".encode("cp1252")
         frame = decode_hcd_csv(payload)
         self.assertEqual(frame.loc[0, "country_name"], "Café")
         self.assertEqual(int(frame.loc[0, "year"]), 1938)
