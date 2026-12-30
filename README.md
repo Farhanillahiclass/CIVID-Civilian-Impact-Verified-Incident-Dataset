@@ -69,6 +69,7 @@ Python 3.12 or newer is recommended. From the repository root:
 
 ```bash
 bash setup.sh
+python -m pip check
 python -m unittest discover -s tests -v
 python scripts/audit_registry_readiness.py --strict
 python -m compileall -q scripts tests
