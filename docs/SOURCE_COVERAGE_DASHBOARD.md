@@ -33,7 +33,7 @@ Every source still requires its own licence, schema, definitions, geographic/tim
 - Filter by research domain, workflow status and licence-note caveat marker. The licence filter is a text heuristic, not a licence approval.
 - Sort the first seven columns by selecting a column heading; keyboard Enter/Space is supported.
 - Show 10, 25, 50 or 100 rows per page.
-- Export all currently filtered catalogue rows, including the registry's licence note, as a UTF-8 CSV file.
+- Export all currently filtered catalogue rows, including the registry's licence note, as a UTF-8 CSV file. Cells beginning with spreadsheet formula characters are prefixed safely to reduce CSV formula-injection risk.
 - Reset filters to restore the full catalogue.
 
 The CSV is a convenience export of registry metadata, not a dataset acquisition or publication approval.
