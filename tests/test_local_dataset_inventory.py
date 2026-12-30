@@ -42,7 +42,7 @@ class LocalDatasetInventoryTests(unittest.TestCase):
             root = Path(directory)
             self.write_snapshot(
                 root, "source-a",
-                b"country_iso3,year,person_id\\nPAK,2020,synthetic-id\\n",
+                b"country_iso3,year,person_id\nPAK,2020,synthetic-id\n",
                 source_id="source-a", columns=["country_iso3", "year", "person_id"],
             )
             inventory = build_inventory(root)
@@ -56,7 +56,7 @@ class LocalDatasetInventoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.write_snapshot(
-                root, "source-a", b"country_iso3,year,value\\nPAK,2020,1\\n",
+                root, "source-a", b"country_iso3,year,value\nPAK,2020,1\n",
                 source_id="source-a",
             )
             entry = build_inventory(root)["datasets"][0]
