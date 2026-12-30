@@ -1,51 +1,25 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-echo "== CIVID Dataset — Bootstrap Setup =="
+echo "== CIVID aggregate research setup =="
 
-# 1. Folder structure
-mkdir -p .github data/phase1_palestine data/phase2_sudan schema src notebooks
-echo "[ok] Folder structure ready"
-
-# 2. Git init (only if not already a repo)
-if [ ! -d ".git" ]; then
-  git init
-  echo "[ok] Git initialized"
-else
-  echo "[skip] Git already initialized"
+if ! command -v python >/dev/null 2>&1; then
+  echo "[error] Python 3.12 or newer is required." >&2
+  exit 1
 fi
 
-# 3. Conda environment (only if it doesn't already exist)
-if conda env list | grep -q "^civid "; then
-  echo "[skip] Conda env 'civid' already exists"
-else
-  conda env create -f environment.yml
-  echo "[ok] Conda env 'civid' created"
-fi
+python - <<'PY'
+import sys
+if sys.version_info < (3, 12):
+    raise SystemExit("[error] Python 3.12 or newer is required.")
+print(f"[ok] Python {sys.version.split()[0]}")
+PY
 
-# 4. Starter CSVs with headers (Phase 1 default)
-EVENTS_CSV="data/phase1_palestine/events.csv"
-PERSONS_CSV="data/phase1_palestine/persons.csv"
-SOURCES_CSV="data/phase1_palestine/sources.csv"
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+mkdir -p data/external
 
-if [ ! -f "$EVENTS_CSV" ]; then
-  echo "record_id,phase,country,conflict_name,event_id,event_date,location,location_type,source_id,fatalities,injuries,missing,verification_status,confidence_level,notes" > "$EVENTS_CSV"
-fi
-
-if [ ! -f "$PERSONS_CSV" ]; then
-  echo "record_id,event_id,victim_name,victim_alias,victim_age,victim_age_group,victim_gender,victim_role,occupation,doctor_flag,nurse_flag,medic_flag,teacher_flag,journalist_flag,student_flag,child_flag,adult_flag,civilian_flag,combatant_flag,leader_flag,commander_flag,organization_affiliation,image_available,image_url,image_source,image_license,image_caption,media_warning,verification_status,notes" > "$PERSONS_CSV"
-fi
-
-if [ ! -f "$SOURCES_CSV" ]; then
-  echo "source_id,source_name,source_url,source_type,source_date,citation_text,reliability_score" > "$SOURCES_CSV"
-fi
-echo "[ok] Starter CSVs ready"
-
-if [ ! -f "schema/civid_schema.json" ]; then
-  echo "[warn] schema/civid_schema.json not found — create it from Section 8 of the project brief"
-fi
-
-echo ""
-echo "== Done. Next steps: =="
-echo "1. conda activate civid"
-echo "2. Open Copilot Chat and say: 'Start Phase 1 source collection'"
+echo "[ok] Core dependencies installed."
+echo "[next] Run: python -m unittest discover -s tests -v"
+echo "[info] Optional source adapters: python -m pip install -r requirements-data-intake.txt"
+echo "[info] Third-party snapshots must remain local under data/external/."
