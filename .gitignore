@@ -11,3 +11,10 @@ __pycache__/
 
 # Local download caches remain on the CIVID drive
 .cache/
+
+# Local research data and credentials; never commit private downloads or tokens
+data/raw/
+data/manifests/kaggle-wdi/
+.kaggle/
+kaggle.json
+access_token
