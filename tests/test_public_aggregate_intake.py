@@ -58,6 +58,23 @@ class AggregateSchemaTests(unittest.TestCase):
                     intake.fetch_source_bytes("https://example.org/data")
         sleep.assert_not_called()
 
+    def test_source_download_rejects_non_https_redirect(self):
+        from scripts import acquire_public_aggregates as intake
+
+        class InsecureRedirectResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def geturl(self):
+                return "http://example.org/final.csv"
+            def read(self, size=-1):
+                raise AssertionError("response body must not be read after an insecure redirect")
+
+        with patch.object(intake, "urlopen", return_value=InsecureRedirectResponse()):
+            with self.assertRaisesRegex(ValueError, "non-HTTPS URL"):
+                intake.fetch_source_bytes("https://example.org/start.csv")
+
     def test_source_download_rejects_non_https_urls(self):
         from scripts import acquire_public_aggregates as intake
 
