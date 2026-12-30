@@ -4,6 +4,7 @@
 
 The canonical machine-readable contracts are:
 - [Aggregate snapshot row schema](schema/aggregate_snapshot_row.schema.json)
+- [Local pending-review intake manifest schema](schema/aggregate_intake_manifest.schema.json)
 - [Reviewed snapshot manifest schema](schema/aggregate_snapshot_manifest.schema.json)
 
 ## Source CSV columns
