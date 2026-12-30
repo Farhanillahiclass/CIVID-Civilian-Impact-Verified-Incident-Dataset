@@ -91,3 +91,23 @@ The current delivery priority is source-specific provenance and safe-granularity
 CIVID is ready for a public research release only when the documented scope is enforced end-to-end; registry records are traceable; each published value has source, licence, methodology, coverage and review provenance; no unsafe granularity is exposed; the dashboard accurately communicates evidence state; generated outputs are reproducible; and all tests and documentation checks pass.
 
 **Non-goal:** adding leader/perpetrator portraits, incident-level maps, tactical detail or unreviewed bulk datasets. These would undermine the project's stated civilian-protection and aggregate-only scope.
+
+
+## New product proposal — global conflict context monitoring
+
+A design specification has been drafted in [GLOBAL_CONFLICT_MONITORING_DASHBOARD.md](GLOBAL_CONFLICT_MONITORING_DASHBOARD.md). This is a proposed extension, not an implemented or live feature.
+
+Planned components:
+- Public-source conflict and humanitarian news links with scheduled refresh, source attribution, publication/retrieval timestamps, deduplication and stale/error states.
+- A country-level map using only reviewed and publication-approved country/period aggregate indicators. Until such values pass the existing review and export gates, the map must show an honest unavailable state.
+- Country/region research briefs covering documented background, high-level chronology, displacement and other humanitarian indicators, source disagreements and uncertainty.
+- Institutional and public-role context with citations, without personal dossiers, tracking or targeting features.
+- Licensed, non-graphic imagery and original interface graphics.
+
+Candidate public sources include GDELT news discovery, official publisher RSS/Atom feeds, UN OCHA/ReliefWeb, UNHCR, UCDP, ACLED subject to its access and reuse terms, and existing World Bank/UN SDG sources. Each adapter requires individual technical, licence, attribution, privacy and data-granularity review. A candidate list is not source approval.
+
+The current dashboard is static HTML. Real scheduled updates require a server-side adapter/cache/API layer; hard-coded headlines and browser-side API secrets are not acceptable. Refresh frequency must respect provider terms and limits and must not be marketed as guaranteed instant or complete coverage.
+
+**Non-negotiable boundary:** no event-level incident maps, exact coordinates, tactical/operational details, person-level victim data, personal tracking or leader/perpetrator galleries. News links remain separate from verified research observations. The existing aggregate-only export gate must remain unchanged.
+
+Implementation sequence: source registry and synthetic tests; public news adapters and cache; read-only feed API; approved aggregate map; cited research briefs; security/accessibility/release testing. See the design specification for data contracts and acceptance criteria.
