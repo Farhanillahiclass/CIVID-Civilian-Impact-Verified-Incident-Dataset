@@ -88,7 +88,8 @@ The tests use synthetic fixtures. The intake-manifest audit only checks local fi
 ### Optional World Bank aggregate intake
 
 ```bash
-python scripts/acquire_world_bank_wdi.py
+python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP  # dry-run; no download
+python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP --execute  # explicit download
 python -m unittest tests.test_world_bank_intake -v
 ```
 
