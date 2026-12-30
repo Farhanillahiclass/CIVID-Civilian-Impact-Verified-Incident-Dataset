@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import validate_dataset
-from scripts.validate_dataset import EVENTS_HEADER, load_headers
+from scripts.validate_dataset import EVENTS_HEADER, SOURCES_HEADER, load_headers
 
 
 class LoadHeadersTests(unittest.TestCase):
@@ -135,6 +135,19 @@ class ForeignKeyReferenceTests(unittest.TestCase):
         valid_ids = {"SYN-EVT-001"}
         self.assertFalse(validate_dataset.reference_is_missing(" SYN-EVT-001 ", valid_ids))
         self.assertTrue(validate_dataset.reference_is_missing(" SYN-EVT-404 ", valid_ids))
+
+
+
+class SourceSchemaContractTests(unittest.TestCase):
+    def test_source_schema_matches_canonical_csv_header(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads(
+            (root / "schema" / "sources_csv_row.schema.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(schema["required"], SOURCES_HEADER)
+        self.assertEqual(list(schema["properties"]), SOURCES_HEADER)
+        self.assertEqual(len(schema["required"]), 7)
+        self.assertFalse(schema["additionalProperties"])
 
 
 if __name__ == "__main__":
