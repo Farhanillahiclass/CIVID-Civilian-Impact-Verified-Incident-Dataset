@@ -22,7 +22,10 @@ from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from scripts.country_codes import is_valid_country_iso3
+try:
+    from .country_codes import is_valid_country_iso3
+except ImportError:  # Direct execution: python scripts/<module>.py
+    from country_codes import is_valid_country_iso3
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "external" / "world_bank_wdi"
