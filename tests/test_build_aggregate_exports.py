@@ -71,7 +71,7 @@ class AggregateExportTests(unittest.TestCase):
         self.manifest["status"] = "local_snapshot_pending_human_review"
         self.save_manifest()
         with self.assertRaisesRegex(exports.ExportError, "not explicitly approved"):
-            exports.load_reviewed_snapshot(self.manifest_path, self.intake)
+            exports.write_export(self.manifest_path, self.intake, self.output)
 
 
     def test_rejects_empty_snapshot(self):
@@ -86,6 +86,15 @@ class AggregateExportTests(unittest.TestCase):
         self.save_manifest()
         with self.assertRaisesRegex(exports.ExportError, "ISO date or datetime"):
             exports.load_reviewed_snapshot(self.manifest_path, self.intake)
+
+
+    def test_public_writer_rechecks_source_checksum(self):
+        self.data.write_text(
+            ",".join(exports.SOURCE_COLUMNS) + "\\nPakistan,PAK,2020,TEST.1,Test indicator,,persons\\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(exports.ExportError, "SHA-256"):
+            exports.write_export(self.manifest_path, self.intake, self.output)
 
     def test_rejects_missing_licence_metadata(self):
         self.manifest["licence"] = ""
