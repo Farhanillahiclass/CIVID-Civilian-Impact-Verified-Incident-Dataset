@@ -87,7 +87,8 @@ class LocalDatasetInventoryTests(unittest.TestCase):
                 inventory = build_inventory(root)
         self.assertEqual(inventory["invalid_snapshot_count"], 1)
         self.assertIn("cannot hash referenced file", inventory["datasets"][0]["errors"][0])
-\n    def test_empty_inventory_is_explicit_not_an_error(self):
+
+    def test_empty_inventory_is_explicit_not_an_error(self):
         with tempfile.TemporaryDirectory() as directory:
             inventory = build_inventory(Path(directory))
         self.assertEqual(inventory["manifest_count"], 0)
