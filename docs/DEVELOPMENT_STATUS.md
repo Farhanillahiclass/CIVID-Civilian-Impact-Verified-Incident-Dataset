@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #74 (`b249cd0162a8350ea7255bd546c36bcc672c7697`)
+**Current baseline:** `master` after PR #78 (`9a478c037f64ec05d6bfd2099a0fea78292746d4`)
 
 ## Current public scope
 
@@ -32,7 +32,9 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Bounded response reads before buffering: 512 MiB for selected public-source adapters and 16 MiB for World Bank API responses, with synthetic oversize-response tests.
 - Atomic aggregate CSV and provenance-sidecar publication with rollback on sidecar failure.
 - Dashboard regression test comparing committed HTML with the registry renderer.
-- Dashboard source explorer with sortable columns, pagination and filtered CSV export; all controls operate on canonical registry metadata only.
+- Dashboard source explorer with search, domain/status/licence-note filters, sortable columns, pagination and filtered CSV export; all controls operate on canonical registry metadata only.
+- Spreadsheet-formula neutralization for exported catalogue CSV cells that begin with formula characters.
+- Both aggregate acquisition clients reject non-HTTPS redirects before reading response bodies.
 - Setup and operations guidance in [OPERATIONS_AND_TROUBLESHOOTING.md](OPERATIONS_AND_TROUBLESHOOTING.md).
 - Initial repository audit and cleanup history in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
 - Registry readiness and retained-file audit in [REGISTRY_READINESS_AUDIT.md](REGISTRY_READINESS_AUDIT.md): 153 catalogue leads, 119 SDG indicator families, no committed third-party raw data and no clearly disposable retained files.
@@ -76,6 +78,10 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #70 reconciled the development status with the bounded-download changes.
 - PR #72 added a deterministic catalogue-index generator and exact-output regression tests; PR workflow run #146 and master push run #147 both passed 110 unit tests, compilation, direct CLI checks, Ruff, dashboard regeneration and catalogue-index drift checks.
 - PR #74 closed the public export-writer validation bypass, aligned schema/runtime non-empty-row and timestamp contracts, and restricted manifest audit/repair to pending non-empty snapshots. PR workflow run #160 and master push run #161 both passed 120 unit tests, compilation, direct CLI checks, Ruff and generated-artifact reproducibility.
+- PR #75 added dashboard sorting, pagination and filtered CSV export; PR workflow run #169 and master push run #170 passed.
+- PR #76 added the machine-readable registry readiness audit and strict CI smoke check; PR workflow run #173 passed.
+- PR #77 rejected non-HTTPS redirects in both aggregate acquisition clients; PR workflow run #175 and master push run #176 passed.
+- PR #78 added licence-note display/filtering and licence-aware CSV export; PR workflow run #178 passed 129 unit tests, compilation, CLI checks, Ruff and generated-artifact reproducibility.
 
 ## Remaining engineering milestones
 
@@ -83,8 +89,8 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 2. [DONE] Reconcile the README, source catalogue, SDG index, domain-organized index and dashboard to the 153-record registry across 67 domains. Older local checkouts may still show the previous 58-entry output until synchronized.
 3. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for malformed and boundary inputs.
 4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks passed in CI.
-5. [DONE for currently identified gaps] Registry, retry, ISO country-code, export-writer, manifest-status, empty-snapshot, timestamp and index-reproducibility tests are in place; 120 tests passed in PR #74 run #160 and master push run #161.
-6. [DONE for current master] Full CI passed on master commit `b249cd01` (run #161), including tests, compilation, direct CLI smoke checks, Ruff and both generated-artifact drift checks.
+5. [IN PROGRESS] Continue expanding regression coverage for dashboard export safety and remaining boundary cases; 129 tests passed in PR #78 run #178.
+6. [DONE for PR #78] Full PR CI passed on the exact candidate, including tests, compilation, direct CLI smoke checks, Ruff and both generated-artifact drift checks.
 7. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
 
 ## Release criteria

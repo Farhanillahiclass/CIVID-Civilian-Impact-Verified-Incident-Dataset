@@ -79,6 +79,9 @@ class SourceCoverageDashboardTests(unittest.TestCase):
         self.assertIn('id="previous-page"', page)
         self.assertIn('id="next-page"', page)
         self.assertIn("civid-filtered-source-catalogue.csv", page)
+        self.assertIn("const csvCell=value=>", page)
+        self.assertIn("if(/^[\\s]*[=+\\-@]/.test(text))", page)
+        self.assertIn("line.map(csvCell)", page)
         self.assertIn("localeCompare", page)
 
     def test_dashboard_escapes_untrusted_source_text_and_rejects_unsafe_link(self):
