@@ -47,7 +47,7 @@ def fetch_source_bytes(url: str, *, timeout: int = 60, attempts: int = 3) -> byt
     for attempt in range(attempts):
         try:
             with urlopen(request, timeout=timeout) as response:
-                payload = response.read()
+                payload = response.read(MAX_SOURCE_RESPONSE_BYTES + 1)
             if not payload:
                 raise ValueError("Source returned an empty response.")
             if len(payload) > MAX_SOURCE_RESPONSE_BYTES:
