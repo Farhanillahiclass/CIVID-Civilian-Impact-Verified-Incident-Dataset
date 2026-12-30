@@ -52,7 +52,10 @@ def inspect_manifest(manifest_path: Path, root: Path) -> dict:
 
     digest = None
     if contained and not errors:
-        digest = sha256_file(data_path)
+        try:
+            digest = sha256_file(data_path)
+        except OSError as exc:
+            errors.append(f"{resolved_manifest}: cannot hash referenced file ({exc})")
 
     return {
         "manifest": resolved_manifest.relative_to(resolved_root).as_posix(),
