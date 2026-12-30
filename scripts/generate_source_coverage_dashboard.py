@@ -17,7 +17,21 @@ def load_registry(path: Path = REGISTRY) -> dict:
         raise ValueError("Registry must contain a datasets list.")
     if not all(isinstance(item, dict) for item in data["datasets"]):
         raise ValueError("Every registry dataset entry must be a JSON object.")
+    validate_registry_scope(data)
     return data
+
+
+def validate_registry_scope(registry: dict) -> None:
+    """Fail closed if the public source catalogue contains non-national aggregates."""
+    forbidden = ("event", "incident", "social_media", "pair", "origin_asylum",
+                 "economy_indicator", "remote_sensing", "earthquake", "person")
+    time_tokens = ("year", "period", "date", "day")
+    for item in registry["datasets"]:
+        unit = str(item.get("unit", "")).lower()
+        if "country" not in unit or not any(token in unit for token in time_tokens):
+            raise ValueError("Registry contains a non-national or non-period aggregate unit.")
+        if any(token in unit for token in forbidden):
+            raise ValueError("Registry contains a unit outside the public aggregate scope.")
 
 def summarize_registry(registry: dict) -> dict:
     datasets = registry["datasets"]

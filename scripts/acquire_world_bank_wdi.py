@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Acquire selected World Bank country/economy-year indicators locally.
+"""Acquire selected World Bank national country-year indicators locally.
 
 Third-party snapshots and manifests are written under data/external/ (Git-ignored).
-Only country/economy rows are retained; World Bank regional and income aggregates
+Only ISO3 country/territory rows are retained; World Bank regional and income aggregates
 are excluded. This script does not verify the meaning or quality of source values.
 """
 from __future__ import annotations
@@ -10,7 +10,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
+import os
 import re
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -106,41 +109,103 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
 def write_snapshot(indicator: str, rows: list[dict], start_year: int, end_year: int) -> Path:
     import csv
 
+    if indicator not in INDICATORS:
+        raise ValueError(f"Unsupported indicator: {indicator}")
+    if not rows:
+        raise ValueError("No country-year observations were returned; no snapshot was written.")
     slug, unit, title = INDICATORS[indicator]
+    fields = ["country_name", "country_iso3", "year", "indicator_code", "indicator_name", "value", "unit"]
+    seen = set()
+    for line, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            raise ValueError(f"Snapshot row {line} must be an object.")
+        country = str(row.get("country_name") or "").strip()
+        code = str(row.get("country_iso3") or "").strip()
+        year = row.get("year")
+        if not country or not re.fullmatch(r"[A-Z]{3}", code):
+            raise ValueError(f"Snapshot row {line} has invalid country metadata.")
+        if isinstance(year, bool) or not isinstance(year, int) or not start_year <= year <= end_year:
+            raise ValueError(f"Snapshot row {line} has an invalid year.")
+        if row.get("indicator_code") != indicator:
+            raise ValueError(f"Snapshot row {line} has a mismatched indicator code.")
+        if not str(row.get("indicator_name") or "").strip() or row.get("unit") != unit:
+            raise ValueError(f"Snapshot row {line} has invalid indicator metadata or unit.")
+        value = row.get("value")
+        if value not in (None, ""):
+            try:
+                number = float(value)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"Snapshot row {line} has a non-numeric value.") from exc
+            if not math.isfinite(number) or number < 0:
+                raise ValueError(f"Snapshot row {line} has an invalid numeric value.")
+        key = (code, year, indicator)
+        if key in seen:
+            raise ValueError("Duplicate country/year/indicator observations are not allowed.")
+        seen.add(key)
+
     OUTPUT.mkdir(parents=True, exist_ok=True)
     path = OUTPUT / f"{slug}.csv"
-    fields = ["country_name", "country_iso3", "year", "indicator_code", "indicator_name", "value", "unit"]
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
-        writer.writeheader()
-        writer.writerows(rows)
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    manifest = {
-        "source_id": f"world_bank_{slug}",
-        "publisher": "World Bank",
-        "dataset": "World Development Indicators",
-        "indicator_code": indicator,
-        "indicator_name": title,
-        "unit": unit,
-        "source_url": API.format(indicator=indicator),
-        "requested_year_range": f"{start_year}-{end_year}",
-        "observed_year_range": [min((r["year"] for r in rows), default=None), max((r["year"] for r in rows), default=None)],
-        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
-        "rows": len(rows),
-        "columns": fields,
-        "file": path.name,
-        "sha256": digest,
-        "status": "local_snapshot_pending_human_review",
-        "limitations": [
-            "World Bank country/economy coverage varies by indicator and year.",
-            "Regional and income-group aggregate rows are excluded; country and economy definitions still require review.",
-            "Missing values are preserved as blank values and are not zero.",
-            "This snapshot is not independently verified and must not be combined with overlapping source estimates.",
-        ],
-    }
-    path.with_suffix(".manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    return path
+    manifest_path = path.with_suffix(".manifest.json")
+    if path.exists() or manifest_path.exists():
+        raise FileExistsError(f"Refusing to overwrite existing World Bank snapshot: {slug}.")
 
+    csv_fd, csv_name = tempfile.mkstemp(prefix=f".{slug}-", suffix=".csv.tmp", dir=OUTPUT)
+    manifest_fd, manifest_name = tempfile.mkstemp(prefix=f".{slug}-", suffix=".json.tmp", dir=OUTPUT)
+    csv_temp, manifest_temp = Path(csv_name), Path(manifest_name)
+    csv_created = False
+    sidecar_created = False
+    try:
+        with os.fdopen(csv_fd, "w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+            handle.flush()
+            os.fsync(handle.fileno())
+        digest = hashlib.sha256(csv_temp.read_bytes()).hexdigest()
+        manifest = {
+            "source_id": f"world_bank_{slug}",
+            "publisher": "World Bank",
+            "dataset": "World Development Indicators",
+            "indicator_code": indicator,
+            "indicator_name": title,
+            "unit": unit,
+            "source_url": API.format(indicator=indicator),
+            "requested_year_range": f"{start_year}-{end_year}",
+            "observed_year_range": [
+                min(r["year"] for r in rows),
+                max(r["year"] for r in rows),
+            ],
+            "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+            "rows": len(rows),
+            "columns": fields,
+            "file": path.name,
+            "sha256": digest,
+            "status": "local_snapshot_pending_human_review",
+            "limitations": [
+                "World Bank country/territory coverage varies by indicator and year.",
+                "Regional and income-group aggregate rows are excluded; country and territory definitions still require review.",
+                "Missing values are preserved as blank values and are not zero.",
+                "This snapshot is not independently verified and must not be combined with overlapping source estimates.",
+            ],
+        }
+        with os.fdopen(manifest_fd, "w", encoding="utf-8", newline="") as handle:
+            handle.write(json.dumps(manifest, indent=2) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.link(csv_temp, path)
+        csv_created = True
+        os.link(manifest_temp, manifest_path)
+        sidecar_created = True
+    except Exception:
+        if sidecar_created:
+            manifest_path.unlink(missing_ok=True)
+        if csv_created:
+            path.unlink(missing_ok=True)
+        raise
+    finally:
+        csv_temp.unlink(missing_ok=True)
+        manifest_temp.unlink(missing_ok=True)
+    return path
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -156,7 +221,7 @@ def main() -> int:
         try:
             rows = fetch_indicator(indicator, args.start_year, args.end_year)
             path = write_snapshot(indicator, rows, args.start_year, args.end_year)
-            print(f"Saved {indicator}: {len(rows):,} country/economy-year rows -> {path}")
+            print(f"Saved {indicator}: {len(rows):,} country-year rows -> {path}")
         except Exception as exc:
             failures.append((indicator, str(exc)))
             print(f"FAILED {indicator}: {exc}")

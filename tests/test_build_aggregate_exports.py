@@ -95,6 +95,27 @@ class AggregateExportTests(unittest.TestCase):
         with self.assertRaisesRegex(exports.ExportError, "Duplicate"):
             exports.load_reviewed_snapshot(self.manifest_path, self.intake)
 
+
+    def test_json_schemas_match_runtime_export_contract(self):
+        root = Path(__file__).resolve().parents[1]
+        row_schema = json.loads(
+            (root / "schema" / "aggregate_snapshot_row.schema.json").read_text(encoding="utf-8")
+        )
+        manifest_schema = json.loads(
+            (root / "schema" / "aggregate_snapshot_manifest.schema.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(row_schema["required"], list(exports.SOURCE_COLUMNS))
+        self.assertEqual(row_schema["properties"]["year"]["type"], "string")
+        self.assertEqual(row_schema["properties"]["value"]["type"], "string")
+        self.assertEqual(
+            manifest_schema["properties"]["columns"]["const"],
+            list(exports.SOURCE_COLUMNS),
+        )
+        self.assertEqual(
+            manifest_schema["properties"]["status"]["const"],
+            exports.APPROVED_STATUS,
+        )
+
     def test_refuses_overwrite(self):
         manifest, rows = exports.load_reviewed_snapshot(self.manifest_path, self.intake)
         exports.write_export(manifest, rows, self.output)

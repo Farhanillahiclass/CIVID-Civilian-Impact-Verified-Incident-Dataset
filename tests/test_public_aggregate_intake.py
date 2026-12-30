@@ -1,4 +1,8 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from scripts.acquire_public_aggregates import validate_aggregate_columns
 
@@ -10,18 +14,24 @@ class AggregateSchemaTests(unittest.TestCase):
         )
         self.assertIn("country_iso3", columns)
 
-    def test_accepts_country_pair_year_aggregate(self):
-        columns = validate_aggregate_columns(
-            ["Year", "Country of origin", "Country of asylum", "Population"]
-        )
-        self.assertIn("country_of_origin", columns)
-        self.assertIn("country_of_asylum", columns)
+    def test_rejects_country_pair_year_aggregate(self):
+        with self.assertRaisesRegex(ValueError, "country-pair"):
+            validate_aggregate_columns(
+                ["Year", "Country of origin", "Country of asylum", "Population"]
+            )
 
-    def test_accepts_world_bank_economy_year(self):
+    def test_accepts_national_country_indicator_year(self):
         columns = validate_aggregate_columns(
-            ["country_code", "indicator_code", "year", "value"]
+            ["country_iso3", "indicator_code", "year", "value"]
         )
         self.assertIn("indicator_code", columns)
+
+
+    def test_accepts_country_date_aggregate(self):
+        columns = validate_aggregate_columns(
+            ["iso_code", "location", "date", "total_cases"]
+        )
+        self.assertIn("iso_code", columns)
 
     def test_accepts_hdata_historical_country_year_schema(self):
         from scripts.acquire_public_aggregates import validate_aggregate_columns
@@ -86,6 +96,57 @@ class AggregateSchemaTests(unittest.TestCase):
         from scripts.acquire_public_aggregates import SOURCES
         self.assertIn("hcd-country-year", SOURCES)
         self.assertIn("owid-covid", SOURCES)
+
+
+    def test_only_approved_national_aggregate_sources_are_exposed(self):
+        from scripts.acquire_public_aggregates import SOURCES
+        self.assertEqual(
+            set(SOURCES),
+            {
+                "hf-pak-health",
+                "hf-asia-disasters",
+                "hf-asia-disaster-deaths",
+                "hcd-country-year",
+                "owid-covid",
+                "kaggle-life-expectancy",
+            },
+        )
+
+
+
+    def test_intake_manifest_schema_matches_pending_writer_status(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads(
+            (root / "schema" / "aggregate_intake_manifest.schema.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            schema["properties"]["status"]["const"],
+            "local_snapshot_pending_human_review",
+        )
+        self.assertIn("sha256", schema["required"])
+        self.assertIn("retrieved_at_utc", schema["required"])
+
+    def test_local_snapshot_writer_refuses_overwrite_and_keeps_manifest_pending(self):
+        import pandas as pd
+        from scripts import acquire_public_aggregates as intake
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            frame = pd.DataFrame([
+                {"country_iso3": "PAK", "year": 2020, "indicator_code": "TEST.1", "value": 1}
+            ])
+            metadata = intake.SOURCES["hf-pak-health"]
+            with patch.object(intake, "OUTPUT_ROOT", root):
+                intake.save_frame(frame, "hf-pak-health", metadata)
+                csv_path = root / metadata["folder"] / "hf-pak-health.csv"
+                manifest_path = root / metadata["folder"] / "hf-pak-health.manifest.json"
+                original = csv_path.read_bytes()
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                self.assertEqual(manifest["status"], "local_snapshot_pending_human_review")
+                with self.assertRaisesRegex(FileExistsError, "refusing to overwrite"):
+                    intake.save_frame(frame, "hf-pak-health", metadata)
+                self.assertEqual(csv_path.read_bytes(), original)
+                self.assertEqual(json.loads(manifest_path.read_text(encoding="utf-8")), manifest)
 
     def test_dataset_caches_are_project_local(self):
         from scripts.acquire_public_aggregates import CACHE_ROOT, ROOT
