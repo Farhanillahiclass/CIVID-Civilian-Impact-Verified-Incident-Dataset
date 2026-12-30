@@ -1,4 +1,8 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from scripts.acquire_public_aggregates import validate_aggregate_columns
 
@@ -100,6 +104,29 @@ class AggregateSchemaTests(unittest.TestCase):
                 "kaggle-life-expectancy",
             },
         )
+
+
+    def test_local_snapshot_writer_refuses_overwrite_and_keeps_manifest_pending(self):
+        import pandas as pd
+        from scripts import acquire_public_aggregates as intake
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            frame = pd.DataFrame([
+                {"country_iso3": "PAK", "year": 2020, "indicator_code": "TEST.1", "value": 1}
+            ])
+            metadata = intake.SOURCES["hf-pak-health"]
+            with patch.object(intake, "OUTPUT_ROOT", root):
+                intake.save_frame(frame, "hf-pak-health", metadata)
+                csv_path = root / metadata["folder"] / "hf-pak-health.csv"
+                manifest_path = root / metadata["folder"] / "hf-pak-health.manifest.json"
+                original = csv_path.read_bytes()
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                self.assertEqual(manifest["status"], "local_snapshot_pending_human_review")
+                with self.assertRaisesRegex(FileExistsError, "refusing to overwrite"):
+                    intake.save_frame(frame, "hf-pak-health", metadata)
+                self.assertEqual(csv_path.read_bytes(), original)
+                self.assertEqual(json.loads(manifest_path.read_text(encoding="utf-8")), manifest)
 
     def test_dataset_caches_are_project_local(self):
         from scripts.acquire_public_aggregates import CACHE_ROOT, ROOT
