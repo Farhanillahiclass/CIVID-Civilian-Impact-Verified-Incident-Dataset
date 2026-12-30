@@ -37,3 +37,4 @@ jobs:
           python scripts/generate_source_coverage_dashboard.py
           test -s output/source_coverage.html
           grep -q "CIVID — Public Source Coverage" output/source_coverage.html
+          git diff --exit-code -- output/source_coverage.html
