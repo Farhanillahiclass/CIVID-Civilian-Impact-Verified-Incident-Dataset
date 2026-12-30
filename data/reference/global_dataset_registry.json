@@ -506,11 +506,11 @@
       "platform": "Our_World_in_Data_aggregate",
       "publisher": "Our World in Data, drawing on WHO and other cited sources",
       "title": "COVID-19 Country Daily Compact Dataset",
-      "coverage": "global; daily historical pandemic series from 2020; latest coverage depends on current source release",
+      "coverage": "global daily historical series from 2020; legacy archived snapshot last updated 2024-08-19",
       "unit": "country_day_health_aggregate",
-      "licence": "Review OWID metadata and variable-level source attribution",
-      "url": "https://catalog.ourworldindata.org/garden/covid/latest/compact/compact.csv",
-      "status": "priority_candidate_country_day_aggregate_only",
+      "licence": "CC BY 4.0 for OWID-produced material; cite OWID and variable-level upstream sources; legacy archive only",
+      "url": "https://covid.ourworldindata.org/data/owid-covid-data.csv",
+      "status": "priority_candidate_historical_country_day_aggregate_only",
       "intake_scope": "country/territory daily totals only; exclude OWID global and regional aggregate rows"
     },
     {
