@@ -24,8 +24,8 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Non-destructive manifest column repair tooling.
 - Synthetic unit tests for registry, validation, intake, retry, dashboard and export-safety behaviour.
 - Fail-closed legacy export entry point.
-- Separate aggregate-only export gate requiring explicit approval and human-review metadata.
-- Aggregate row, local intake manifest and approved publication manifest JSON Schemas.
+- Separate aggregate-only export gate requiring explicit approval and human-review metadata. Its public writer accepts only manifest/intake paths and revalidates the source snapshot; zero-row publications and timezone-naive review datetimes are rejected.
+- Aggregate row, local intake manifest and approved publication manifest JSON Schemas, aligned with runtime row-count, review-date and country-code checks.
 - No-overwrite local acquisition and export writers.
 - Bounded response reads before buffering: 512 MiB for selected public-source adapters and 16 MiB for World Bank API responses, with synthetic oversize-response tests.
 - Atomic aggregate CSV and provenance-sidecar publication with rollback on sidecar failure.
