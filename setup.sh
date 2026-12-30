@@ -16,7 +16,7 @@ print(f"[ok] Python {sys.version.split()[0]}")
 PY
 
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 mkdir -p data/external
 
 echo "[ok] Core dependencies installed."

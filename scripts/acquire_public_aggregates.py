@@ -234,18 +234,15 @@ def save_frame(frame, source_id: str, metadata: dict) -> None:
     fd, name = tempfile.mkstemp(prefix=f".{source_id}.", suffix=".tmp", dir=destination)
     os.close(fd)
     temporary = Path(name)
-    csv_created = False
     try:
         frame.to_csv(temporary, index=False)
         with temporary.open("rb") as stream:
             os.fsync(stream.fileno())
         os.link(temporary, output_file)
-        csv_created = True
         try:
             write_manifest(source_id, metadata, output_file, int(len(frame)), columns)
         except Exception:
             output_file.unlink(missing_ok=True)
-            csv_created = False
             raise
     finally:
         temporary.unlink(missing_ok=True)

@@ -18,7 +18,7 @@ The remaining catalogue records cover public aggregate series from:
 - Refugee and displacement population aggregates.
 - Country-level humanitarian needs and funding context.
 - National disaster-impact summaries.
-- Education, labour, food-security and development indicators.
+- UN Sustainable Development Goal (SDG) national indicator series, education, labour, food-security and development indicators.
 - Country-year historical and contemporary conflict-impact indicators where the unit is explicitly aggregate.
 
 Use the registry's unit, coverage, status, licence and intake-scope fields. Preserve each publisher's definitions, reporting period, units, estimate/model flags, revisions and source attribution.
