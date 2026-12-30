@@ -97,11 +97,13 @@
       "platform": "official",
       "publisher": "World Bank",
       "title": "World Development Indicators and health series",
-      "coverage": "global; indicator-specific",
+      "coverage": "Global; indicator-specific country/economy-year coverage. SM.POP.FDIP metadata currently lists 2010-2025.",
       "unit": "country_indicator_year",
-      "licence": "check indicator metadata and attribution",
+      "licence": "Review indicator-level metadata, source attribution and applicable World Bank terms before reuse.",
       "url": "https://data.worldbank.org/",
-      "status": "priority_pending_metadata_and_terms"
+      "status": "official_api_adapter_available_pending_snapshot_review",
+      "intake_scope": "Four official World Bank API indicators have a local-only adapter: SP.POP.TOTL, SP.DYN.LE00.IN, SH.DYN.MORT and SM.POP.FDIP. Any retrieved snapshots remain local and pending human review; no third-party data is committed.",
+      "intake_note": "Adapter and synthetic tests documented in docs/WORLD_BANK_INTAKE.md. Registry status indicates tooling exists, not that snapshots are verified."
     },
     {
       "id": "pak_health_indicators_hf",
