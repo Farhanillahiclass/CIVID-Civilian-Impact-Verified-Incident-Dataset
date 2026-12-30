@@ -117,8 +117,15 @@ def _safe_https_url(value: str | None, allowed_hosts: Iterable[str]) -> str | No
         if parsed.port not in (None, 443):
             return None
         query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
-        query = [(key, val) for key, val in query if not key.lower().startswith("utm_") and key.lower() not in {"fbclid", "gclid", "mc_cid", "mc_eid"}]
-        return urllib.parse.urlunsplit(("https", parsed.netloc.lower(), parsed.path or "/", urllib.parse.urlencode(query), ""))
+        query = [
+            (key, val)
+            for key, val in query
+            if not key.lower().startswith("utm_")
+            and key.lower() not in {"fbclid", "gclid", "mc_cid", "mc_eid"}
+        ]
+        return urllib.parse.urlunsplit(
+            ("https", parsed.netloc.lower(), parsed.path or "/", urllib.parse.urlencode(query), "")
+        )
     except (ValueError, UnicodeError):
         return None
 
@@ -126,7 +133,10 @@ def _safe_https_url(value: str | None, allowed_hosts: Iterable[str]) -> str | No
 def validate_source(source: object) -> dict:
     if not isinstance(source, dict):
         raise FeedError("Source configuration entry must be an object.")
-    required = ("source_id", "publisher", "feed_url", "feed_host", "article_hosts", "language", "terms_url", "attribution")
+    required = (
+        "source_id", "publisher", "feed_url", "feed_host", "article_hosts",
+        "language", "terms_url", "attribution",
+    )
     if any(not isinstance(source.get(key), str) or not source[key].strip() for key in required):
         raise FeedError("Source configuration is missing required text fields.")
     if not isinstance(source.get("enabled"), bool):
@@ -195,9 +205,18 @@ def download_feed(
     sleep: Callable[[float], None] = time.sleep,
 ) -> bytes:
     validated = validate_source(source)
+    if timeout <= 0 or timeout > 60:
+        raise FeedError("timeout must be greater than 0 and at most 60 seconds.")
+    if retries < 0 or retries > 5:
+        raise FeedError("retries must be between 0 and 5.")
+    if max_bytes < 1 or max_bytes > MAX_FEED_BYTES:
+        raise FeedError(f"max_bytes must be between 1 and {MAX_FEED_BYTES}.")
     request = urllib.request.Request(
         validated["feed_url"],
-        headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"},
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml",
+        },
         method="GET",
     )
     last_error: Exception | None = None
@@ -208,7 +227,10 @@ def download_feed(
                 if _safe_https_url(final_url, [validated["feed_host"]]) is None:
                     raise FeedError("Feed redirected outside its configured HTTPS host.")
                 content_type = response.headers.get_content_type().lower()
-                if content_type not in {"application/rss+xml", "application/atom+xml", "application/xml", "text/xml", "application/rdf+xml"}:
+                if content_type not in {
+                    "application/rss+xml", "application/atom+xml", "application/xml",
+                    "text/xml", "application/rdf+xml",
+                }:
                     raise FeedError(f"Unexpected feed content type: {content_type}")
                 payload = response.read(max_bytes + 1)
                 if len(payload) > max_bytes:
@@ -225,21 +247,29 @@ def download_feed(
             sleep(_retry_delay(exc, attempt))
     if isinstance(last_error, urllib.error.HTTPError):
         raise FeedError(f"Feed request failed with HTTP {last_error.code}.") from last_error
-    raise FeedError(f"Feed request failed: {type(last_error).__name__ if last_error else 'unknown error'}.") from last_error
+    raise FeedError(
+        f"Feed request failed: {type(last_error).__name__ if last_error else 'unknown error'}."
+    ) from last_error
 
 
-def parse_feed(payload: bytes, source: dict, *, retrieved_at: datetime | None = None, max_items: int = MAX_ITEMS_PER_SOURCE) -> list[dict]:
+def parse_feed(
+    payload: bytes,
+    source: dict,
+    *,
+    retrieved_at: datetime | None = None,
+    max_items: int = MAX_ITEMS_PER_SOURCE,
+) -> list[dict]:
     validated = validate_source(source)
     if not isinstance(payload, bytes) or len(payload) > MAX_FEED_BYTES:
         raise FeedError("Feed payload must be bytes within the configured size limit.")
+    if max_items < 1 or max_items > MAX_ITEMS_PER_SOURCE:
+        raise FeedError(f"max_items must be between 1 and {MAX_ITEMS_PER_SOURCE}.")
     try:
         root = ET.fromstring(payload)
     except ET.ParseError as exc:
         raise FeedError("Feed XML is malformed.") from exc
-    root_name = _local_name(root.tag)
-    if root_name not in {"rss", "feed", "rdf"}:
+    if _local_name(root.tag) not in {"rss", "feed", "rdf"}:
         raise FeedError("Unsupported feed document root.")
-    article_hosts = validated["article_hosts"]
     retrieved = iso_utc(retrieved_at)
     items: list[dict] = []
     seen: set[str] = set()
@@ -248,13 +278,13 @@ def parse_feed(payload: bytes, source: dict, *, retrieved_at: datetime | None = 
             continue
         title = _clean_title(_child_text(element, {"title"}))
         raw_link = _child_text(element, {"link"})
-        link = _safe_https_url(raw_link, article_hosts)
+        link = _safe_https_url(raw_link, validated["article_hosts"])
         if not title or not link or link in seen:
             continue
         seen.add(link)
         raw_date = _child_text(element, {"pubdate", "published", "updated", "date", "issued"})
         published = _parse_date(raw_date)
-        item_id = hashlib.sha256(f"{validated['source_id']}\0{link}".encode("utf-8")).hexdigest()
+        item_id = hashlib.sha256(link.encode("utf-8")).hexdigest()
         items.append({
             "item_id": item_id,
             "source_id": validated["source_id"],
@@ -283,7 +313,9 @@ def _load_existing(path: Path) -> dict:
 
 def _atomic_json_write(path: Path, document: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    descriptor, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{path.name}.", suffix=".tmp", dir=path.parent
+    )
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as stream:
             json.dump(document, stream, ensure_ascii=False, indent=2, sort_keys=True)
@@ -310,28 +342,49 @@ def refresh_news_cache(
     sleep: Callable[[float], None] = time.sleep,
     now: datetime | None = None,
 ) -> dict:
+    if max_items < 1 or max_items > MAX_ITEMS_PER_SOURCE:
+        raise FeedError(f"max_items must be between 1 and {MAX_ITEMS_PER_SOURCE}.")
     timestamp = iso_utc(now)
     previous = _load_existing(output_path)
     old_items = previous.get("items", []) if isinstance(previous.get("items", []), list) else []
-    by_id = {item.get("item_id"): item for item in old_items if isinstance(item, dict) and item.get("item_id")}
+    by_id = {
+        item.get("item_id"): item
+        for item in old_items
+        if isinstance(item, dict) and item.get("item_id")
+    }
     health: list[dict] = []
     success_count = 0
 
     for raw_source in sources:
         source = validate_source(raw_source)
         if not source["enabled"]:
-            health.append({"source_id": source["source_id"], "publisher": source["publisher"], "status": "disabled", "checked_at": timestamp, "error": source.get("disabled_reason")})
+            health.append({
+                "source_id": source["source_id"], "publisher": source["publisher"],
+                "status": "disabled", "checked_at": timestamp,
+                "error": source.get("disabled_reason"),
+            })
             continue
         try:
-            payload = download_feed(source, timeout=timeout, retries=retries, opener=opener, sleep=sleep)
-            parsed_items = parse_feed(payload, source, retrieved_at=now, max_items=max_items)
+            payload = download_feed(
+                source, timeout=timeout, retries=retries, opener=opener, sleep=sleep
+            )
+            parsed_items = parse_feed(
+                payload, source, retrieved_at=now, max_items=max_items
+            )
             for item in parsed_items:
                 by_id[item["item_id"]] = item
             success_count += 1
-            health.append({"source_id": source["source_id"], "publisher": source["publisher"], "status": "ok", "checked_at": timestamp, "items_received": len(parsed_items), "error": None})
+            health.append({
+                "source_id": source["source_id"], "publisher": source["publisher"],
+                "status": "ok", "checked_at": timestamp,
+                "items_received": len(parsed_items), "error": None,
+            })
         except FeedError as exc:
             LOGGER.warning("News source %s failed: %s", source["source_id"], exc)
-            health.append({"source_id": source["source_id"], "publisher": source["publisher"], "status": "error", "checked_at": timestamp, "error": str(exc)})
+            health.append({
+                "source_id": source["source_id"], "publisher": source["publisher"],
+                "status": "error", "checked_at": timestamp, "error": str(exc),
+            })
 
     items = sorted(
         by_id.values(),
@@ -362,7 +415,9 @@ def main() -> int:
     parser.add_argument("--max-items", type=int, default=MAX_ITEMS_PER_SOURCE)
     parser.add_argument("--log-level", choices=("DEBUG", "INFO", "WARNING", "ERROR"), default="INFO")
     args = parser.parse_args()
-    logging.basicConfig(level=getattr(logging, args.log_level), format="%(levelname)s %(message)s")
+    logging.basicConfig(
+        level=getattr(logging, args.log_level), format="%(levelname)s %(message)s"
+    )
     if args.timeout <= 0 or args.timeout > 60:
         parser.error("--timeout must be greater than 0 and at most 60 seconds.")
     if args.retries < 0 or args.retries > 5:
@@ -371,7 +426,10 @@ def main() -> int:
         parser.error(f"--max-items must be between 1 and {MAX_ITEMS_PER_SOURCE}.")
     try:
         sources = load_sources(args.sources)
-        result = refresh_news_cache(sources, args.output, timeout=args.timeout, retries=args.retries, max_items=args.max_items)
+        result = refresh_news_cache(
+            sources, args.output, timeout=args.timeout,
+            retries=args.retries, max_items=args.max_items,
+        )
     except (FeedError, OSError, ValueError) as exc:
         LOGGER.error("%s", exc)
         return 2
