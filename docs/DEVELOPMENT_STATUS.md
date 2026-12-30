@@ -67,6 +67,12 @@ Last reviewed: 2026-12-30
 - Added synthetic tests and usage/safety documentation. The tool is read-only and never prints candidate row values or promotes records.
 - Tests are authored but have not been executed in this environment; no test pass is claimed.
 
+## Public source catalogue (2026-12-30)
+
+- Added `docs/SOURCE_CATALOG.md` as a research reference for HDX, ReliefWeb, UNHCR, OHCHR, ACLED, and ICRC.
+- Listed metadata-only country-specific discovery leads and source-specific licensing, attribution, unit-of-observation, and overlap cautions.
+- No figures or incident rows were imported. Source discovery remains staging-only and human review is required.
+
 ## Verification status
 
 The repository has not yet had a complete local execution and test pass confirmed in this development session. Do not describe the full pipeline or test suite as passing until the commands have actually been run and their results recorded.
