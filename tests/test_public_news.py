@@ -181,6 +181,7 @@ class PublicNewsTests(unittest.TestCase):
             self.assertEqual(result["status"], "fresh")
             self.assertEqual(result["source_success_count"], 2)
             self.assertEqual(len(result["items"]), 1)
+            self.assertEqual(result["items"][0]["also_listed_by"][0]["source_id"], "test-news-2")
             self.assertTrue(output.is_file())
             json.loads(output.read_text(encoding="utf-8"))
 
