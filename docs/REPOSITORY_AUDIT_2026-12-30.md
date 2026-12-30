@@ -109,3 +109,6 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - Review timestamps must be ISO dates or timezone-aware RFC 3339 datetimes, matching the schema.
 - The row schema documents that country-code membership is checked at runtime against current/historic ISO 3166 codes plus the explicit `XKX` compatibility exception.
 - Regression tests cover the public writer's pending-review and checksum checks, empty snapshots, naive timestamps and schema/runtime alignment.
+
+
+- The manifest column-repair utility is dry-run by default and now refuses approved/unknown-status manifests, empty snapshots and manifest symlinks.
