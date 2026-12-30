@@ -66,3 +66,14 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - World Bank retry tests cover transient HTTP 503, permanent HTTP 400, retry exhaustion and malformed JSON non-retry behavior.
 - PR #63 CI run #126 passed 97 unit tests, Python compilation, Ruff and dashboard reproducibility.
 - Master push run #127 passed after PR #63 merged.
+
+
+## Post-PR-66 state
+
+- Current master baseline: `7645f9cafa17f34d8dc89fd2a88b1b82b67b8c20`.
+- Registry is version 1.3 with 153 catalogue records, including 119 SDG indicator-family leads identified by `sdg_indicator_code`.
+- Three repeated portal aliases are preserved under canonical registry entries; source lineage is not counted as independent corroboration.
+- The public intake and export boundaries validate ISO 3166 alpha-3 country/territory codes using `pycountry`, with explicit `XKX` compatibility support; region codes such as `HIC` and `WLD` are rejected.
+- PR #64 passed CI run #128 with Node 24-compatible GitHub Actions and the operations guide.
+- PR #66 passed CI run #135: 105 unit tests, Python compilation, direct CLI smoke checks, Ruff and dashboard reproducibility.
+- No raw third-party dataset files have been added. The catalogue expansion is not a verified or acquired dataset release.
