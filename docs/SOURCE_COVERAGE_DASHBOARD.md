@@ -48,3 +48,9 @@ python -m http.server 8000 --directory output
 ```
 
 Open [http://localhost:8000/source_coverage.html](http://localhost:8000/source_coverage.html) in your browser. Keep the terminal window open while using the dashboard; press Ctrl+C to stop the local server. This serves the generated HTML from your own computer and does not publish it to the internet.
+
+## Accessibility and empty states
+
+The source table includes an explicit no-results message when the current search and filters match zero records. Search/filter result counts remain announced through a live region. Sortable column headings expose their current `aria-sort` state, and both input and change events update filters. CSV export reports how many catalogue rows were exported and gives a clear message when there are no matching rows.
+
+These are usability improvements only; they do not change the meaning or verification status of catalogue records.

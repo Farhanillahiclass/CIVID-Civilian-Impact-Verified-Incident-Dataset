@@ -126,6 +126,7 @@ th,td{{padding:11px;text-align:left;border-bottom:1px solid var(--line);vertical
 th{{color:var(--muted);font-size:12px;text-transform:uppercase}}small{{display:block;color:var(--muted)}}
 a{{color:var(--accent)}}.status{{font-size:12px;color:var(--warn)}}.result{{color:var(--muted);margin:8px 0}}.licence-note{{display:block;max-width:360px;color:var(--muted);font-size:12px}}.table-actions{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}}.table-actions label{{min-width:130px}}.table-actions select{{width:auto;min-width:110px}}.table-actions button{{width:auto;min-width:150px}}.pagination{{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px}}.pagination button{{width:auto;min-width:100px}}.pagination button:disabled{{opacity:.45;cursor:not-allowed}}th[data-sort]{{cursor:pointer;user-select:none}}th[data-sort]:focus{{outline:2px solid var(--accent);outline-offset:2px}}
 footer{{padding:24px;color:var(--muted);text-align:center}}
+tr[hidden]{{display:none}}
 @media(max-width:900px){{.grid{{grid-template-columns:1fr}}.controls{{grid-template-columns:1fr 1fr}}header,main{{padding:16px}}}}
 @media(max-width:520px){{.controls{{grid-template-columns:1fr}}}}
 </style></head><body>
@@ -148,13 +149,14 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 <div><label for="status">Review status</label><select id="status"><option value="">All statuses</option>{status_options}</select></div>
 <div><label for="licence-review">Licence note</label><select id="licence-review"><option value="">All licence notes</option><option value="review">Review caveat present</option><option value="no-marker">No caveat marker (still verify)</option></select></div>
 <div><label>&nbsp;</label><button id="reset" type="button">Reset filters</button></div></div>
-<p id="result" class="result" aria-live="polite"></p><div class="table-actions"><label for="page-size">Rows per page<select id="page-size"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></label><button id="export-csv" type="button">Export filtered CSV</button></div><div class="table-wrap"><table><thead><tr>
-<th data-sort tabindex="0">Source / publisher</th><th data-sort tabindex="0">Domain</th><th data-sort tabindex="0">Platform</th><th data-sort tabindex="0">Coverage</th><th data-sort tabindex="0">Unit</th><th data-sort tabindex="0">Status</th><th data-sort tabindex="0">Licence note</th><th>Link</th>
-</tr></thead><tbody id="rows">{''.join(rows)}</tbody></table></div><nav class="pagination" aria-label="Source results pages"><button id="previous-page" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav></section></div></main>
+<p id="result" class="result" aria-live="polite"></p><div class="table-actions"><label for="page-size">Rows per page<select id="page-size"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></label><button id="export-csv" type="button">Export filtered CSV</button></div><p id="export-status" class="result" role="status" aria-live="polite"></p><div class="table-wrap"><table><thead><tr>
+<th data-sort tabindex="0" aria-sort="none">Source / publisher</th><th data-sort tabindex="0" aria-sort="none">Domain</th><th data-sort tabindex="0" aria-sort="none">Platform</th><th data-sort tabindex="0" aria-sort="none">Coverage</th><th data-sort tabindex="0" aria-sort="none">Unit</th><th data-sort tabindex="0" aria-sort="none">Status</th><th data-sort tabindex="0" aria-sort="none">Licence note</th><th>Link</th>
+</tr></thead><tbody id="rows">{''.join(rows)}<tr id="empty-state" hidden><td colspan="8">No matching entries. Change your search or filters, or use Reset filters.</td></tr></tbody></table></div><nav class="pagination" aria-label="Source results pages"><button id="previous-page" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav></section></div></main>
 <footer>Generated from data/reference/global_dataset_registry.json · Catalogue metadata only · Human review required</footer>
 <script>
 const search=document.getElementById('search'),domain=document.getElementById('domain'),platform=document.getElementById('platform'),status=document.getElementById('status'),licenceReview=document.getElementById('licence-review'),result=document.getElementById('result');
-const body=document.getElementById('rows'),rows=[...body.querySelectorAll('tr')];
+const body=document.getElementById('rows'),rows=[...body.querySelectorAll('tr[data-domain]')];
+const emptyState=document.getElementById('empty-state'),exportStatus=document.getElementById('export-status');
 const pageSize=document.getElementById('page-size'),pageLabel=document.getElementById('page-label');
 const previous=document.getElementById('previous-page'),next=document.getElementById('next-page');
 let filteredRows=[...rows],page=0,sortColumn=-1,sortAscending=true;
@@ -172,6 +174,7 @@ function renderPage(){{
  const start=page*size,end=Math.min(start+size,filteredRows.length);
  const visible=new Set(filteredRows.slice(start,end));
  rows.forEach(row=>{{row.hidden=!visible.has(row);}});
+ emptyState.hidden=filteredRows.length!==0;
  result.textContent='Showing '+(filteredRows.length?start+1:0)+'–'+end+' of '+filteredRows.length+' matching entries ('+rows.length+' total).';
  pageLabel.textContent='Page '+(page+1)+' of '+pages;
  previous.disabled=page===0;next.disabled=page>=pages-1;
@@ -182,18 +185,26 @@ function sortBy(column){{
   const left=a.cells[column].innerText.trim().toLowerCase(),right=b.cells[column].innerText.trim().toLowerCase();
   return left.localeCompare(right,undefined,{{numeric:true,sensitivity:'base'}})*(sortAscending?1:-1);
  }});
- filteredRows.forEach(row=>body.appendChild(row));page=0;renderPage();
+ filteredRows.forEach(row=>body.appendChild(row));page=0;
+ document.querySelectorAll('thead th[data-sort]').forEach((header,index)=>{{
+  header.setAttribute('aria-sort',index===column?(sortAscending?'ascending':'descending'):'none');
+ }});
+ renderPage();
 }}
 document.querySelectorAll('thead th[data-sort]').forEach((header,index)=>{{
  header.addEventListener('click',()=>sortBy(index));
  header.addEventListener('keydown',event=>{{if(event.key==='Enter'||event.key===' '){{event.preventDefault();sortBy(index);}}}});
 }});
-[search,domain,platform,status,licenceReview].forEach(control=>control.addEventListener('input',applyFilters));
+[search,domain,platform,status,licenceReview].forEach(control=>{{
+ control.addEventListener('input',applyFilters);
+ control.addEventListener('change',applyFilters);
+}});
 pageSize.addEventListener('change',()=>{{page=0;renderPage();}});
 previous.addEventListener('click',()=>{{page--;renderPage();}});
 next.addEventListener('click',()=>{{page++;renderPage();}});
 document.getElementById('reset').addEventListener('click',()=>{{search.value='';domain.value='';platform.value='';status.value='';licenceReview.value='';applyFilters();}});
 document.getElementById('export-csv').addEventListener('click',()=>{{
+ if(!filteredRows.length){{exportStatus.textContent='No matching rows to export.';return;}}
  const headers=['Source / publisher','Domain','Platform','Coverage','Unit','Status','Licence note','URL'];
  const lines=[headers,...filteredRows.map(row=>[row.cells[0].innerText.replace(/\\n/g,' — '),row.cells[1].innerText,row.cells[2].innerText,row.cells[3].innerText,row.cells[4].innerText,row.cells[5].innerText,row.cells[6].innerText,row.cells[7].querySelector('a')?.href||''])];
  const csvCell=value=>{{
@@ -204,7 +215,8 @@ document.getElementById('export-csv').addEventListener('click',()=>{{
  const csv=lines.map(line=>line.map(csvCell).join(',')).join('\\r\\n');
  const blob=new Blob(['\\uFEFF'+csv],{{type:'text/csv;charset=utf-8;'}});
  const url=URL.createObjectURL(blob),link=document.createElement('a');
- link.href=url;link.download='civid-filtered-source-catalogue.csv';link.click();URL.revokeObjectURL(url);
+ link.href=url;link.download='civid-filtered-source-catalogue.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+ exportStatus.textContent='Exported '+filteredRows.length+' catalogue rows as CSV.';
 }});
 applyFilters();
 </script></body></html>"""
