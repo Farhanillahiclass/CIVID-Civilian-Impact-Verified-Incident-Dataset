@@ -1,49 +1,65 @@
 # CIVID repository audit — 2026-12-30
 
-## Audit baseline
+## Current repository state
 
-- Repository: `Farhanillahiclass/CIVID-Civilian-Impact-Verified-Incident-Dataset`
-- Default branch: `master`
-- Audited commit before cleanup: `f658736df69143430a31fbb108de220a4307fcad`
-- Cleanup pull request: [#57 — Retire legacy detailed-data workflows and schemas](https://github.com/Farhanillahiclass/CIVID-Civilian-Impact-Verified-Incident-Dataset/pull/57)
-- Cleanup merge commit: `22f4d3c8f7552d310b940d056de6986914d3b7ee`
-- Cleanup CI: GitHub Actions run `52722048586`, conclusion `success` on PR head `9907a787dddea5c914671885d1aa6b4599684461`.
+- Default branch: `master`.
+- Latest audited master baseline: aggregate-only project after PRs #51–#58.
+- Public registry: 153 discovery entries across 67 research domains.
+- Registry composition: 119 UN Global SDG indicator-series leads and 34 other aggregate source leads.
+- Platform labels: 19.
+- Public schemas: aggregate CSV row, local intake manifest and approved publication manifest.
+- Supported scripts: aggregate acquisition, World Bank acquisition, manifest audit/repair, aggregate export, source dashboard, local data status and a fail-closed legacy export guard.
+- Third-party raw snapshots: none committed under `data/external/`; this path remains Git-ignored.
 
-## Current-tree inventory after cleanup
+The 153 registry entries are catalogue metadata only. They are not 153 downloaded, independently verified or publication-approved datasets.
 
-The recursive Git tree contains 68 entries: 54 files and 14 directories. The cleanup removed obsolete detailed-data scripts, adapters, schemas, legacy configurations, tests and documentation that no longer match the aggregate-only product.
+## UN SDG catalogue review
 
-The current tree retains the aggregate intake scripts, aggregate export gate, local manifest auditing, source registry, source-coverage dashboard generator, schemas, documentation and synthetic tests.
+The 119 UN SDG indicator entries:
+- Use the national `country_indicator_year` observation unit.
+- Have unique indicator series codes and stable registry identifiers.
+- Share the official UN SDG Global Database landing-page URL. This is one portal URL, not 119 distinct download endpoints.
+- Remain `discovery_only_pending_series_metadata_and_terms_review`.
 
-## Dataset registry audit
+Before any SDG series is acquired, record the exact indicator metadata, definitions, unit, country/time coverage, dataflow/version, licence and terms, estimation flags, revision policy and authoritative series endpoint. A landing page is not proof of a downloadable table or redistribution permission.
 
-The registry at `data/reference/global_dataset_registry.json` is version 1.1 and contains **37 catalogue entries**. These are discovery leads, not 37 acquired or verified datasets.
+## Public scope and safety
 
-The audit found three repeated landing-page URLs:
-- WHO Global Health Observatory: `who_gho` and `who_global_health_observatory_api`.
-- World Bank WDI: `world_bank_wdi_health` and `world_bank_wdi_country_indicators`.
-- OCHA Financial Tracking Service: `ocha_financial_tracking_service` and `ocha_fts_country_appeals`.
+The public project is limited to national country/year and country/indicator/period aggregate series. Event/incident, person/victim, social-media, precise-location, route, site-level operational and personal imagery workflows have been retired from the current branch.
 
-These require record-level comparison before consolidation; distinct indicators or data products must not be discarded merely because they share a publisher portal.
+The legacy export entry point remains as a fail-closed guard and does not read source tables or write outputs. The aggregate export gate:
+- Accepts one explicitly reviewed local snapshot at a time.
+- Enforces an exact source schema, checksum, row count, path containment and duplicate observation checks.
+- Preserves blank values and never combines sources.
+- Refuses overwrites and rolls back a partial CSV/manifest publication failure.
+- Requires human review metadata and still requires final publication review.
 
-No raw third-party dataset files are committed under `data/external/`; that directory contains only its ignore rule and usage README. Acquisition outputs remain local and must stay Git-ignored.
+No Git history was rewritten. Historical commits may contain retired material; current-branch cleanup is not historical erasure.
 
-## Safety and product boundary
+## Intake and provenance
 
-The public product is restricted to national country/year or country/indicator/period aggregates. Event-level, person-level, victim-level, precise-location, social-media, imagery and operational/tactical records are outside scope.
+- Raw third-party snapshots remain local and Git-ignored.
+- Registry entries are discovery leads, not downloads.
+- General aggregate and World Bank acquisition writers refuse to overwrite existing snapshots.
+- World Bank API fetching uses bounded retries for transient network failures; permanent HTTP errors are not retried.
+- Each source requires original publisher, URL, licence, definitions, coverage, units, reporting periods, estimation flags, duplicate/overlap review and human approval.
+- Mirrors are derivatives, not independent corroboration.
 
-The fail-closed legacy export entry point and the approved aggregate export gate must remain in place. Do not restore retired detailed-data tooling. Do not infer missing values as zero, combine overlapping estimates without a documented method, or treat checksums and schema validation as factual verification.
+## Automated checks
 
-## Outstanding work
+The CI workflow runs:
+1. Python unit tests.
+2. Python bytecode compilation for supported scripts and tests.
+3. Ruff checks for imports, syntax, undefined names and core correctness.
+4. Source coverage dashboard generation.
+5. A reproducibility check that fails if the committed dashboard differs from the registry renderer.
 
-1. Expand the source registry beyond 100 carefully described candidate records, while marking discovery-only entries honestly.
-2. Deduplicate same-product records and record common upstream provenance so mirrors are not counted as independent corroboration.
-3. Add source metadata quality checks for URL, publisher, unit, geography, coverage, licence and status.
-4. Reconcile registry counts, generated dashboard, README and source catalogue documentation.
-5. Review setup commands, dependencies and all retained scripts/tests for consistency.
-6. Run the full test suite and dashboard reproducibility checks on the final master commit.
-7. Review remaining open pull requests for stale or duplicate work without changing repository permissions.
+Recent PR checks passed for the aggregate registry, schemas, export gate, intake writers and dashboard. The current PR adds retry-specific tests and stronger registry metadata assertions.
 
-## Interpretation
+## Known limitations and remaining work
 
-A catalogue record is not a downloaded dataset. A downloaded file is not automatically a verified source. A verified source is not automatically approved for publication. CIVID must report these states separately.
+- The SDG entries are discovery leads; individual series metadata and terms still need review before acquisition.
+- No third-party source has been promoted automatically to publication-approved status.
+- The registry's repeated SDG URL is a shared portal link; it must not be treated as an individual series download URL.
+- Production publication remains blocked until a source-specific human review is documented.
+- Retry policy currently applies to the World Bank API adapter; other optional source adapters may need provider-specific retry handling.
