@@ -66,7 +66,13 @@ class SourceCoverageDashboardTests(unittest.TestCase):
         self.assertIn('id="domain"', page)
         self.assertIn('id="status"', page)
         self.assertIn('id="reset"', page)
-        self.assertIn("Showing '+visible+' of '+rows.length", page)
+        self.assertIn("Showing '+(filteredRows.length?start+1:0)+'–'+end", page)
+        self.assertIn('id="page-size"', page)
+        self.assertIn('id="export-csv"', page)
+        self.assertIn('id="previous-page"', page)
+        self.assertIn('id="next-page"', page)
+        self.assertIn("civid-filtered-source-catalogue.csv", page)
+        self.assertIn("localeCompare", page)
 
     def test_dashboard_escapes_untrusted_source_text_and_rejects_unsafe_link(self):
         registry = {"datasets": [{
