@@ -1,12 +1,13 @@
 name: CIVID Python Tests
 
 on:
-  push:
-    branches:
-      - data/world-bank-country-year-intake-20261230
   pull_request:
     branches:
       - master
+  push:
+    branches:
+      - master
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,11 +24,11 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+      - name: Install test dependencies
+        run: python -m pip install "pandas>=2.0"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
