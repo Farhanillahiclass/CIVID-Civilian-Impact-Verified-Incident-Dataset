@@ -83,6 +83,15 @@ class PublicNewsTests(unittest.TestCase):
             with self.assertRaises(FeedError):
                 load_sources(path)
 
+    def test_committed_registry_has_one_reviewed_enabled_source(self):
+        root = Path(__file__).resolve().parents[1]
+        sources = load_sources(root / "data" / "reference" / "news_sources.json")
+        enabled = [source["source_id"] for source in sources if source["enabled"]]
+        self.assertEqual(enabled, ["un-news"])
+        for schema_name in ("news_feed_cache.schema.json", "news_source_registry.schema.json"):
+            schema = json.loads((root / "schema" / schema_name).read_text(encoding="utf-8"))
+            self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
+
     def test_parse_rss_normalizes_and_deduplicates_safe_links(self):
         items = parse_feed(RSS, SOURCE, retrieved_at=FIXED_NOW)
         self.assertEqual(len(items), 1)
