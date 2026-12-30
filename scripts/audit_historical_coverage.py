@@ -10,7 +10,7 @@ import argparse
 import csv
 import json
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,10 +28,13 @@ END_YEAR = 2026
 def parse_year(value: str) -> int | None:
     value = (value or "").strip()
     try:
-        parsed = date.fromisoformat(value[:10])
+        if len(value) == 10:
+            parsed = date.fromisoformat(value)
+        else:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00")).date()
     except (TypeError, ValueError):
         return None
-    return parsed.year if len(value) >= 10 else None
+    return parsed.year
 
 
 def build_coverage(data_dir: Path | str, start_year: int = START_YEAR,
