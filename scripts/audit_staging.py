@@ -56,8 +56,10 @@ def audit_staging(path: Path | str) -> dict:
         "invalid_confidence_rows": 0,
         "csv_parse_errors": 0,
         "header_errors": 0,
+        "malformed_row_width_rows": 0,
     }
     if not path.is_file():
+        result["issue_count"] = 0
         return {"mode": "read_only_staging_audit", **result}
 
     try:
@@ -66,12 +68,15 @@ def audit_staging(path: Path | str) -> dict:
             if reader.fieldnames != FIELDS:
                 result["file_status"] = "invalid_header"
                 result["header_errors"] = 1
+                result["issue_count"] = 1
                 return {"mode": "read_only_staging_audit", **result}
 
             result["file_status"] = "header_only"
             seen_ids = set()
             for row in reader:
                 result["rows"] += 1
+                if None in row or any(value is None for value in row.values()):
+                    result["malformed_row_width_rows"] += 1
                 sid = (row.get("staging_id") or "").strip()
                 if not sid:
                     result["blank_id_rows"] += 1
@@ -104,7 +109,7 @@ def audit_staging(path: Path | str) -> dict:
         "duplicate_id_rows", "blank_id_rows", "missing_required_field_rows",
         "invalid_phase_rows", "invalid_timestamp_rows", "invalid_url_rows",
         "invalid_status_rows", "invalid_confidence_rows", "csv_parse_errors",
-        "header_errors",
+        "header_errors", "malformed_row_width_rows",
     )
     result["issue_count"] = sum(result[key] for key in issue_keys)
     return {"mode": "read_only_staging_audit", **result}
