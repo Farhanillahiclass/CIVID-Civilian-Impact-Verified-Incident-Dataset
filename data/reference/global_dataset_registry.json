@@ -2,7 +2,7 @@
   "registry_version": "1.0",
   "reviewed_on": "2026-12-30",
   "status": "discovery_only",
-  "coverage_note": "Worldwide ambition; registry includes global official series plus regional sources for Africa, Europe, Asia-Pacific/Pacific Islands, Arab States/Western Asia, and Latin America/Caribbean. North America has selected national statistical APIs (Canada and United States); coverage is not complete for every country or indicator.",
+  "coverage_note": "Historical conflict coverage can be assembled from H-DATA country-year (1816-1945), PRIO historical conflict-year series (1900-2008), UCDP/PRIO conflict-year (1946-2025), and UCDP country-year aggregates (1989-2025). 2026 observations are provisional and incomplete; no single source provides a complete 1900-2026 series.",
   "import_policy": "No third-party rows may be promoted without provenance, licence, schema, overlap, privacy and human review.",
   "datasets": [
     {
@@ -15,8 +15,9 @@
       "unit": "event",
       "licence": "CC BY 4.0; retain required citations",
       "url": "https://ucdp.uu.se/downloads/",
-      "status": "priority_pending_authorized_acquisition",
-      "public_geography": "country_or_broad_admin_only"
+      "status": "excluded_event_level_for_civid_public_intake",
+      "public_geography": "country_or_broad_admin_only",
+      "intake_scope": "Not approved for acquisition in this project; use reviewed country-year or conflict-year aggregate products instead."
     },
     {
       "id": "ucdp_prio_acd_26_1",
@@ -420,7 +421,273 @@
       "url": "https://population.un.org/wpp",
       "status": "discovery_only_pending_api_metadata_and_terms_review",
       "intake_scope": "national total population series only; keep projections separate from observed estimates"
+    },
+    {
+      "id": "historical_conflict_hdata_country_year",
+      "domain": "conflict_history",
+      "platform": "academic_open_dataset",
+      "publisher": "H-DATA / Stockholm University and DEMSCORE",
+      "title": "Historical Conflict Dataset (HCD) — Country-Year",
+      "coverage": "global 1816-1945; 480 wars, 130 countries (dataset description)",
+      "unit": "country_year_conflict_participation",
+      "licence": "Review H-DATA terms and citation; country-year version only",
+      "url": "https://www.su.se/english/research/research-catalogue/research-projects/6/h-data--/datasets",
+      "status": "priority_candidate_country_year_only",
+      "intake_scope": "country-year conflict participation indicators; do not acquire war-level or event-level extracts"
+    },
+    {
+      "id": "prio_battle_deaths_1900_2008",
+      "domain": "conflict_impact",
+      "platform": "official_academic_dataset",
+      "publisher": "Peace Research Institute Oslo (PRIO)",
+      "title": "PRIO Battle Deaths Dataset v1 — Historical Series",
+      "coverage": "global 1900-2008",
+      "unit": "conflict_year_aggregate",
+      "licence": "PRIO citation required; verify version-specific terms and codebook",
+      "url": "https://www.prio.org/data/1",
+      "status": "priority_candidate_conflict_year_aggregate_only",
+      "intake_scope": "historical conflict-year aggregate only; no event-level detail; preserve uncertainty and coding differences"
+    },
+    {
+      "id": "ucdp_prio_armed_conflict_year_1946_2025",
+      "domain": "conflict_history",
+      "platform": "official_academic_dataset",
+      "publisher": "UCDP/PRIO",
+      "title": "UCDP/PRIO Armed Conflict Dataset 26.1",
+      "coverage": "global 1946-2025",
+      "unit": "conflict_year",
+      "licence": "CC BY 4.0; cite relevant publications",
+      "url": "https://ucdp.uu.se/downloads/",
+      "status": "priority_candidate_aggregate_only",
+      "intake_scope": "yearly conflict-level summaries only; no GED/event extracts"
+    },
+    {
+      "id": "ucdp_country_year_organized_violence_1989_2025",
+      "domain": "conflict_impact",
+      "platform": "official_academic_dataset",
+      "publisher": "UCDP",
+      "title": "UCDP Country-Year Dataset on Organized Violence within Country Borders 26.1",
+      "coverage": "global 1989-2025",
+      "unit": "country_year_aggregate",
+      "licence": "CC BY 4.0; cite relevant publications",
+      "url": "https://ucdp.uu.se/downloads/",
+      "status": "priority_candidate_country_year_only",
+      "intake_scope": "country-year aggregates only; excludes georeferenced incident rows"
+    },
+    {
+      "id": "ucdp_battle_deaths_conflict_1989_2023",
+      "domain": "conflict_impact",
+      "platform": "official_academic_dataset",
+      "publisher": "UCDP",
+      "title": "UCDP Battle-Related Deaths Dataset 26.1 — Conflict Level",
+      "coverage": "global 1989-2023",
+      "unit": "conflict_year_aggregate",
+      "licence": "CC BY 4.0; cite relevant publications",
+      "url": "https://ucdp.uu.se/downloads/",
+      "status": "priority_candidate_conflict_year_aggregate_only",
+      "intake_scope": "conflict-level annual aggregates only; do not use dyad/event detail"
+    },
+    {
+      "id": "emdat_hdx_country_profiles_1900_present",
+      "domain": "disaster",
+      "platform": "HDX_official_aggregate",
+      "publisher": "CRED / EM-DAT via Humanitarian Data Exchange",
+      "title": "EM-DAT Country Profiles — Annual Disaster Aggregates",
+      "coverage": "global 1900-present; country and disaster type/year coverage varies",
+      "unit": "country_disaster_type_year_aggregate",
+      "licence": "HDX profile access is public; verify current EM-DAT attribution and terms; EM-DAT archive is CC BY-NC-ND 4.0",
+      "url": "https://data.humdata.org/dataset/emdat-country-profiles",
+      "status": "priority_candidate_aggregate_only",
+      "intake_scope": "annual country-level disaster aggregates only; no detailed event table"
+    },
+    {
+      "id": "owid_covid_country_daily_aggregate",
+      "domain": "health",
+      "platform": "Our_World_in_Data_aggregate",
+      "publisher": "Our World in Data, drawing on WHO and other cited sources",
+      "title": "COVID-19 Country Daily Compact Dataset",
+      "coverage": "global daily historical series from 2020; legacy archived snapshot last updated 2024-08-19",
+      "unit": "country_day_health_aggregate",
+      "licence": "CC BY 4.0 for OWID-produced material; cite OWID and variable-level upstream sources; legacy archive only",
+      "url": "https://covid.ourworldindata.org/data/owid-covid-data.csv",
+      "status": "priority_candidate_historical_country_day_aggregate_only",
+      "intake_scope": "country/territory daily totals only; exclude OWID global and regional aggregate rows"
+    },
+    {
+      "id": "who_covid19_dashboard_downloads",
+      "domain": "health",
+      "platform": "official_WHO_dashboard",
+      "publisher": "World Health Organization",
+      "title": "WHO COVID-19 Dashboard — Reported Surveillance and Vaccination Data",
+      "coverage": "global; reporting frequency changed from daily to weekly and varies by country",
+      "unit": "country_date_health_aggregate",
+      "licence": "Review WHO terms and reporting metadata",
+      "url": "https://data.who.int/dashboards/covid19/about",
+      "status": "discovery_only_pending_download_schema_and_terms",
+      "intake_scope": "country-level reported totals only; preserve reporting date and weekly/daily reporting distinctions"
+    },
+    {
+      "id": "hdx_hapi_country_aggregates",
+      "domain": "humanitarian_conditions",
+      "platform": "official_api",
+      "publisher": "UN OCHA Centre for Humanitarian Data",
+      "title": "Humanitarian Data Exchange HAPI",
+      "coverage": "Global; country and indicator availability varies, including Palestine, Iran and Sudan where published",
+      "unit": "country_indicator_period_aggregate",
+      "licence": "Review HAPI dataset metadata, source attribution and API terms for each indicator",
+      "url": "https://hapi.humdata.org/docs/",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "National-level aggregate indicators only; exclude subnational, point, facility and person-level records"
+    },
+    {
+      "id": "hdx_country_profiles",
+      "domain": "humanitarian_conditions",
+      "platform": "official_portal",
+      "publisher": "UN OCHA Centre for Humanitarian Data",
+      "title": "Humanitarian Data Exchange country data catalogues",
+      "coverage": "Country-specific availability varies; Palestine, Iran and Sudan catalogues require dataset-by-dataset review",
+      "unit": "country_year_or_country_indicator_aggregate",
+      "licence": "Each dataset retains its own licence and source attribution; do not assume a single HDX-wide licence",
+      "url": "https://data.humdata.org/",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "Published national aggregates only; reject event-level, precise-location and personal datasets"
+    },
+    {
+      "id": "unhcr_refugee_data_finder",
+      "domain": "displacement",
+      "platform": "official_portal",
+      "publisher": "UNHCR",
+      "title": "UNHCR Refugee Data Finder and API",
+      "coverage": "Country and population-pair series vary; review Palestine, Iran and Sudan separately",
+      "unit": "country_year_or_origin_asylum_country_year_aggregate",
+      "licence": "UNHCR dataset terms and series attribution apply",
+      "url": "https://www.unhcr.org/refugee-statistics/",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "Published country-level refugee and asylum aggregates only"
+    },
+    {
+      "id": "who_gho_country_indicators",
+      "domain": "health",
+      "platform": "official_api",
+      "publisher": "World Health Organization",
+      "title": "WHO Global Health Observatory country indicators",
+      "coverage": "Global; indicator-specific country/year coverage, including country series where published",
+      "unit": "country_indicator_year",
+      "licence": "Review WHO terms and metadata for each indicator",
+      "url": "https://www.who.int/data/gho",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "National country-year indicators only; no facility or person-level records"
+    },
+    {
+      "id": "world_bank_wdi_country_indicators",
+      "domain": "development_and_health_context",
+      "platform": "official_api",
+      "publisher": "World Bank",
+      "title": "World Development Indicators country series",
+      "coverage": "Global; indicator-specific coverage for Palestine, Iran and Sudan must be checked by indicator and year",
+      "unit": "country_indicator_year",
+      "licence": "World Bank open data terms and indicator-level source attribution apply",
+      "url": "https://data.worldbank.org/",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "National country-year aggregates only; retain indicator definitions and revisions"
+    },
+    {
+      "id": "unicef_data_country_indicators",
+      "domain": "health_and_child_wellbeing_context",
+      "platform": "official_portal",
+      "publisher": "UNICEF",
+      "title": "UNICEF Data country indicators",
+      "coverage": "Country and indicator availability varies; verify each country-year series",
+      "unit": "country_indicator_year",
+      "licence": "Review UNICEF data terms and underlying source attribution per series",
+      "url": "https://data.unicef.org/",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "Published national aggregates only; avoid granular child-level or identifiable records"
+    },
+    {
+      "id": "iom_dtm_country_reports",
+      "domain": "displacement",
+      "platform": "official_portal",
+      "publisher": "International Organization for Migration",
+      "title": "IOM Displacement Tracking Matrix country reports",
+      "coverage": "Country-specific reporting varies; Sudan and other crisis contexts may have periodic national summaries",
+      "unit": "country_period_displacement_aggregate",
+      "licence": "Review report-specific reuse terms, methodology and attribution",
+      "url": "https://dtm.iom.int/",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "Only published national aggregate summaries; exclude site-level, route, point and individual movement details"
+    },
+    {
+      "id": "fao_giews_country_briefs",
+      "domain": "food_security_context",
+      "platform": "official_portal",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "title": "FAO GIEWS country briefs and food security indicators",
+      "coverage": "Country-specific reporting varies; check Palestine, Iran and Sudan publication history",
+      "unit": "country_period_food_security_aggregate",
+      "licence": "Review FAO terms, report metadata and source attribution",
+      "url": "https://www.fao.org/giews/",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "Published national-level food security and market context only"
+    },
+    {
+      "id": "ocha_fts_country_appeals",
+      "domain": "humanitarian_funding",
+      "platform": "official_portal",
+      "publisher": "UN Office for the Coordination of Humanitarian Affairs",
+      "title": "OCHA Financial Tracking Service country and appeal funding aggregates",
+      "coverage": "Appeal and country reporting varies by year and humanitarian plan, including Palestine and Sudan where applicable",
+      "unit": "country_appeal_year_funding_aggregate",
+      "licence": "Review FTS API/data terms, appeal definitions and attribution",
+      "url": "https://fts.unocha.org/",
+      "status": "discovery_only_country_coverage_candidate",
+      "intake_scope": "Funding and requirements aggregates only; never interpret funding as civilian impact or needs met"
     }
   ],
-  "intake_note": "Local-only acquisition script supports seven initial sources. Additional official APIs and regional portals remain discovery-only; no downloader or automatic import is enabled until source terms, schemas, definitions, geography, overlap and human review are complete."
+  "intake_note": "Acquisition remains local-only. Only country-year, country-day health, and conflict-year aggregate products may be considered. Event-level conflict records, precise incident locations, person-level records and social media content are out of scope. All datasets require terms, schema, provenance and overlap review.",
+  "priority_geographic_review": {
+    "reviewed_on": "2026-12-30",
+    "purpose": "Improve country-level historical and humanitarian coverage for Palestine, Iran and Sudan without implying that any single source is complete.",
+    "countries": [
+      {
+        "name": "Palestine",
+        "source_keys": [
+          "OCHA/HDX country and humanitarian needs aggregates",
+          "UNRWA published Palestine refugee aggregates",
+          "World Bank country-year indicators where the territorial series is available"
+        ],
+        "caveats": [
+          "Keep UNRWA and UNHCR mandates distinct; UNHCR refugee totals do not include people served under UNRWA mandate in its areas of operation.",
+          "Preserve source geography and historical naming; do not silently map territories to another country code."
+        ]
+      },
+      {
+        "name": "Iran",
+        "source_keys": [
+          "UNHCR population statistics by country of asylum/origin",
+          "World Bank country-year indicators",
+          "OCHA/HDX published humanitarian context datasets where available"
+        ],
+        "caveats": [
+          "Verify country and year coverage for each indicator; absence from a humanitarian response plan is not evidence of zero impact.",
+          "Do not infer conflict classification from religion, ethnicity or population identity."
+        ]
+      },
+      {
+        "name": "Sudan",
+        "source_keys": [
+          "OCHA/HDX published humanitarian needs and population aggregates",
+          "IOM DTM published displacement aggregates",
+          "UNHCR population statistics",
+          "World Bank country-year indicators"
+        ],
+        "caveats": [
+          "Prefer national or broad administrative aggregates only after privacy and source-term review.",
+          "Do not ingest access/security coordinates, site-level lists, routes or operational movement details."
+        ]
+      }
+    ],
+    "acquisition_policy": "Discovery and coverage planning only. No country-specific dataset is approved for automatic download by this entry. Confirm exact dataset, unit, time coverage, licence, attribution, privacy, schema and duplicate lineage before adding an adapter.",
+    "visual_policy": "Use source-attributed charts, country-level summary maps and non-identifying explanatory infographics. Do not publish identifiable people, raw conflict-scene photographs, graphic material, exact incident locations or operational imagery."
+  }
 }

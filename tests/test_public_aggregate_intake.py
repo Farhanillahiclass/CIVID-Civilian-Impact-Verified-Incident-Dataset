@@ -23,6 +23,17 @@ class AggregateSchemaTests(unittest.TestCase):
         )
         self.assertIn("indicator_code", columns)
 
+    def test_accepts_hdata_historical_country_year_schema(self):
+        from scripts.acquire_public_aggregates import validate_aggregate_columns
+
+        columns = validate_aggregate_columns([
+            "isd_code", "isd_country", "cow_code", "cow_country",
+            "v_dem_code", "v_dem_country", "gw_code", "year",
+            "inter_war", "intra_war", "extra_war",
+        ])
+        self.assertIn("isd_country", columns)
+        self.assertIn("cow_code", columns)
+
     def test_accepts_asia_disaster_country_year(self):
         columns = validate_aggregate_columns(
             ["country_name", "country_iso3", "year", "Small", "Medium", "Large", "Unknown"]
@@ -45,6 +56,33 @@ class AggregateSchemaTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_aggregate_columns(["year", "indicator", "value"])
 
+    def test_historical_and_health_sources_are_registered(self):
+        from scripts.acquire_public_aggregates import SOURCES
+        self.assertIn("hcd-country-year", SOURCES)
+        self.assertIn("owid-covid", SOURCES)
+
+    def test_dataset_caches_are_project_local(self):
+        from scripts.acquire_public_aggregates import CACHE_ROOT, ROOT
+        self.assertEqual(CACHE_ROOT, ROOT / ".cache")
+        self.assertTrue(str(CACHE_ROOT).startswith(str(ROOT)))
+
+    def test_owid_covid_source_is_stable_historical_csv(self):
+        from scripts.acquire_public_aggregates import SOURCES
+        self.assertEqual(
+            SOURCES["owid-covid"]["url"],
+            "https://covid.ourworldindata.org/data/owid-covid-data.csv",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
+
+class HistoricalEncodingTests(unittest.TestCase):
+    def test_hdata_cp1252_csv_decodes_legacy_accented_text(self):
+        from scripts.acquire_public_aggregates import decode_hcd_csv
+
+        payload = "country_name,year\nCaf\xe9,1938\n".encode("cp1252")
+        frame = decode_hcd_csv(payload)
+        self.assertEqual(frame.loc[0, "country_name"], "Café")
+        self.assertEqual(int(frame.loc[0, "year"]), 1938)
+

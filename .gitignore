@@ -8,3 +8,6 @@ __pycache__/
 
 # Internal guidance / working notes (not meant for the public repository)
 .internal/
+
+# Local download caches remain on the CIVID drive
+.cache/

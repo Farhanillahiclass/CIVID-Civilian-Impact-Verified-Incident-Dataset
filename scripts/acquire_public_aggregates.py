@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
+import os
 import re
 import shutil
 import sys
@@ -17,6 +19,13 @@ from pathlib import Path
 from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
+# Keep third-party caches on the CIVID drive, not the Windows C: profile.
+CACHE_ROOT = ROOT / ".cache"
+os.environ["XDG_CACHE_HOME"] = str(CACHE_ROOT)
+os.environ["HF_HOME"] = str(CACHE_ROOT / "huggingface")
+os.environ["HF_HUB_CACHE"] = str(CACHE_ROOT / "huggingface" / "hub")
+os.environ["HF_DATASETS_CACHE"] = str(CACHE_ROOT / "huggingface" / "datasets")
+os.environ["KAGGLEHUB_CACHE"] = str(CACHE_ROOT / "kagglehub")
 OUTPUT_ROOT = ROOT / "data" / "external"
 
 SOURCES = {
@@ -66,6 +75,20 @@ SOURCES = {
         "url": "https://www.kaggle.com/datasets/unitednations/refugee-data",
         "licence": "CC BY-SA 4.0 declared by Kaggle card; verify current UNHCR terms",
         "folder": "kaggle_unhcr_refugee_data",
+    },
+    "hcd-country-year": {
+        "platform": "official_academic_dataset",
+        "dataset": "H-DATA Historical Conflict Dataset country-year v1.1",
+        "url": "https://www.su.se/download/18.7d392a0b19b2c02e51839b3/1767948924594/HCD_country_year_level_v1_1.csv",
+        "licence": "Review H-DATA dataset terms and citation requirements before reuse",
+        "folder": "historical_conflict_country_year",
+    },
+    "owid-covid": {
+        "platform": "Our World in Data; country-level daily aggregate",
+        "dataset": "OWID COVID-19 compact dataset",
+        "url": "https://covid.ourworldindata.org/data/owid-covid-data.csv",
+        "licence": "CC BY 4.0 for OWID-produced material; cite OWID and each variable-level upstream source; legacy archive last updated 2024-08-19",
+        "folder": "owid_covid",
     },
     "kaggle-life-expectancy": {
         "platform": "kaggle",
@@ -118,6 +141,11 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
             "country_iso3", "country_of_origin", "country_of_asylum",
             "country_of_residence", "country_of_origin_iso",
             "country_of_asylum_iso",
+            # Historical H-DATA country identifiers; keep source systems distinct.
+            "isd_country", "isd_code",
+            "cow_country", "cow_code",
+            "v_dem_country", "v_dem_code",
+            "gw_code",
         } or name.startswith("country_")
         for name in names
     )
@@ -269,6 +297,77 @@ def acquire_kaggle_life_expectancy() -> None:
     save_frame(frame, "kaggle-life-expectancy", metadata)
 
 
+def configure_system_certificates() -> None:
+    """Use the operating system trust store; never disable TLS verification."""
+    try:
+        import truststore
+    except ImportError as exc:
+        raise RuntimeError(
+            "Secure system certificate support is unavailable. Install "
+            "requirements-data-intake.txt, then retry; TLS verification stays enabled."
+        ) from exc
+    truststore.inject_into_ssl()
+
+
+def decode_hcd_csv(payload: bytes):
+    """Decode H-DATA CSV bytes with explicit legacy-encoding fallbacks."""
+    import pandas as pd
+
+    errors = []
+    for encoding in ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            frame = pd.read_csv(io.BytesIO(payload), encoding=encoding)
+            print(f"H-DATA source text decoded with {encoding}.")
+            return frame
+        except UnicodeDecodeError as exc:
+            errors.append(f"{encoding}: {exc}")
+    raise UnicodeError(
+        "H-DATA CSV could not be decoded with UTF-8, Windows-1252 or Latin-1: "
+        + "; ".join(errors)
+    )
+
+
+def read_hcd_csv(url: str):
+    """Download and decode the H-DATA country-year CSV."""
+    from urllib.request import urlopen
+
+    with urlopen(url, timeout=60) as response:
+        return decode_hcd_csv(response.read())
+
+
+def acquire_hcd_country_year() -> None:
+    """Download historical country-year conflict participation indicators only."""
+    configure_system_certificates()
+    metadata = SOURCES["hcd-country-year"]
+    frame = read_hcd_csv(metadata["url"])
+    save_frame(frame, "hcd-country-year", metadata)
+
+
+def acquire_owid_covid() -> None:
+    """Download OWID historical country-day COVID aggregates; omit region/world rows."""
+    import pandas as pd
+
+    metadata = SOURCES["owid-covid"]
+    frame = pd.read_csv(metadata["url"], low_memory=False)
+    required = {"iso_code", "location", "date"}
+    if not required.issubset(frame.columns):
+        raise ValueError(
+            "Unexpected OWID historical CSV schema; expected iso_code, location and date. "
+            f"Received columns: {list(frame.columns)[:30]}"
+        )
+    frame = frame[frame["iso_code"].astype(str).str.fullmatch(r"[A-Z]{3}", na=False)].copy()
+    if frame.empty:
+        raise ValueError("No country-level rows found in OWID COVID dataset.")
+    blocked = [name for name in frame.columns if any(part in normalise_column(name) for part in FORBIDDEN_COLUMN_PARTS)]
+    if blocked:
+        raise ValueError(f"Rejected COVID schema with personal/location fields: {blocked}")
+    destination = OUTPUT_ROOT / metadata["folder"]
+    destination.mkdir(parents=True, exist_ok=True)
+    output_file = destination / "owid_covid_country_daily.csv"
+    frame.to_csv(output_file, index=False)
+    write_manifest("owid-covid", metadata, output_file, int(len(frame)), [normalise_column(c) for c in frame.columns])
+    print(f"Saved OWID COVID country-day aggregates: {len(frame):,} rows -> {output_file}")
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -288,6 +387,10 @@ def main() -> int:
                 acquire_kaggle_unhcr()
             elif source_id == "kaggle-life-expectancy":
                 acquire_kaggle_life_expectancy()
+            elif source_id == "hcd-country-year":
+                acquire_hcd_country_year()
+            elif source_id == "owid-covid":
+                acquire_owid_covid()
         except Exception as exc:
             failures.append((source_id, str(exc)))
             print(f"FAILED {source_id}: {exc}", file=sys.stderr)

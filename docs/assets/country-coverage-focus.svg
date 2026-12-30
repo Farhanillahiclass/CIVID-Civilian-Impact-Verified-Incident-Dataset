@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">CIVID priority country coverage review</title>
+  <desc id="desc">A non-identifying research infographic showing aggregate data source families for Palestine, Iran and Sudan, with provenance and review safeguards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a33"/><stop offset="1" stop-color="#172c4b"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#54d6d0"/><stop offset="1" stop-color="#7ca7ff"/></linearGradient>
+    <style>
+      .h{font:700 34px Arial,sans-serif;fill:#f4f7ff}.sub{font:400 17px Arial,sans-serif;fill:#bdcce2}
+      .ct{font:700 25px Arial,sans-serif;fill:#f4f7ff}.tx{font:400 16px Arial,sans-serif;fill:#d6e2f2}
+      .small{font:600 14px Arial,sans-serif;fill:#8fe2dd;letter-spacing:1px}
+      .card{fill:#1c3455;stroke:#426182;stroke-width:1.5}.pill{fill:#244d69}
+    </style>
+  </defs>
+  <rect width="1200" height="680" rx="28" fill="url(#bg)"/>
+  <rect x="56" y="54" width="1088" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="64" y="118" class="h">CIVID · Priority Country Coverage</text>
+  <text x="64" y="153" class="sub">Research planning for Palestine, Iran and Sudan · country-level / annual aggregates</text>
+  <g transform="translate(64 202)">
+    <rect class="card" width="336" height="330" rx="18"/>
+    <rect class="pill" x="22" y="22" width="142" height="30" rx="15"/>
+    <text x="42" y="42" class="small">COUNTRY FOCUS 01</text>
+    <text x="24" y="94" class="ct">Palestine</text>
+    <text x="24" y="137" class="tx">• OCHA / HDX published</text><text x="44" y="162" class="tx">humanitarian aggregates</text>
+    <text x="24" y="204" class="tx">• UNRWA refugee statistics</text>
+    <text x="24" y="246" class="tx">• World Bank indicators</text>
+    <text x="24" y="293" class="small">KEEP UNRWA / UNHCR DISTINCT</text>
+  </g>
+  <g transform="translate(432 202)">
+    <rect class="card" width="336" height="330" rx="18"/>
+    <rect class="pill" x="22" y="22" width="142" height="30" rx="15"/>
+    <text x="42" y="42" class="small">COUNTRY FOCUS 02</text>
+    <text x="24" y="94" class="ct">Iran</text>
+    <text x="24" y="137" class="tx">• UNHCR population series</text>
+    <text x="24" y="179" class="tx">• World Bank indicators</text>
+    <text x="24" y="221" class="tx">• OCHA / HDX context</text>
+    <text x="24" y="293" class="small">CHECK EACH SERIES' COVERAGE</text>
+  </g>
+  <g transform="translate(800 202)">
+    <rect class="card" width="336" height="330" rx="18"/>
+    <rect class="pill" x="22" y="22" width="142" height="30" rx="15"/>
+    <text x="42" y="42" class="small">COUNTRY FOCUS 03</text>
+    <text x="24" y="94" class="ct">Sudan</text>
+    <text x="24" y="137" class="tx">• OCHA / HDX needs data</text>
+    <text x="24" y="179" class="tx">• IOM DTM aggregates</text>
+    <text x="24" y="221" class="tx">• UNHCR / World Bank series</text>
+    <text x="24" y="293" class="small">NO SITE-LEVEL OPERATIONAL DATA</text>
+  </g>
+  <rect x="64" y="562" width="1072" height="68" rx="14" fill="#132744" stroke="#3b5b7b"/>
+  <text x="88" y="590" class="small">CIVID VISUAL RULE</text>
+  <text x="88" y="615" class="tx">Source attribution · version date · unit · missing-data caveat · no identifiable or incident-level imagery</text>
+  <text x="64" y="658" class="sub">Coverage is a review priority, not a completeness claim. Every source requires licence, schema and provenance checks.</text>
+</svg>
