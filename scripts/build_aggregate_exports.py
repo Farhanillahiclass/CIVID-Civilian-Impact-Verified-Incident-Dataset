@@ -132,8 +132,8 @@ def load_reviewed_snapshot(manifest_path: Path, intake_root: Path) -> tuple[dict
     declared = manifest.get("columns")
     if declared != list(SOURCE_COLUMNS):
         raise ExportError("Snapshot columns do not match the approved aggregate schema.")
-    if isinstance(manifest.get("rows"), bool) or not isinstance(manifest.get("rows"), int) or manifest["rows"] < 0:
-        raise ExportError("Manifest rows must be a non-negative integer.")
+    if isinstance(manifest.get("rows"), bool) or not isinstance(manifest.get("rows"), int) or manifest["rows"] < 1:
+        raise ExportError("Manifest rows must be a positive integer for publication.")
 
     rows: list[dict] = []
     seen: set[tuple[str, str, str]] = set()
