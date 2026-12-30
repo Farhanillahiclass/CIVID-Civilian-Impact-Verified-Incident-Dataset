@@ -137,5 +137,18 @@ class ForeignKeyReferenceTests(unittest.TestCase):
         self.assertTrue(validate_dataset.reference_is_missing(" SYN-EVT-404 ", valid_ids))
 
 
+
+class EntitySchemaContractTests(unittest.TestCase):
+    def test_entity_schema_matches_canonical_csv_header(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads(
+            (root / "schema" / "entities_csv_row.schema.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(schema["required"], ENTITIES_HEADER)
+        self.assertEqual(list(schema["properties"]), ENTITIES_HEADER)
+        self.assertEqual(len(schema["required"]), 13)
+        self.assertFalse(schema["additionalProperties"])
+
+
 if __name__ == "__main__":
     unittest.main()
