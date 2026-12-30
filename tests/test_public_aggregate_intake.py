@@ -2,12 +2,47 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
 from scripts.acquire_public_aggregates import validate_aggregate_columns
 
 
 class AggregateSchemaTests(unittest.TestCase):
+
+    def test_source_download_retries_transient_network_errors(self):
+        from scripts import acquire_public_aggregates as intake
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return b"country_iso3,year,value\\nPAK,2020,1\\n"
+
+        with patch.object(intake, "urlopen", side_effect=[URLError("temporary"), FakeResponse()]):
+            with patch.object(intake.time, "sleep") as sleep:
+                payload = intake.fetch_source_bytes("https://example.org/data")
+        self.assertIn(b"PAK", payload)
+        sleep.assert_called_once_with(0.5)
+
+    def test_source_download_does_not_retry_permanent_http_errors(self):
+        from scripts import acquire_public_aggregates as intake
+
+        error = HTTPError("https://example.org/data", 404, "not found", {}, None)
+        with patch.object(intake, "urlopen", side_effect=error):
+            with patch.object(intake.time, "sleep") as sleep:
+                with self.assertRaises(HTTPError):
+                    intake.fetch_source_bytes("https://example.org/data")
+        sleep.assert_not_called()
+
+    def test_source_download_rejects_non_https_urls(self):
+        from scripts import acquire_public_aggregates as intake
+
+        with self.assertRaisesRegex(ValueError, "HTTPS"):
+            intake.fetch_source_bytes("http://example.org/data")
+
     def test_accepts_country_year_aggregate(self):
         columns = validate_aggregate_columns(
             ["year", "country_iso3", "refugees", "asylum_seekers"]
