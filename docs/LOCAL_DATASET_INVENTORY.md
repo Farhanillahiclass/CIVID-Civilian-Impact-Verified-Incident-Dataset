@@ -36,6 +36,7 @@ Exit codes: `0` means the inventory completed with no integrity failures; `1` me
 - **Duplicate content groups:** different manifests referencing byte-identical files. These may be duplicate downloads; investigate lineage before counting them as distinct datasets.
 - **Status:** the source workflow status copied from the manifest. This inventory never changes it.
 - **Schema review flags:** field-name warnings that require manual review. A flagged field does not automatically prove that every row is person-level; a field with no warning does not prove that the dataset is safely aggregated. Review actual schema semantics, aggregation level and methodology before use.
+- **Schema summary counters:** `schema_flagged_count` counts manifests with one or more name warnings; `schema_no_name_flags_count` counts manifests with no detected name warnings. Neither counter is an approval metric.
 
 ## Safe review sequence
 
