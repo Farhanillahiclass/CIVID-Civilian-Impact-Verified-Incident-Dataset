@@ -8,6 +8,15 @@ python scripts/generate_source_coverage_dashboard.py
 
 The generated page is `output/source_coverage.html`. It summarizes discovery leads, research domains, platform labels and review statuses. It provides text search and domain/status filters.
 
+## Current catalogue snapshot
+
+- Total catalogue records: **153**.
+- UN SDG indicator-family discovery leads: **119**.
+- Other source records: **34**.
+- Raw third-party data files committed: **0**; acquisition snapshots remain local and Git-ignored.
+
+The 119 SDG records are indicator families from one official database, not 119 separate downloaded files or independent publishers. The dashboard's record count is not a count of acquired, validated or approved datasets.
+
 ## Reading the dashboard correctly
 
 - Every entry is a discovery lead, not a downloaded, verified or approved dataset.

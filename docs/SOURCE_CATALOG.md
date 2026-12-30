@@ -3,11 +3,17 @@
 **Status:** aggregate discovery leads only.  
 **Canonical source:** [global_dataset_registry.json](../data/reference/global_dataset_registry.json)
 
-The registry is the single source of truth for the public catalogue. It currently contains national country/year and country/indicator/period aggregate discovery leads. A registry entry does not mean a dataset has been downloaded, checked for factual accuracy, approved for redistribution or approved for publication.
+The registry is the single source of truth for the public catalogue. It currently contains 153 records: 119 UN SDG indicator-family leads plus 34 other source records after consolidation of three repeated portal aliases. These are catalogue records, not downloaded files or verified datasets.
 
-## Included source families
+## UN Sustainable Development Goal indicator families
 
-The registry includes public aggregate series from:
+CIVID indexes 119 indicator families from the official UN Global SDG Indicators Database. They cover national context such as health, food security, education, livelihoods, public services, displacement-related context, disaster resilience, environment and governance.
+
+The 119 entries all point to the same official database and are not 119 independent sources. The exact data series, reporting country, years, units, custodian agencies, methodology and reuse conditions must be checked individually. See the [complete indicator-family index](SDG_INDICATOR_CATALOG.md), the [official SDG database](https://unstats.un.org/sdgs/indicators/database/) and the [official metadata repository](https://unstats.un.org/sdgs/metadata/).
+
+## Other source families
+
+The remaining catalogue records cover public aggregate series from:
 - National health and population statistics.
 - Refugee and displacement population aggregates.
 - Country-level humanitarian needs and funding context.

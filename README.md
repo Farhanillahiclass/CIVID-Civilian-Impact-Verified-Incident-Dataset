@@ -43,7 +43,11 @@ final publication review
 
 The export gate accepts one approved local country/year snapshot at a time. It writes only an allowlisted aggregate schema to `exports/aggregate/`, never reads legacy phase tables, and refuses overwrites. Approval metadata is a workflow gate, not proof of source accuracy.
 
-See [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
+See [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
+
+## Public source catalogue
+
+The registry currently contains **153 catalogue records**, including **119 UN SDG indicator-family discovery leads** and 34 other source records after alias consolidation. These are not 153 downloaded datasets: the SDG entries are indicator families from one official database, and every entry remains subject to series-level metadata, licence, schema, coverage and overlap review. See the [source catalogue](docs/SOURCE_CATALOG.md), [SDG indicator-family index](docs/SDG_INDICATOR_CATALOG.md), and [interactive coverage dashboard](docs/SOURCE_COVERAGE_DASHBOARD.md).
 
 ## Repository layout
 
