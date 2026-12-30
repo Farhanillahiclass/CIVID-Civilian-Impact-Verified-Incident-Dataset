@@ -92,7 +92,7 @@ class DatasetRegistryContractTests(unittest.TestCase):
         self.assertTrue(all(isinstance(code, str) and code.strip() for code in codes))
         self.assertEqual(len(codes), len(set(codes)))
         for item in sdg_items:
-            self.assertRegex(item["series_code"], r"^\\d+\\.(?:\\d+|[a-z])\\.\\d+$")
+            self.assertRegex(item["series_code"], r"^\d+\.(?:\d+|[a-z])\.\d+$")
             self.assertEqual(item["unit"], "country_indicator_year")
             self.assertEqual(item["status"], "discovery_only_pending_series_metadata_and_terms_review")
 
