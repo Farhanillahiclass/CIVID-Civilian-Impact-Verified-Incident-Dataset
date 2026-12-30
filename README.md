@@ -32,6 +32,8 @@ local aggregate acquisition
         ↓
 manifest, checksum and schema audit
         ↓
+read-only local dataset inventory
+        ↓
 independent source and licence review
         ↓
 documented human publication approval
@@ -43,11 +45,11 @@ final publication review
 
 The export gate accepts one approved local country/year snapshot at a time. It writes only an allowlisted aggregate schema to `exports/aggregate/`, never reads legacy phase tables, and refuses overwrites. Approval metadata is a workflow gate, not proof of source accuracy.
 
-See [Registry readiness audit](docs/REGISTRY_READINESS_AUDIT.md), [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), [SDG API feasibility and licensing gate](docs/SDG_API_FEASIBILITY.md), [Operations and troubleshooting](docs/OPERATIONS_AND_TROUBLESHOOTING.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
+See [Registry readiness audit](docs/REGISTRY_READINESS_AUDIT.md), [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [Local dataset inventory](docs/LOCAL_DATASET_INVENTORY.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), [SDG API feasibility and licensing gate](docs/SDG_API_FEASIBILITY.md), [Operations and troubleshooting](docs/OPERATIONS_AND_TROUBLESHOOTING.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
 
 ## Public source catalogue
 
-The registry currently contains **153 catalogue records**, including **119 UN SDG indicator-family discovery leads** and 34 other source records after alias consolidation. These are not 153 downloaded datasets: the SDG entries are indicator families from one official database, and every entry remains subject to series-level metadata, licence, schema, coverage and overlap review. Browse all 153 records in the [domain-organized dataset catalogue index](docs/DATASET_CATALOG_INDEX.md). The [source catalogue](docs/SOURCE_CATALOG.md) explains the discovery policy, the [SDG indicator-family index](docs/SDG_INDICATOR_CATALOG.md) lists the 119 UN indicator-family leads, and the [interactive coverage dashboard](docs/SOURCE_COVERAGE_DASHBOARD.md) provides search, domain/platform/status/licence-note filters, sortable columns, pagination, licence-note filtering and spreadsheet-safer filtered CSV export. Regenerate the domain index with `python scripts/generate_dataset_catalog_index.py` after editing the registry.
+The registry currently contains **153 catalogue records**, including **119 UN SDG indicator-family discovery leads** and 34 other source records after alias consolidation. These are not 153 downloaded datasets: the SDG entries are indicator families from one official database, and every entry remains subject to series-level metadata, licence, schema, coverage and overlap review. Browse all 153 records in the [domain-organized dataset catalogue index](docs/DATASET_CATALOG_INDEX.md). The [source catalogue](docs/SOURCE_CATALOG.md) explains the discovery policy, the [SDG indicator-family index](docs/SDG_INDICATOR_CATALOG.md) lists the 119 UN indicator-family leads, and the [interactive coverage dashboard](docs/SOURCE_COVERAGE_DASHBOARD.md) provides search, domain/platform/status/licence-note filters, sortable columns, pagination and spreadsheet-safer filtered CSV export. Regenerate the domain index with `python scripts/generate_dataset_catalog_index.py` after editing the registry.
 
 ## Repository layout
 
@@ -74,16 +76,23 @@ python -m unittest discover -s tests -v
 python scripts/audit_registry_readiness.py --strict
 python -m compileall -q scripts tests
 bash -n setup.sh scripts/check_local_data_status.sh
-python -m pip install -r requirements-dev.txt  # provides Ruff in this environment
 python -m ruff check --select E4,E7,E9,F scripts tests
 python scripts/generate_source_coverage_dashboard.py
 python scripts/generate_dataset_catalog_index.py
-python -m http.server 8000 --directory output  # open localhost:8000/source_coverage.html
+python scripts/inventory_local_datasets.py
+python -m http.server 8000 --directory output
 ```
 
-If `ruff` is reported as `command not found`, install the development dependencies first with `python -m pip install -r requirements-dev.txt`, then run `python -m ruff check --select E4,E7,E9,F scripts tests`. Using `python -m ruff` ensures the linter is invoked from the active Python environment.
+Open `http://localhost:8000/source_coverage.html` to view the dashboard. If Ruff is missing, run `python -m pip install -r requirements-dev.txt` and then invoke it as `python -m ruff`. The setup script already installs the development requirements.
 
-The tests use synthetic fixtures. The intake-manifest audit only checks local file integrity and declared metadata; it does not approve datasets or establish factual accuracy. Optional source adapters require the additional packages in `requirements-data-intake.txt`. The setup script already installs `requirements-dev.txt`, which includes the core requirements and Ruff; there is no need to install the same file a second time.
+### Local dataset inventory
+
+```bash
+python scripts/inventory_local_datasets.py
+python scripts/inventory_local_datasets.py --json
+```
+
+The inventory is read-only. It counts local manifests, validates snapshot checksums and CSV structure, detects byte-identical files, and reports review status. It does not print data values, make network requests, change files, approve sources or publish data. A valid checksum does not establish source accuracy or licensing.
 
 ### Optional World Bank aggregate intake
 
@@ -93,7 +102,7 @@ python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP --execute  # ex
 python -m unittest tests.test_world_bank_intake -v
 ```
 
-Downloaded snapshots remain local and pending human review. See [World Bank intake](docs/WORLD_BANK_INTAKE.md).
+Downloaded snapshots remain local and pending human review. See [World Bank intake](docs/WORLD_BANK_INTAKE.md) and [Data intake guide](docs/DATA_INTAKE_GUIDE.md). The optional source adapters require `requirements-data-intake.txt`.
 
 ## Export safety
 

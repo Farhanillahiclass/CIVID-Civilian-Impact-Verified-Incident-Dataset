@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #86 (`488e35712a34dcf252913566797ee4af96161ea8`)
+**Current baseline:** `master` after PR #88 (`13ed160417234b36a332c7fb5662e57d46e5830f`)
 
 ## Current public scope
 
@@ -18,11 +18,12 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Registry contracts for required metadata, discovery-only status, indicator-family identifiers and alias/provenance consistency.
 - Machine-readable registry readiness audit (`scripts/audit_registry_readiness.py`) reports catalogue/domain/SDG counts, licence-review flags, adapter-status records, duplicate URL groups and structural errors without downloading or approving sources.
 - UN SDG API technical and licensing feasibility is documented in [SDG_API_FEASIBILITY.md](SDG_API_FEASIBILITY.md); the 119 SDG indicator-family leads remain discovery-only pending exact service/custodian terms and metadata review.
-- Local-only aggregate acquisition with source-specific manifests and checksums.
+- Local-only aggregate acquisition with source-specific manifests and checksums. All public aggregate acquisition commands now default to a network-free dry-run and require explicit `--execute` for downloads; bulk `--source all` is rejected (PR #88).
 - World Bank WDI aggregate intake with response and metadata validation.
 - ISO 3166 alpha-3 country/territory validation at World Bank acquisition and aggregate publication boundaries, including historic codes and explicit `XKX` compatibility support; region codes such as `HIC` and `WLD` are rejected.
 - Bounded HTTPS retries for transient failures, with permanent failures and malformed responses handled without unsafe retry loops.
 - Intake-manifest auditing for path containment, checksum, row count and CSV structure.
+- Read-only local dataset inventory that reports manifest counts, integrity state, review status and byte-identical file groups without exposing values or approving snapshots.
 - Non-destructive manifest column repair tooling, restricted to non-empty pending-review snapshots; approved or unknown-status manifests are refused.
 - Synthetic unit tests for registry, validation, intake, retry, dashboard and export-safety behaviour.
 - Fail-closed legacy export entry point.
@@ -131,3 +132,19 @@ A release is not ready until:
 - `setup.sh` installs `requirements-dev.txt`; this includes `requirements.txt` and Ruff. Run setup once rather than repeating the same pip install command.
 - PR workflow run #193 and master push workflow run #194 completed successfully.
 - The current public tree contains 67 files and 14 directories (81 recursive tree entries). The current registry remains 153 catalogue records across 67 domains; there are still zero committed third-party raw data files.
+
+
+## Explicit acquisition safeguards — PR #88
+
+- PR #88 merged as `13ed160417234b36a332c7fb5662e57d46e5830f`.
+- Public aggregate and World Bank intake commands are dry-run by default; network access and local snapshot writes require `--execute`.
+- Bulk source selection is rejected. The World Bank adapter requires one explicit supported indicator.
+- PR workflow run #52734360248 passed dependency consistency, unit tests, compilation, direct CLI checks, Ruff and generated-artifact reproducibility.
+
+## Read-only local dataset inventory — next candidate
+
+- Added `scripts/inventory_local_datasets.py` to enumerate local intake manifests, reuse the established integrity audit, report pending/invalid states and detect byte-identical file content by SHA-256.
+- Added seven synthetic tests for valid pending snapshots, duplicate content, checksum mismatch, path escape, missing roots, empty inventories and a file-change race during hashing.
+- Added `docs/LOCAL_DATASET_INVENTORY.md` and updated the main README with inventory commands.
+- The inventory never prints dataset values, makes network requests, edits snapshots, changes review status or approves publication.
+- Candidate branch: `feat/local-dataset-inventory`. Full CI validation and PR merge are still pending.
