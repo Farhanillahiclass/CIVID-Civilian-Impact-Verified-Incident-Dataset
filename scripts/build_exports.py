@@ -10,7 +10,6 @@ This command now fails closed and never reads source tables or writes exports.
 """
 from __future__ import annotations
 
-import sys
 
 
 def main() -> int:
