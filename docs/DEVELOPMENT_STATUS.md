@@ -55,17 +55,18 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #53 removed an initial set of legacy public artifacts.
 - PR #54 was followed by a live-tree audit that detected legacy paths reintroduced from an earlier branch.
 - PR #57 retired the obsolete detailed-data implementation and merged after its GitHub Actions test workflow succeeded.
-- The latest master commit still requires a fresh full-suite run after the catalogue expansion. No local test pass is claimed.
+- PR #58 added Python compilation and Ruff checks; its full unit-test, lint and dashboard reproducibility checks passed on the expanded registry.
+- The subsequent master workflow run also passed after PR #58 merged.
 
 ## Remaining milestones
 
-1. Expand and deduplicate source catalogue metadata while retaining accurate discovery-only labels.
-2. Add stronger registry contracts for indicator-family codes, aliases, and metadata quality.
-3. Review aggregate acquisition error handling, retries, manifests, and path safety.
-4. Review aggregate export atomicity, metadata validation and malformed-input handling.
-5. Reconcile registry, schemas, docs and dashboard claims.
-6. Complete setup, troubleshooting and maintainer documentation.
-7. Run the complete test suite and dashboard reproducibility checks on the final candidate commit.
+1. [DONE] Expand the source registry to 153 aggregate discovery entries, including 119 UN SDG series with unique indicator codes.
+2. [DONE] Enforce registry metadata, aggregate units, indicator-family codes and alias uniqueness through synthetic tests.
+3. [IN PROGRESS] Add bounded retries and structured logging to transient World Bank API failures.
+4. [DONE] Enforce atomic no-overwrite local acquisition and aggregate export publication.
+5. [DONE] Reconcile registry, schemas, documentation and the generated dashboard; CI verifies dashboard reproducibility.
+6. [DONE] Complete core setup instructions, optional intake dependencies and Python developer tooling.
+7. [IN PROGRESS] Run the complete unit, compile, Ruff and dashboard checks on the current retry/registry-quality candidate.
 
 ## Release criteria
 
