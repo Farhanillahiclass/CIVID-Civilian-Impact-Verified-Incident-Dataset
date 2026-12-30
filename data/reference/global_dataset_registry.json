@@ -264,6 +264,20 @@
       "url": "https://www.kaggle.com/datasets/programmerrdai/global-life-expectancy-at-birth",
       "status": "local_intake_script_added_pending_download",
       "intake_scope": "life_expectancy_indicator_only"
+    },
+    {
+      "id": "ocha_humanitarian_needs_funding_country_year",
+      "domain": "humanitarian_needs_and_funding",
+      "platform": "hdx_huggingface_mirror",
+      "publisher": "OCHA HQ",
+      "title": "Humanitarian Needs and Funding 2010-2024",
+      "coverage": "multi-country; 2010-2024; country coverage varies by year",
+      "unit": "country_year_appeal_aggregate",
+      "licence": "CC BY IGO declared by HDX/Hugging Face card; verify exact upstream record and attribution before acquisition",
+      "url": "https://huggingface.co/datasets/electricsheepasia/asia-aid-flows-global-humanitarian-overview-2024-figure",
+      "status": "discovery_only_pending_schema_and_upstream_record_review",
+      "public_geography": "country_level_only",
+      "notes": "Card describes country-level People in Need, funds required and funds received; community-repacked HDX/OCHA data. Do not treat mirror as independent evidence."
     }
   ],
   "intake_note": "Local-only acquisition script supports seven sources (five Hugging Face, two Kaggle). No third-party rows downloaded or committed by GitHub automation. Local retrieval, checksums, licence review and human approval remain required."
