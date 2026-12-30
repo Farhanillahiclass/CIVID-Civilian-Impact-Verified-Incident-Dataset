@@ -1,34 +1,29 @@
-# CIVID — Data License & Terms
+# CIVID data licence and reuse terms
 
-This file governs the **data** in `data/` and `exports/`. The code, scripts, notebooks,
-schema, and repo structure are covered separately by `LICENSE` (MIT).
+This document describes the handling of third-party national aggregate data used by CIVID. Repository code is covered separately by [LICENSE](LICENSE).
 
-## Ownership of underlying facts
+## Third-party ownership and terms
 
-CIVID does **not** claim ownership of the underlying conflict-impact facts. Each record is
-sourced from public humanitarian reporting — including UN OCHA, UNRWA, OHCHR, UNHCR, WHO,
-ICRC, ACLED, and others as cited per-row in each phase's `sources.csv`. Those facts remain the
-intellectual property of, and governed by the terms of, their original publishers.
+CIVID does not claim ownership of underlying facts or third-party datasets. Each source remains subject to its publisher's licence, attribution requirements, access terms and redistribution restrictions. A public URL or catalogue listing does not grant permission to redistribute a dataset.
 
-## What CIVID adds
+## What CIVID contributes
 
-CIVID contributes the **organization, structuring, normalization, citation linkage,
-verification/confidence labeling, and quality metadata**. This compiled structure and its
-metadata are shared for research, analytics, and machine-learning use.
+CIVID contributes source discovery metadata, aggregate intake validation, provenance manifests, schema checks, documented review controls and reproducible aggregate export tooling. These controls do not certify source accuracy.
 
-## Your responsibilities when reusing the data
+## Reuse responsibilities
 
-1. **Preserve citations.** Keep the `source_id` → `sources.csv` links so facts remain traceable.
-2. **Respect each publisher's terms.** Before redistributing underlying figures, check the
-   original source's license/terms (linked per row).
-3. **Filter by verification.** Do not present `unverified`, `estimated`, or `low`-confidence
-   rows as established fact. Honor `verification_status` and `confidence_level`.
-4. **No misleading claims.** Do not aggregate CIVID rows into totals that imply a precision or
-   completeness the sources do not support (watch `derived_is_aggregate`).
-5. **Privacy & safety.** Follow the rules in `docs/usage_disclaimer.md`: no victim imagery, no
-   doxxing, cautious handling of minors and sensitive casualties.
+1. Consult the original publisher and current dataset-specific terms.
+2. Preserve required attribution and source lineage.
+3. Confirm that redistribution is permitted before publishing any derived file.
+4. Preserve definitions, units, reporting periods, revisions and estimation flags.
+5. Do not combine overlapping estimates or convert missing values to zero.
+6. Do not redistribute raw third-party snapshots unless the source licence explicitly permits it.
+7. Do not infer that a dataset is verified merely because it appears in the CIVID registry or passes a checksum/schema audit.
+
+## Public scope
+
+CIVID's public workflow is limited to national country/year and country/indicator/period aggregate series. Event/person/victim-level records, social-media material, precise locations, routes, site-level operational data and personal imagery are outside the public scope.
 
 ## No warranty
 
-The data is provided "as is", without warranty. Verify against the cited primary source before
-any publication or policy use. See `docs/usage_disclaimer.md` for the full disclaimer.
+The project is provided for research and educational purposes. CIVID makes no warranty regarding accuracy, completeness, comparability, availability, source licensing or fitness for a particular purpose. Users are responsible for checking original sources and applicable terms.
