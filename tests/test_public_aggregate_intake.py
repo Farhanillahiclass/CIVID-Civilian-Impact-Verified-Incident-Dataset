@@ -40,6 +40,18 @@ class AggregateSchemaTests(unittest.TestCase):
         )
         self.assertIn("country_iso3", columns)
 
+    def test_rejects_event_level_identifiers(self):
+        for column in ("event_id", "incident_id", "record_id", "case_id"):
+            with self.subTest(column=column):
+                with self.assertRaisesRegex(ValueError, "event-level"):
+                    validate_aggregate_columns(["year", "country_iso3", column])
+
+    def test_rejects_event_level_dates(self):
+        for column in ("event_date", "incident_date", "event_timestamp"):
+            with self.subTest(column=column):
+                with self.assertRaisesRegex(ValueError, "event-level"):
+                    validate_aggregate_columns(["year", "country_iso3", column])
+
     def test_rejects_precise_coordinates(self):
         with self.assertRaises(ValueError):
             validate_aggregate_columns(

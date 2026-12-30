@@ -56,7 +56,7 @@ It reports the local branch and worktree, lists downloaded files, reads intake m
 
 - Files are written under `data/external/`, which is Git-ignored.
 - Each output receives a JSON manifest with source ID, source URL, retrieval time, row/column metadata and SHA-256.
-- The schema gate requires annual and country/economy keys, and rejects columns suggesting personal identifiers, contact details or precise coordinates.
+- The schema gate requires annual and country/economy keys, and rejects personal/contact fields, precise coordinates, and event-level identifiers or dates.
 - The script does not transform canonical CIVID event/source CSV files.
 - No third-party data files are uploaded to GitHub by the script.
 
