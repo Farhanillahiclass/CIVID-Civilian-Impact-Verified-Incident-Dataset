@@ -74,3 +74,12 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - The count is intentionally described as catalogue records, not downloaded datasets. The 119 SDG indicator families all point to one official database and require series-level review.
 - The previously reported local dashboard output of 58 entries is inconsistent with the current GitHub registry. The current committed dashboard is generated from the 153-record registry; an older local checkout can display a stale count until synchronized.
 - `scripts/bulk_promote.py` is not present in the current GitHub `master` tree. The reported local indentation error therefore refers to a local-only or stale file and cannot be reproduced or safely patched from the public branch. CIVID intentionally does not bulk-promote discovery leads to approved status; that would bypass source-specific human review.
+
+
+## Post-PR-70 and catalogue-index automation
+
+- Current master baseline before this index-generator change: `f68efa3f9b45e7529b5c2e37ca133214e2b5c303`.
+- PR #69 added bounded response reads before buffering: 512 MiB for selected public-source downloads and 16 MiB for World Bank API responses, with synthetic oversize-response tests.
+- PR #67's domain index is now backed by `scripts/generate_dataset_catalog_index.py`; CI regenerates the index and dashboard and checks for drift.
+- The index groups all 153 registry records across 67 research domains. Its 119 UN SDG entries remain indicator-family discovery leads, not separate acquired files or independent publishers.
+- ISO 3166 alpha-3 validation is enforced at World Bank acquisition and aggregate publication boundaries; region codes are rejected and `XKX` is explicitly supported for compatibility.
