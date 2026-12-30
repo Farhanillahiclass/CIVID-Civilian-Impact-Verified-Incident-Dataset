@@ -34,7 +34,7 @@ The public product is restricted to national country/year or country/indicator/p
 
 The fail-closed legacy export entry point and the approved aggregate export gate must remain in place. Do not restore retired detailed-data tooling. Do not infer missing values as zero, combine overlapping estimates without a documented method, or treat checksums and schema validation as factual verification.
 
-## Outstanding work
+## Outstanding work at the initial audit baseline
 
 1. Expand the source registry beyond 100 carefully described candidate records, while marking discovery-only entries honestly.
 2. Deduplicate same-product records and record common upstream provenance so mirrors are not counted as independent corroboration.
@@ -47,3 +47,13 @@ The fail-closed legacy export entry point and the approved aggregate export gate
 ## Interpretation
 
 A catalogue record is not a downloaded dataset. A downloaded file is not automatically a verified source. A verified source is not automatically approved for publication. CIVID must report these states separately.
+
+
+## Follow-up after the initial audit
+
+- The registry was expanded to 153 catalogue records, including 119 UN SDG indicator-family discovery leads.
+- Three repeated publisher portal records were consolidated into canonical records with alias IDs preserved.
+- The source-coverage dashboard and catalogue documentation were regenerated.
+- PR #59 merged the catalogue expansion after the complete workflow passed.
+- PR #60 added bounded HTTPS retry behavior to the direct public-source and World Bank download paths; its CI run passed 92 unit tests, Python compilation, Ruff checks and dashboard reproducibility.
+- The SDG registry field is explicitly named `sdg_indicator_code`; it identifies an indicator family, not a specific series code.
