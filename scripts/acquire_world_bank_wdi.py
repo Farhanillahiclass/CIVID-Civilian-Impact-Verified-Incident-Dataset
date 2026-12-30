@@ -31,11 +31,12 @@ INDICATORS = {
     "SH.DYN.MORT": ("under_five_mortality", "deaths_per_1000_live_births", "Mortality rate, under-5"),
     "SM.POP.FDIP": ("forcibly_displaced_people", "persons", "Forcibly displaced people"),
 }
-LOGGER = logging.getLogger(__name__)
+LOGGER = logging.getLogger("civid.world_bank")
+MAX_FETCH_ATTEMPTS = 3
 RETRYABLE_HTTP_STATUSES = {408, 425, 429, 500, 502, 503, 504}
 
 
-def fetch_url_bytes(url: str, *, timeout: int = 60, attempts: int = 3) -> bytes:
+def fetch_url_bytes(url: str, *, timeout: int = 60, attempts: int = MAX_FETCH_ATTEMPTS) -> bytes:
     """Fetch an HTTPS API response with bounded retries for transient failures."""
     if not isinstance(url, str) or not url.startswith("https://"):
         raise ValueError("World Bank API requests require an absolute HTTPS URL.")
@@ -242,6 +243,7 @@ def write_snapshot(indicator: str, rows: list[dict], start_year: int, end_year: 
     return path
 
 def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-year", type=int, default=1900)
     parser.add_argument("--end-year", type=int, default=2026)
@@ -255,11 +257,11 @@ def main() -> int:
         try:
             rows = fetch_indicator(indicator, args.start_year, args.end_year)
             path = write_snapshot(indicator, rows, args.start_year, args.end_year)
-            print(f"Saved {indicator}: {len(rows):,} country-year rows -> {path}")
+            LOGGER.info("Saved %s: %s country-year rows -> %s", indicator, len(rows), path)
         except Exception as exc:
             failures.append((indicator, str(exc)))
-            print(f"FAILED {indicator}: {exc}")
-    print("All snapshots remain pending human review; no files are committed.")
+            LOGGER.exception("World Bank intake failed for %s: %s", indicator, exc)
+    LOGGER.info("All snapshots remain pending human review; no files are committed.")
     return 1 if failures else 0
 
 

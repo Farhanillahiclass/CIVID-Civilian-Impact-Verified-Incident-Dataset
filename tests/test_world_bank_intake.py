@@ -41,6 +41,50 @@ class WorldBankIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "HTTPS"):
             intake.fetch_url_bytes("http://api.worldbank.org/test")
 
+
+    def test_retries_transient_http_503(self):
+        payload = [{"pages": 1}, []]
+        error = HTTPError("https://api.worldbank.org/test", 503, "unavailable", {}, None)
+        with patch.object(intake, "urlopen", side_effect=[error, self.response(payload)]) as request:
+            with patch.object(intake.time, "sleep") as sleep:
+                result = intake.fetch_page("https://api.worldbank.org/test")
+        self.assertEqual(result, payload)
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(0.5)
+
+    def test_permanent_http_400_fails_without_retry(self):
+        error = HTTPError("https://api.worldbank.org/test", 400, "bad request", {}, None)
+        with patch.object(intake, "urlopen", side_effect=error) as request:
+            with patch.object(intake.time, "sleep") as sleep:
+                with self.assertRaises(HTTPError):
+                    intake.fetch_page("https://api.worldbank.org/test")
+        self.assertEqual(request.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_retry_exhaustion_stops_after_configured_attempts(self):
+        with patch.object(intake, "urlopen", side_effect=URLError("offline")) as request:
+            with patch.object(intake.time, "sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "failed after 3 attempts"):
+                    intake.fetch_url_bytes("https://api.worldbank.org/test")
+        self.assertEqual(request.call_count, intake.MAX_FETCH_ATTEMPTS)
+        self.assertEqual(sleep.call_count, intake.MAX_FETCH_ATTEMPTS - 1)
+
+    def test_malformed_json_is_not_retried(self):
+        class InvalidJsonResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return b"not-json"
+
+        with patch.object(intake, "urlopen", return_value=InvalidJsonResponse()) as request:
+            with patch.object(intake.time, "sleep") as sleep:
+                with self.assertRaises(json.JSONDecodeError):
+                    intake.fetch_page("https://api.worldbank.org/test")
+        self.assertEqual(request.call_count, 1)
+        sleep.assert_not_called()
+
     def test_filters_world_bank_regional_aggregates(self):
         payload = [
             {"pages": 1},
