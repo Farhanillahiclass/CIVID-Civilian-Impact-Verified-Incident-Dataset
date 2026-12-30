@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #70 merge (`f68efa3f9b45e7529b5c2e37ca133214e2b5c303`)
+**Current baseline:** `master` after PR #72 merge (`e74ee2832a6e558d4d4abe56e0bb75eb1467cfa8`)
 
 ## Current public scope
 
@@ -79,8 +79,8 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 2. [DONE] Reconcile the README, source catalogue, SDG index, domain-organized index and dashboard to the 153-record registry across 67 domains. Older local checkouts may still show the previous 58-entry output until synchronized.
 3. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for malformed and boundary inputs.
 4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks passed in CI.
-5. [IN PROGRESS] Verify the new deterministic index generator and add any final regression tests; 106 tests passed in PR #67 workflow run #137.
-6. [IN PROGRESS] Run the complete suite and confirm the master workflow on the final catalogue-index candidate.
+5. [DONE for currently identified gaps] Registry, retry, ISO country-code, direct CLI and exact index-reproducibility tests are in place; 110 tests passed in both PR #72 run #146 and master push run #147.
+6. [DONE for current master] Full CI passed on master commit `e74ee283` (run #147), including tests, compilation, direct CLI smoke checks, Ruff and both generated-artifact drift checks.
 7. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
 
 ## Release criteria
