@@ -112,7 +112,8 @@
       "unit": "country_indicator_year",
       "licence": "card declares CC BY 4.0; derivative of WHO",
       "url": "https://huggingface.co/datasets/junaid008/pak_health_indicators",
-      "status": "validation_lead_only"
+      "status": "local_intake_script_added_pending_download",
+      "intake_scope": "national_country_year_aggregates"
     },
     {
       "id": "emdat",
@@ -184,7 +185,8 @@
       "unit": "country_year_and_country_pair_series",
       "licence": "Kaggle card declares CC BY-SA 4.0; confirm current UNHCR terms",
       "url": "https://www.kaggle.com/unitednations/refugee-data",
-      "status": "aggregate_context_candidate"
+      "status": "local_intake_script_added_pending_download",
+      "intake_scope": "annual_country_aggregates_only"
     },
     {
       "id": "unhcr_refugee_stats_hf",
@@ -196,7 +198,8 @@
       "unit": "origin_asylum_country_year",
       "licence": "card declares CC BY 4.0 subject to UNHCR terms",
       "url": "https://huggingface.co/datasets/yuiseki/unhcr-refugee-stats",
-      "status": "validation_lead_only"
+      "status": "local_intake_script_added_pending_download",
+      "intake_scope": "population_country_pair_year_subset"
     },
     {
       "id": "idmc_pak_disaster_displacement_hf",
@@ -210,5 +213,6 @@
       "url": "https://huggingface.co/datasets/junaid008/pak_disaster_displacement",
       "status": "validation_lead_only"
     }
-  ]
+  ],
+  "intake_note": "Local-only acquisition script added; no third-party rows downloaded or committed. Each source still requires local retrieval, checksum review, current licence verification and human approval."
 }
