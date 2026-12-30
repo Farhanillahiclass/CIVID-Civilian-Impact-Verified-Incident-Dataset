@@ -57,7 +57,7 @@ class LocalDatasetInventoryTests(unittest.TestCase):
             root = Path(directory)
             manifest = self.write_snapshot(
                 root, "source-a",
-                b"country_iso3,year,person_id\\nPAK,2020,synthetic-id\\n",
+                b"country_iso3,year,person_id\nPAK,2020,synthetic-id\n",
                 source_id="source-a",
                 columns=["country_iso3", "year", "value"],
             )
