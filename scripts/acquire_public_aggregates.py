@@ -120,6 +120,10 @@ FORBIDDEN_COLUMN_PARTS = (
 FORBIDDEN_EVENT_LEVEL_COLUMNS = {
     "event_id", "incident_id", "record_id", "case_id",
     "event_date", "incident_date", "event_timestamp", "incident_timestamp",
+    "event_name", "event_type", "event_description",
+    "incident_type", "incident_description",
+    "attack_id", "battle_id",
+    "event_year", "event_month", "event_day",
 }
 
 
