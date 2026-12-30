@@ -6,7 +6,7 @@ The dashboard is generated from the canonical aggregate-only registry:
 python scripts/generate_source_coverage_dashboard.py
 ```
 
-The generated page is `output/source_coverage.html`. It summarizes discovery leads, research domains, platform labels and review statuses. It provides text search and domain/status filters.
+The generated page is `output/source_coverage.html`. It summarizes discovery leads, research domains, platform labels and review statuses. It provides text search, domain/status filters, sortable source columns, configurable pagination, and CSV export of the currently filtered results. The export includes catalogue metadata only; it does not download third-party datasets or change their review status.
 
 ## Current catalogue snapshot
 
@@ -26,3 +26,14 @@ The 119 SDG records are indicator families from one official database, not 119 s
 - Dashboard counts are catalogue metadata only and must not be reported as downloaded-data counts.
 
 Every source still requires its own licence, schema, definitions, geographic/time coverage, provenance, estimation flags and overlap review.
+
+## Interactive controls
+
+- Search across source metadata.
+- Filter by research domain and workflow status.
+- Sort the first six columns by selecting a column heading; keyboard Enter/Space is supported.
+- Show 10, 25, 50 or 100 rows per page.
+- Export all currently filtered catalogue rows as a UTF-8 CSV file.
+- Reset filters to restore the full catalogue.
+
+The CSV is a convenience export of registry metadata, not a dataset acquisition or publication approval.
