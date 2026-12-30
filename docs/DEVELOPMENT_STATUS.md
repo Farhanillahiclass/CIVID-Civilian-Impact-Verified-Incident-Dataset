@@ -19,6 +19,10 @@ The current branch cleanup removes legacy phase tables, staging records, old det
 - Synthetic unit tests for validation, intake, registry contracts and export safety.
 - Fail-closed legacy export entry point.
 - Separate aggregate-only export gate requiring an explicit approved status and human-review metadata.
+- Public source registry restricted to national country/year and country/indicator/period aggregate discovery leads.
+- Aggregate row, local intake manifest and approved publication manifest JSON Schemas.
+- No-overwrite local acquisition writers for both the general adapter and World Bank adapter.
+- Dashboard regression test that compares the committed HTML with the registry renderer.
 
 ## Aggregate publication contract
 
@@ -55,7 +59,7 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 
 1. Restore the aggregate-only public repository boundary and update top-level documentation.
 2. Harden aggregate export atomicity, metadata validation and malformed-input handling.
-3. Audit every remaining script and schema for compatibility with the public aggregate scope.
+3. Retire legacy detailed-data scripts, schemas, configuration files and documentation that no longer belong to the aggregate product.
 4. Align the source registry, intake documentation and dashboard claims.
 5. Add automated safety, schema and reproducibility checks to CI without changing repository permissions or secrets.
 6. Complete setup, troubleshooting, release and maintainer documentation.

@@ -1,42 +1,28 @@
-# CIVID — Usage Disclaimer & Safety Notes
+# CIVID usage disclaimer and safety notes
 
-## Nature of this dataset
+## Nature of this project
 
-CIVID is a **research and educational** dataset. It is not a legal record, not an official
-casualty count, and not a substitute for the primary humanitarian reports it cites. Always
-consult the original source (linked per row in the relevant `sources.csv`) before using any
-figure in publication, policy, or legal work.
+CIVID is research software for responsible discovery, validation and review of national aggregate indicators. It is not an official humanitarian register, a definitive civilian-impact count, a live incident tracker or a substitute for original publisher reporting.
 
-## Verification is per-row, not blanket
+The public repository does not provide event-level, person-level, victim-level, social-media, precise-location or operational records. Catalogue entries are discovery leads only; they do not mean that data has been downloaded, verified or approved.
 
-Each row carries `verification_status` and `confidence_level`. Do not treat all rows as equally
-authoritative. Filter by these fields for your use case. `unverified`/`low` rows exist for
-review workflow and must not be presented as established fact.
+## Source and uncertainty
 
-## Attribution & neutrality
+- Consult the original publisher and its methodology before citing a value.
+- Preserve the source's definitions, units, geographic coverage, reporting period and estimation status.
+- Blank values are unknown or unavailable, not zero.
+- Do not add overlapping estimates or treat mirrors as independent sources.
+- A checksum and schema audit establish file integrity, not factual accuracy.
+- Human approval metadata is a workflow control, not independent verification.
 
-- Figures attributed to a third party (e.g. OCHA citing a Ministry of Health) are recorded
-  with that reporting chain in `notes`. CIVID does not independently re-verify them.
-- Conflict actors are recorded factually as named by cited sources. CIVID makes **no** legal,
-  culpability, or intent determination about any party.
+## Neutrality and interpretation
 
-## Privacy & media safety
+CIVID does not make legal, culpability or intent determinations about any party. Do not infer religious or ethnic classifications from the identity of affected populations or parties. Do not combine different indicators into a single impact score without a documented, independently reviewed methodology.
 
-- No victim or casualty imagery is collected or displayed.
-- No identifiable images of minors are included unless already public, relevant, and
-  ethically safe for research; the `media` table enforces an `ethics_review_status` gate and a
-  `contains_identifiable_person` flag.
-- No doxxing, private images, or unsafe personal data. Person rows are anonymized unless a
-  source has already publicly and appropriately named the individual.
+## Privacy and publication
 
-## Licensing (see LICENSE and DATA_LICENSE.md)
+Do not add personal records, victim imagery, social-media posts, precise incident locations, routes, site-level operational details or graphic material. Third-party raw snapshots remain local and Git-ignored. Public outputs must be aggregate-only and undergo final human publication review.
 
-- **Code / structure / scripts / schema:** MIT License.
-- **Underlying facts:** belong to and remain governed by each original publisher (OCHA, UNRWA,
-  OHCHR, ICRC, ACLED, etc.). CIVID re-organizes and cites them; it claims no ownership of the
-  underlying humanitarian data. Redistribution should respect each publisher's terms.
+## Licensing and no warranty
 
-## No warranty
-
-The dataset is provided "as is", without warranty of any kind. The maintainers are not liable
-for downstream use. Errors should be corrected against the cited primary source.
+Repository code is covered by [LICENSE](../LICENSE). Third-party data remains subject to each publisher's licence and terms; see [DATA_LICENSE.md](../DATA_LICENSE.md). CIVID is provided for research and educational use without a warranty of accuracy, completeness or fitness for a particular purpose.

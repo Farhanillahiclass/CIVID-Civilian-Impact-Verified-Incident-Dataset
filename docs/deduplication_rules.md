@@ -1,36 +1,33 @@
-# CIVID — Deduplication Rules
+# CIVID aggregate deduplication rules
 
-Deduplication protects against the same real-world event or person being counted twice,
-especially when multiple sources report it or a staged row is promoted more than once.
+Deduplication applies to national aggregate observations, not incident or person records.
 
-## Identity keys
+## Observation identity
 
-| Table | Primary key | Natural key (for dedup) |
-|---|---|---|
-| events | `event_id` | `country` + `event_date` + normalized `location` + core figures |
-| persons | `record_id` | `event_id` + `victim_name`/`victim_role` + `victim_age` |
-| sources | `source_id` | normalized `source_url` |
-| entities | `entity_id` | normalized `entity_name` + `phase` |
-| media | `media_id` | normalized `image_url` |
+The canonical observation key is:
 
-## Rules
+```text
+country_iso3 + year + indicator_code
+```
 
-1. **Hard duplicate (drop / merge):** identical natural key AND same reporting source.
-   Keep one row; move the other's unique citation into `notes` if it adds provenance.
-2. **Cross-source corroboration (keep, link):** same event reported by different sources is
-   NOT a duplicate. Keep one event row and record all supporting `source_id`s (add extra
-   citations to `notes`); this raises confidence, it does not create a second event.
-3. **Aggregate vs incident:** a cumulative/aggregate figure (e.g. "1,109 killed since 2023")
-   and a single incident inside that window are different rows. Never merge an aggregate into
-   an incident or vice versa. Aggregates are flagged `derived_is_aggregate` in exports.
-4. **Promotion guard:** before promoting a staged row, check its `source_url` and natural key
-   against existing rows to avoid re-adding an already-present event.
-5. **ID collisions:** `event_id`/`source_id`/`record_id` must be globally unique across the
-   dataset. If a draft reuses an existing ID, renumber the draft and log the original ID in
-   `notes` (see EVT-028..035 in Phase 1 for a worked example).
+A source snapshot must contain at most one row for each key. The aggregate export gate rejects duplicate keys within a single source.
 
-## Detection
+## Cross-source overlap
 
-`python scripts/validate_dataset.py` reports duplicate `event_id`, `record_id`, `source_id`,
-`entity_id`, and `media_id` values, plus duplicate normalized `source_url`s, so hard
-duplicates surface automatically before commit.
+Different publishers may report the same or overlapping indicator. Do not:
+- Add values from different sources to create a larger total.
+- Treat republished or mirrored data as independent corroboration.
+- Merge series with different definitions, units, geographic scope or reporting periods.
+- Replace a missing value with another publisher's estimate without documenting the method.
+
+Keep each source in its own snapshot and export. Record upstream lineage, revisions and overlap decisions in its manifest. If two series appear comparable, document the comparison and its limitations separately; do not silently merge them.
+
+## Duplicate handling
+
+1. Confirm the same country/territory definition, reporting period and indicator.
+2. Compare the publisher's definition, unit, estimation status and source version.
+3. Check whether one file is a mirror or derivative of the other.
+4. Preserve the original source snapshots and provenance.
+5. Reject duplicate keys within a source; resolve cross-source overlap through documented human review.
+
+A matching key does not prove two values are equivalent.
