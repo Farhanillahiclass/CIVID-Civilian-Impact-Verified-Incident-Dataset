@@ -6,6 +6,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+LICENCE_REVIEW_MARKERS = ("review", "verify", "check", "terms", "unknown", "unspecified")
+
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "reference" / "global_dataset_registry.json"
 OUTPUT = ROOT / "output" / "source_coverage.html"
@@ -44,10 +46,15 @@ def summarize_registry(registry: dict) -> dict:
         for x in datasets
     )
     official = sum("official" in str(x.get("platform", "")).lower() for x in datasets)
+    licence_review_flagged = sum(
+        any(marker in str(x.get("licence", "Not specified")).lower() for marker in LICENCE_REVIEW_MARKERS)
+        for x in datasets
+    )
     return {"total": len(datasets), "domains": dict(sorted(domains.items())),
             "statuses": dict(sorted(statuses.items())),
             "aggregate_unit_candidates": aggregate_units,
-            "official_platform_entries": official}
+            "official_platform_entries": official,
+            "licence_review_flagged": licence_review_flagged}
 
 def render_dashboard(registry: dict) -> str:
     datasets = registry["datasets"]
@@ -60,21 +67,26 @@ def render_dashboard(registry: dict) -> str:
         domain_raw = str(item.get("domain", "unspecified"))
         status_raw = str(item.get("status", "unspecified"))
         platform_raw = str(item.get("platform", "unspecified"))
+        licence_raw = str(item.get("licence", "Not specified"))
+        licence_review = ("review" if any(
+            marker in licence_raw.lower() for marker in LICENCE_REVIEW_MARKERS
+        ) else "no-marker")
         title = html.escape(title_raw)
         publisher = html.escape(publisher_raw)
         domain = html.escape(domain_raw.replace("_", " "))
         status = html.escape(status_raw.replace("_", " "))
         platform = html.escape(platform_raw.replace("_", " "))
+        licence = html.escape(licence_raw)
         coverage = html.escape(str(item.get("coverage", "Not specified")))
         unit = html.escape(str(item.get("unit", "Not specified")))
         url_raw = str(item.get("url", ""))
         link = (f'<a href="{html.escape(url_raw, quote=True)}" rel="noopener noreferrer" target="_blank">Publisher source</a>'
                 if url_raw.startswith(("https://", "http://")) else "No public URL")
         rows.append(
-            f'<tr data-domain="{html.escape(domain_raw, quote=True)}" data-status="{html.escape(status_raw, quote=True)}">'
+            f'<tr data-domain="{html.escape(domain_raw, quote=True)}" data-status="{html.escape(status_raw, quote=True)}" data-licence-review="{licence_review}">'
             f'<td><strong>{title}</strong><small>{publisher}</small></td><td>{domain}</td>'
             f'<td>{platform}</td><td>{coverage}</td><td>{unit}</td>'
-            f'<td><span class="status">{status}</span></td><td>{link}</td></tr>')
+            f'<td><span class="status">{status}</span></td><td><span class="licence-note">{licence}</span></td><td>{link}</td></tr>')
     domain_options = "".join(
         f'<option value="{html.escape(k, quote=True)}">{html.escape(k.replace("_", " "))} ({v})</option>'
         for k, v in summary["domains"].items())
@@ -107,7 +119,7 @@ button{{cursor:pointer;background:#243b53}}button:hover{{border-color:var(--acce
 .table-wrap{{overflow:auto}}table{{width:100%;border-collapse:collapse;min-width:1080px}}
 th,td{{padding:11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}}
 th{{color:var(--muted);font-size:12px;text-transform:uppercase}}small{{display:block;color:var(--muted)}}
-a{{color:var(--accent)}}.status{{font-size:12px;color:var(--warn)}}.result{{color:var(--muted);margin:8px 0}}.table-actions{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}}.table-actions label{{min-width:130px}}.table-actions select{{width:auto;min-width:110px}}.table-actions button{{width:auto;min-width:150px}}.pagination{{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px}}.pagination button{{width:auto;min-width:100px}}.pagination button:disabled{{opacity:.45;cursor:not-allowed}}th[data-sort]{{cursor:pointer;user-select:none}}th[data-sort]:focus{{outline:2px solid var(--accent);outline-offset:2px}}
+a{{color:var(--accent)}}.status{{font-size:12px;color:var(--warn)}}.result{{color:var(--muted);margin:8px 0}}.licence-note{{display:block;max-width:360px;color:var(--muted);font-size:12px}}.table-actions{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}}.table-actions label{{min-width:130px}}.table-actions select{{width:auto;min-width:110px}}.table-actions button{{width:auto;min-width:150px}}.pagination{{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px}}.pagination button{{width:auto;min-width:100px}}.pagination button:disabled{{opacity:.45;cursor:not-allowed}}th[data-sort]{{cursor:pointer;user-select:none}}th[data-sort]:focus{{outline:2px solid var(--accent);outline-offset:2px}}
 footer{{padding:24px;color:var(--muted);text-align:center}}
 @media(max-width:900px){{.grid{{grid-template-columns:1fr}}.controls{{grid-template-columns:1fr 1fr}}header,main{{padding:16px}}}}
 @media(max-width:520px){{.controls{{grid-template-columns:1fr}}}}
@@ -119,7 +131,7 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 <div class="card"><b>Catalogue entries</b><span>{summary["total"]}</span><small>Metadata records only</small></div>
 <div class="card"><b>Research domains</b><span>{len(summary["domains"])}</span><small>Distinct registry domains</small></div>
 <div class="card"><b>Official-platform entries</b><span>{summary["official_platform_entries"]}</span><small>Platform label only; not verified</small></div>
-<div class="card"><b>Country-aggregate unit candidates</b><span>{summary["aggregate_unit_candidates"]}</span><small>Unit-name heuristic; not approval</small></div></section>
+<div class="card"><b>Country-aggregate unit candidates</b><span>{summary["aggregate_unit_candidates"]}</span><small>Unit-name heuristic; not approval</small></div>\n<div class="card"><b>Licence notes flagged</b><span>{summary["licence_review_flagged"]}</span><small>Text heuristic; all sources need review</small></div></section>
 <div class="grid"><aside class="panel"><h2>Domain coverage</h2><ul>{domain_items}</ul>
 <h2>Review status</h2><ul>{status_items}</ul>
 <h2>Data governance</h2><p>Country-level and other approved aggregate context only. Missing is not zero. Do not add overlapping measures without documented reconciliation. Third-party snapshots remain local and Git-ignored.</p></aside>
@@ -129,11 +141,11 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 <div><label for="status">Review status</label><select id="status"><option value="">All statuses</option>{status_options}</select></div>
 <div><label>&nbsp;</label><button id="reset" type="button">Reset filters</button></div></div>
 <p id="result" class="result" aria-live="polite"></p><div class="table-actions"><label for="page-size">Rows per page<select id="page-size"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></label><button id="export-csv" type="button">Export filtered CSV</button></div><div class="table-wrap"><table><thead><tr>
-<th data-sort tabindex="0">Source / publisher</th><th data-sort tabindex="0">Domain</th><th data-sort tabindex="0">Platform</th><th data-sort tabindex="0">Coverage</th><th data-sort tabindex="0">Unit</th><th data-sort tabindex="0">Status</th><th>Link</th>
+<th data-sort tabindex="0">Source / publisher</th><th data-sort tabindex="0">Domain</th><th data-sort tabindex="0">Platform</th><th data-sort tabindex="0">Coverage</th><th data-sort tabindex="0">Unit</th><th data-sort tabindex="0">Status</th><th data-sort tabindex="0">Licence note</th><th>Link</th>
 </tr></thead><tbody id="rows">{''.join(rows)}</tbody></table></div><nav class="pagination" aria-label="Source results pages"><button id="previous-page" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav></section></div></main>
 <footer>Generated from data/reference/global_dataset_registry.json · Catalogue metadata only · Human review required</footer>
 <script>
-const search=document.getElementById('search'),domain=document.getElementById('domain'),status=document.getElementById('status'),result=document.getElementById('result');
+const search=document.getElementById('search'),domain=document.getElementById('domain'),status=document.getElementById('status'),licenceReview=document.getElementById('licence-review'),result=document.getElementById('result');
 const body=document.getElementById('rows'),rows=[...body.querySelectorAll('tr')];
 const pageSize=document.getElementById('page-size'),pageLabel=document.getElementById('page-label');
 const previous=document.getElementById('previous-page'),next=document.getElementById('next-page');
@@ -142,7 +154,7 @@ function applyFilters(){{
  const q=search.value.trim().toLowerCase();
  filteredRows=rows.filter(row=>row.innerText.toLowerCase().includes(q)
   &&(!domain.value||row.dataset.domain===domain.value)
-  &&(!status.value||row.dataset.status===status.value));
+  &&(!status.value||row.dataset.status===status.value)\n  &&(!licenceReview.value||row.dataset.licenceReview===licenceReview.value));
  page=0;renderPage();
 }}
 function renderPage(){{
@@ -167,14 +179,14 @@ document.querySelectorAll('thead th[data-sort]').forEach((header,index)=>{{
  header.addEventListener('click',()=>sortBy(index));
  header.addEventListener('keydown',event=>{{if(event.key==='Enter'||event.key===' '){{event.preventDefault();sortBy(index);}}}});
 }});
-[search,domain,status].forEach(control=>control.addEventListener('input',applyFilters));
+[search,domain,status,licenceReview].forEach(control=>control.addEventListener('input',applyFilters));
 pageSize.addEventListener('change',()=>{{page=0;renderPage();}});
 previous.addEventListener('click',()=>{{page--;renderPage();}});
 next.addEventListener('click',()=>{{page++;renderPage();}});
-document.getElementById('reset').addEventListener('click',()=>{{search.value='';domain.value='';status.value='';applyFilters();}});
+document.getElementById('reset').addEventListener('click',()=>{{search.value='';domain.value='';status.value='';licenceReview.value='';applyFilters();}});
 document.getElementById('export-csv').addEventListener('click',()=>{{
- const headers=['Source / publisher','Domain','Platform','Coverage','Unit','Status','URL'];
- const lines=[headers,...filteredRows.map(row=>[row.cells[0].innerText.replace(/\\n/g,' — '),row.cells[1].innerText,row.cells[2].innerText,row.cells[3].innerText,row.cells[4].innerText,row.cells[5].innerText,row.cells[6].querySelector('a')?.href||''])];
+ const headers=['Source / publisher','Domain','Platform','Coverage','Unit','Status','Licence note','URL'];
+ const lines=[headers,...filteredRows.map(row=>[row.cells[0].innerText.replace(/\\n/g,' — '),row.cells[1].innerText,row.cells[2].innerText,row.cells[3].innerText,row.cells[4].innerText,row.cells[5].innerText,row.cells[6].innerText,row.cells[7].querySelector('a')?.href||''])];
  const csv=lines.map(line=>line.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');
  const blob=new Blob(['\\uFEFF'+csv],{{type:'text/csv;charset=utf-8;'}});
  const url=URL.createObjectURL(blob),link=document.createElement('a');
