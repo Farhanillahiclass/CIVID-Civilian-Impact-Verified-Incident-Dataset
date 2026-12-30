@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Acquire a small, reviewed set of public aggregate datasets locally.
+"""Acquire selected public country/economy-year aggregates locally.
 
-Third-party files are written only under data/external/ (Git-ignored).
-No conflict event-level data, personal records, social posts or precise
-coordinates are acquired by this script.
+Downloaded third-party files stay under data/external/ (Git-ignored).
+The script excludes person-level records, social posts and precise locations.
 """
 from __future__ import annotations
 
@@ -26,7 +25,7 @@ SOURCES = {
         "dataset": "yuiseki/unhcr-refugee-stats",
         "config": "2026-10-04.population",
         "url": "https://huggingface.co/datasets/yuiseki/unhcr-refugee-stats",
-        "licence": "CC BY 4.0 declared by dataset card; subject to UNHCR dataset terms",
+        "licence": "CC BY 4.0 declared by card; subject to current UNHCR dataset terms",
         "folder": "hf_unhcr_population",
     },
     "hf-pak-health": {
@@ -34,19 +33,59 @@ SOURCES = {
         "dataset": "junaid008/pak_health_indicators",
         "config": None,
         "url": "https://huggingface.co/datasets/junaid008/pak_health_indicators",
-        "licence": "CC BY 4.0 declared by dataset card; WHO terms and attribution apply",
+        "licence": "CC BY 4.0 declared by card; WHO source attribution and terms apply",
         "folder": "hf_pak_health_indicators",
+    },
+    "hf-wdi-health": {
+        "platform": "huggingface",
+        "dataset": "yuiseki/worldbank-wdi",
+        "config": "2026-10-01.data",
+        "url": "https://huggingface.co/datasets/yuiseki/worldbank-wdi",
+        "licence": "CC BY 4.0 declared by card; World Bank attribution and dispute terms apply",
+        "folder": "hf_worldbank_health_indicators",
+    },
+    "hf-asia-disasters": {
+        "platform": "huggingface",
+        "dataset": "electricsheepasia/asia-owid-natural-disasters-by-yearly-impact",
+        "config": None,
+        "url": "https://huggingface.co/datasets/electricsheepasia/asia-owid-natural-disasters-by-yearly-impact",
+        "licence": "CC BY 4.0 declared by card; cite Our World in Data and repackager",
+        "folder": "hf_asia_owid_disaster_impact",
+    },
+    "hf-asia-disaster-deaths": {
+        "platform": "huggingface",
+        "dataset": "electricsheepasia/asia-owid-deaths-from-natural-disasters",
+        "config": None,
+        "url": "https://huggingface.co/datasets/electricsheepasia/asia-owid-deaths-from-natural-disasters",
+        "licence": "CC BY 4.0 declared by card; cite Our World in Data and repackager",
+        "folder": "hf_asia_owid_disaster_deaths",
     },
     "kaggle-unhcr": {
         "platform": "kaggle",
         "dataset": "unitednations/refugee-data",
-        "url": "https://www.kaggle.com/unitednations/refugee-data",
+        "url": "https://www.kaggle.com/datasets/unitednations/refugee-data",
         "licence": "CC BY-SA 4.0 declared by Kaggle card; verify current UNHCR terms",
         "folder": "kaggle_unhcr_refugee_data",
     },
+    "kaggle-life-expectancy": {
+        "platform": "kaggle",
+        "dataset": "programmerrdai/global-life-expectancy-at-birth",
+        "url": "https://www.kaggle.com/datasets/programmerrdai/global-life-expectancy-at-birth",
+        "licence": "Kaggle card must be checked; underlying World Bank WDI data is CC BY 4.0",
+        "folder": "kaggle_worldbank_life_expectancy",
+    },
 }
 
-# Reject fields that could expose personal records or fine-grained locations.
+HEALTH_INDICATORS = {
+    "SP.DYN.LE00.IN",       # Life expectancy at birth
+    "SH.DYN.MORT",          # Under-five mortality
+    "SH.IMM.MEAS",          # Measles immunization
+    "SH.XPD.CHEX.GD.ZS",    # Current health expenditure
+    "SH.MED.BEDS.ZS",       # Hospital beds
+    "SH.TBS.INCD",          # TB incidence
+    "SP.DYN.IMRT.IN",       # Infant mortality
+}
+
 FORBIDDEN_COLUMN_PARTS = (
     "email", "phone", "telephone", "person_name", "full_name",
     "patient_id", "victim_id", "social_media", "username", "user_handle",
@@ -63,7 +102,6 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
     names = [normalise_column(column) for column in columns]
     if not names or any(not name for name in names):
         raise ValueError("Dataset has an empty or missing column name.")
-
     blocked = [
         name for name in names
         if any(part in name for part in FORBIDDEN_COLUMN_PARTS)
@@ -73,7 +111,6 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
             "Rejected schema: personal/contact or precise-location fields "
             f"were found: {', '.join(blocked)}"
         )
-
     has_year = any(name in {"year", "year_display", "start_year"} for name in names)
     has_country = any(
         name in {
@@ -81,14 +118,13 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
             "country_iso3", "country_of_origin", "country_of_asylum",
             "country_of_residence", "country_of_origin_iso",
             "country_of_asylum_iso",
-        }
-        or name.startswith("country_")
+        } or name.startswith("country_")
         for name in names
     )
     if not has_year:
         raise ValueError("Rejected schema: no annual time key was found.")
     if not has_country:
-        raise ValueError("Rejected schema: no country-level key was found.")
+        raise ValueError("Rejected schema: no country/economy-level key was found.")
     return names
 
 
@@ -100,32 +136,8 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def save_frame(frame, source_id: str, metadata: dict) -> None:
-    import pandas as pd
-
-    if frame.empty:
-        raise ValueError(f"{source_id}: dataset returned no rows.")
-
-    # This Hugging Face table is explicitly Pakistan-only and has no country
-    # column, so add its documented national scope before schema validation.
-    if source_id == "hf-pak-health" and "country_iso3" not in frame.columns:
-        frame = frame.copy()
-        frame["country_iso3"] = "PAK"
-
-    # Exclude one non-essential series from the health snapshot.
-    if source_id == "hf-pak-health":
-        frame = frame.drop(
-            columns=[c for c in frame.columns if normalise_column(c) == "suicide_rate_per_100k"],
-            errors="ignore",
-        )
-
-    columns = validate_aggregate_columns(frame.columns)
-
-    destination = OUTPUT_ROOT / metadata["folder"]
-    destination.mkdir(parents=True, exist_ok=True)
-    output_file = destination / f"{source_id}.csv"
-    frame.to_csv(output_file, index=False)
-
+def write_manifest(source_id: str, metadata: dict, output_file: Path, rows: int, columns: list[str]) -> None:
+    destination = output_file.parent
     manifest = {
         "source_id": source_id,
         "platform": metadata["platform"],
@@ -133,34 +145,71 @@ def save_frame(frame, source_id: str, metadata: dict) -> None:
         "source_url": metadata["url"],
         "licence_review": metadata["licence"],
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
-        "rows": int(len(frame)),
+        "rows": rows,
         "columns": columns,
         "file": output_file.name,
         "sha256": sha256_file(output_file),
         "status": "local_snapshot_pending_human_review",
         "limitations": [
-            "Community repackaging is not independent corroboration.",
-            "Verify current upstream terms and source definitions before publication.",
-            "Do not combine with other domains or treat missing values as zero.",
+            "Community mirrors and repackagings are derivatives, not independent corroboration.",
+            "Verify current upstream terms, snapshot date, definitions and attribution.",
+            "Keep domains and measurement units separate; missing values are not zero.",
         ],
     }
-    (destination / "intake_manifest.json").write_text(
+    (destination / f"{output_file.stem}.manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+
+
+def save_frame(frame, source_id: str, metadata: dict) -> None:
+    if frame.empty:
+        raise ValueError(f"{source_id}: dataset returned no rows.")
+    if source_id == "hf-pak-health" and "country_iso3" not in frame.columns:
+        frame = frame.copy()
+        frame["country_iso3"] = "PAK"
+    columns = validate_aggregate_columns(frame.columns)
+    destination = OUTPUT_ROOT / metadata["folder"]
+    destination.mkdir(parents=True, exist_ok=True)
+    output_file = destination / f"{source_id}.csv"
+    frame.to_csv(output_file, index=False)
+    write_manifest(source_id, metadata, output_file, int(len(frame)), columns)
     print(f"Saved {source_id}: {len(frame):,} rows -> {output_file}")
+
+
+def acquire_hf_wdi_health(source_id: str, metadata: dict) -> None:
+    """Stream WDI and retain only a small, preselected health-indicator set."""
+    import pandas as pd
+    from datasets import load_dataset
+
+    stream = load_dataset(
+        metadata["dataset"],
+        name=metadata["config"],
+        split="train",
+        streaming=True,
+    )
+    rows = []
+    for row in stream:
+        if row.get("indicator_code") in HEALTH_INDICATORS:
+            rows.append(row)
+    frame = pd.DataFrame(rows)
+    if frame.empty:
+        raise ValueError("No selected health indicator rows were returned.")
+    save_frame(frame, source_id, metadata)
 
 
 def acquire_huggingface(source_id: str) -> None:
     from datasets import load_dataset
 
     metadata = SOURCES[source_id]
+    if source_id == "hf-wdi-health":
+        acquire_hf_wdi_health(source_id, metadata)
+        return
     kwargs = {"split": "train"}
     if metadata.get("config"):
         kwargs["name"] = metadata["config"]
     dataset = load_dataset(metadata["dataset"], **kwargs)
-    frame = dataset.to_pandas()
-    save_frame(frame, source_id, metadata)
+    save_frame(dataset.to_pandas(), source_id, metadata)
 
 
 def acquire_kaggle_unhcr() -> None:
@@ -171,9 +220,6 @@ def acquire_kaggle_unhcr() -> None:
     source_dir = Path(kagglehub.dataset_download(metadata["dataset"]))
     destination = OUTPUT_ROOT / metadata["folder"]
     destination.mkdir(parents=True, exist_ok=True)
-
-    # Only annual aggregate files are considered. Monthly application tables
-    # and any unrecognised files are deliberately excluded.
     allowed_names = {"time_series.csv", "persons_of_concern.csv"}
     found = 0
     for path in sorted(source_dir.rglob("*.csv")):
@@ -183,34 +229,44 @@ def acquire_kaggle_unhcr() -> None:
         columns = validate_aggregate_columns(frame.columns)
         output_file = destination / path.name
         shutil.copy2(path, output_file)
-        manifest = {
-            "source_id": "kaggle-unhcr",
-            "platform": "kaggle",
-            "dataset_id": metadata["dataset"],
-            "source_url": metadata["url"],
-            "licence_review": metadata["licence"],
-            "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
-            "rows": int(len(frame)),
-            "columns": columns,
-            "file": output_file.name,
-            "sha256": sha256_file(output_file),
-            "status": "local_snapshot_pending_human_review",
-            "limitations": [
-                "This is a repackaging of UNHCR statistics, not independent evidence.",
-                "Verify upstream terms, snapshot date and definitions before publication.",
-            ],
-        }
-        (destination / f"{path.stem}.manifest.json").write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
+        write_manifest("kaggle-unhcr", metadata, output_file, int(len(frame)), columns)
         found += 1
         print(f"Saved Kaggle aggregate: {path.name} ({len(frame):,} rows)")
-
     if not found:
-        raise FileNotFoundError(
-            "No approved annual aggregate CSV was found in the Kaggle download."
-        )
+        raise FileNotFoundError("No approved annual aggregate CSV found in Kaggle download.")
+
+
+def acquire_kaggle_life_expectancy() -> None:
+    import pandas as pd
+    import kagglehub
+
+    metadata = SOURCES["kaggle-life-expectancy"]
+    source_dir = Path(kagglehub.dataset_download(metadata["dataset"]))
+    candidates = list(source_dir.rglob("*.xls")) + list(source_dir.rglob("*.xlsx"))
+    if not candidates:
+        raise FileNotFoundError("No World Bank Excel workbook found in Kaggle download.")
+    workbook = pd.read_excel(candidates[0], skiprows=3)
+    required = {"Country Name", "Country Code", "Indicator Code"}
+    if not required.issubset(set(workbook.columns)):
+        raise ValueError("Unexpected World Bank workbook layout; manual review required.")
+    selected = workbook[workbook["Indicator Code"] == "SP.DYN.LE00.IN"].copy()
+    year_columns = [c for c in selected.columns if re.fullmatch(r"\d{4}", str(c))]
+    if not year_columns:
+        raise ValueError("No year columns found in World Bank workbook.")
+    frame = selected.melt(
+        id_vars=["Country Name", "Country Code", "Indicator Code"],
+        value_vars=year_columns,
+        var_name="year",
+        value_name="life_expectancy_at_birth_years",
+    )
+    frame = frame.rename(columns={
+        "Country Name": "country_name",
+        "Country Code": "country_iso3",
+        "Indicator Code": "indicator_code",
+    })
+    frame["year"] = frame["year"].astype(int)
+    frame = frame.dropna(subset=["life_expectancy_at_birth_years"])
+    save_frame(frame, "kaggle-life-expectancy", metadata)
 
 
 def main() -> int:
@@ -218,35 +274,29 @@ def main() -> int:
     parser.add_argument(
         "--source",
         required=True,
-        choices=["hf-unhcr", "hf-pak-health", "kaggle-unhcr", "all"],
+        choices=[*SOURCES.keys(), "all"],
     )
     args = parser.parse_args()
-
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
-    selected = (
-        ["hf-unhcr", "hf-pak-health", "kaggle-unhcr"]
-        if args.source == "all"
-        else [args.source]
-    )
-
+    selected = list(SOURCES) if args.source == "all" else [args.source]
     failures = []
     for source_id in selected:
         try:
             if source_id.startswith("hf-"):
                 acquire_huggingface(source_id)
-            else:
+            elif source_id == "kaggle-unhcr":
                 acquire_kaggle_unhcr()
-        except Exception as exc:  # Report each source independently.
+            elif source_id == "kaggle-life-expectancy":
+                acquire_kaggle_life_expectancy()
+        except Exception as exc:
             failures.append((source_id, str(exc)))
             print(f"FAILED {source_id}: {exc}", file=sys.stderr)
-
     if failures:
         print("\nSome sources were not acquired:", file=sys.stderr)
         for source_id, message in failures:
             print(f"- {source_id}: {message}", file=sys.stderr)
         return 1
-
-    print("\nAcquisition finished. Review every manifest before using any data.")
+    print("\nAcquisition finished. Review each manifest before using any data.")
     return 0
 
 

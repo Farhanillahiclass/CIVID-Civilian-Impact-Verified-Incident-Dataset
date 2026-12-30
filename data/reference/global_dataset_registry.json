@@ -212,7 +212,59 @@
       "licence": "card declares CC BY 3.0 IGO; verify source terms",
       "url": "https://huggingface.co/datasets/junaid008/pak_disaster_displacement",
       "status": "validation_lead_only"
+    },
+    {
+      "id": "worldbank_wdi_hf",
+      "domain": "health",
+      "platform": "huggingface",
+      "publisher": "World Bank; community snapshot",
+      "title": "World Development Indicators 2026-10-01",
+      "coverage": "264 economies, indicator-specific, 1960-2025",
+      "unit": "economy_indicator_year",
+      "licence": "CC BY 4.0 declared; retain World Bank attribution and dispute terms",
+      "url": "https://huggingface.co/datasets/yuiseki/worldbank-wdi",
+      "status": "local_intake_script_added_pending_download",
+      "intake_scope": "seven_selected_health_indicators_only"
+    },
+    {
+      "id": "asia_owid_disaster_impact_hf",
+      "domain": "disaster",
+      "platform": "huggingface",
+      "publisher": "Our World in Data; Electric Sheep Asia repackaging",
+      "title": "Natural Disasters by Yearly Impact - Asia",
+      "coverage": "advertised 47 Asian countries, 1900-2025",
+      "unit": "country_year_impact_class_counts",
+      "licence": "CC BY 4.0 declared; cite OWID and repackager",
+      "url": "https://huggingface.co/datasets/electricsheepasia/asia-owid-natural-disasters-by-yearly-impact",
+      "status": "local_intake_script_added_pending_download",
+      "intake_scope": "country_year_aggregate"
+    },
+    {
+      "id": "asia_owid_disaster_deaths_hf",
+      "domain": "disaster",
+      "platform": "huggingface",
+      "publisher": "Our World in Data; Electric Sheep Asia repackaging",
+      "title": "Deaths from Natural Disasters - Asia",
+      "coverage": "Asian country-year series; indicator coverage varies",
+      "unit": "country_year_indicator",
+      "licence": "CC BY 4.0 declared; cite OWID and repackager",
+      "url": "https://huggingface.co/datasets/electricsheepasia/asia-owid-deaths-from-natural-disasters",
+      "status": "local_intake_script_added_pending_download",
+      "intake_scope": "country_year_aggregate"
+    },
+    {
+      "id": "global_life_expectancy_kaggle",
+      "domain": "health",
+      "platform": "kaggle",
+      "publisher": "Community mirror of World Bank WDI",
+      "title": "Global Life Expectancy at Birth",
+      "coverage": "historical country-year series; actual years depend on workbook",
+      "unit": "country_year_indicator",
+      "licence": "verify Kaggle card; underlying World Bank WDI CC BY 4.0",
+      "url": "https://www.kaggle.com/datasets/programmerrdai/global-life-expectancy-at-birth",
+      "status": "local_intake_script_added_pending_download",
+      "intake_scope": "life_expectancy_indicator_only"
     }
   ],
-  "intake_note": "Local-only acquisition script added; no third-party rows downloaded or committed. Each source still requires local retrieval, checksum review, current licence verification and human approval."
+  "intake_note": "Local-only acquisition script supports seven sources (five Hugging Face, two Kaggle). No third-party rows downloaded or committed by GitHub automation. Local retrieval, checksums, licence review and human approval remain required."
 }
