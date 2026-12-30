@@ -94,6 +94,7 @@ This is a header-level audit, not a full row-level or source-level audit. It doe
 
 The following supporting-table headers were inspected in all four phase directories:
 
+- `entities.csv` now has a dedicated 13-column raw-row contract in `schema/entities_csv_row.schema.json`. Entity/event linkage does not itself imply responsibility or attribution.
 - `entities.csv`: consistent across all four phases.
 - `media.csv`: consistent across all four phases.
 - `news_intelligence.csv`: consistent across all four phases.
