@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -303,13 +304,32 @@ def configure_system_certificates() -> None:
     truststore.inject_into_ssl()
 
 
+def read_hcd_csv(url: str):
+    """Read H-DATA CSV using explicit, safe legacy-encoding fallbacks."""
+    import pandas as pd
+    from urllib.request import urlopen
+
+    with urlopen(url, timeout=60) as response:
+        payload = response.read()
+    errors = []
+    for encoding in ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            frame = pd.read_csv(io.BytesIO(payload), encoding=encoding)
+            print(f"H-DATA source text decoded with {encoding}.")
+            return frame
+        except UnicodeDecodeError as exc:
+            errors.append(f"{encoding}: {exc}")
+    raise UnicodeError(
+        "H-DATA CSV could not be decoded with UTF-8, Windows-1252 or Latin-1: "
+        + "; ".join(errors)
+    )
+
+
 def acquire_hcd_country_year() -> None:
     """Download historical country-year conflict participation indicators only."""
     configure_system_certificates()
-    import pandas as pd
-
     metadata = SOURCES["hcd-country-year"]
-    frame = pd.read_csv(metadata["url"])
+    frame = read_hcd_csv(metadata["url"])
     save_frame(frame, "hcd-country-year", metadata)
 
 
