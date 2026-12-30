@@ -63,6 +63,10 @@ class WorldBankIntakeTests(unittest.TestCase):
                 manifest = json.loads(path.with_suffix(".manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["status"], "local_snapshot_pending_human_review")
         self.assertEqual(manifest["rows"], 1)
+        self.assertEqual(manifest["columns"], [
+            "country_name", "country_iso3", "year", "indicator_code",
+            "indicator_name", "value", "unit",
+        ])
         self.assertEqual(manifest["indicator_code"], "SP.POP.TOTL")
 
 

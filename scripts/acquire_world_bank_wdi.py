@@ -113,6 +113,7 @@ def write_snapshot(indicator: str, rows: list[dict], start_year: int, end_year: 
         "observed_year_range": [min((r["year"] for r in rows), default=None), max((r["year"] for r in rows), default=None)],
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "rows": len(rows),
+        "columns": fields,
         "file": path.name,
         "sha256": digest,
         "status": "local_snapshot_pending_human_review",
