@@ -61,6 +61,12 @@ Last reviewed: 2026-12-30
 - Added synthetic tests for stable identifiers, identity separation, append preservation, and mismatched-header non-destructive behavior.
 - Tests are authored but have not been executed in this environment. No source dataset rows were changed.
 
+## Staging queue audit (2026-12-30)
+
+- Added `scripts/audit_staging.py` for aggregate-only staging metadata checks, including candidate IDs, required metadata, phase, timestamp, URL, status/confidence vocabulary, and row shape.
+- Added synthetic tests and usage/safety documentation. The tool is read-only and never prints candidate row values or promotes records.
+- Tests are authored but have not been executed in this environment; no test pass is claimed.
+
 ## Verification status
 
 The repository has not yet had a complete local execution and test pass confirmed in this development session. Do not describe the full pipeline or test suite as passing until the commands have actually been run and their results recorded.
