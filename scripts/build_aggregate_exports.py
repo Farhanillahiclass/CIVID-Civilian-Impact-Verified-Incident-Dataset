@@ -188,7 +188,13 @@ def _write_temp_file(directory: Path, prefix: str, content_writer) -> Path:
     return path
 
 
-def write_export(manifest: dict, rows: list[dict], output_root: Path) -> Path:
+def write_export(manifest_path: Path, intake_root: Path, output_root: Path) -> Path:
+    """Validate a reviewed manifest and its source snapshot before writing exports."""
+    manifest, rows = load_reviewed_snapshot(manifest_path, intake_root)
+    return _write_export(manifest, rows, output_root)
+
+
+def _write_export(manifest: dict, rows: list[dict], output_root: Path) -> Path:
     source_id = manifest.get("source_id")
     if not isinstance(source_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", source_id):
         raise ExportError("source_id must contain only letters, digits, underscores or hyphens.")
@@ -261,7 +267,7 @@ def main() -> int:
     except (ExportError, OSError) as exc:
         print(f"[BLOCKED] {exc}", file=sys.stderr)
         return 2
-    print(f"[OK] Aggregate export generated: {path} ({len(rows)} rows)")
+    print(f"[OK] Aggregate export generated: {path}")
     print("[REVIEW] This output still requires publication review; metadata approval is not source verification.")
     return 0
 
