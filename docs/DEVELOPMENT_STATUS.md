@@ -75,7 +75,7 @@ Last reviewed: 2026-12-30
 
 ## Verification status
 
-The repository has not yet had a complete local execution and test pass confirmed in this development session. Do not describe the full pipeline or test suite as passing until the commands have actually been run and their results recorded.
+The repository-wide Python unit-test workflow is now configured in `.github/workflows/python-tests.yml`. GitHub Actions has completed successful runs for the World Bank intake PR, the registry-status update, and the source-registry contract-test PR (2026-12-30). The workflow installs `pandas` and runs `python -m unittest discover -s tests -v` on Python 3.12. This confirms the automated unit-test job passed for those commits; it does **not** establish that every local data-acquisition command, dashboard build, or full release pipeline has been executed on a developer machine. Keep those claims separate and record their results when performed.
 
 ## Next validation tasks
 
