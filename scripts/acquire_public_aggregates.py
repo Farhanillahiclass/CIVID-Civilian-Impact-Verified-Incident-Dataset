@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
@@ -173,8 +174,24 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _atomic_write_text_no_overwrite(path: Path, content: str) -> None:
+    """Publish a complete text file without replacing an existing path."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    temporary = Path(name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.link(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def write_manifest(source_id: str, metadata: dict, output_file: Path, rows: int, columns: list[str]) -> None:
     destination = output_file.parent
+    manifest_path = destination / f"{output_file.stem}.manifest.json"
     manifest = {
         "source_id": source_id,
         "platform": metadata["platform"],
@@ -193,11 +210,10 @@ def write_manifest(source_id: str, metadata: dict, output_file: Path, rows: int,
             "Keep domains and measurement units separate; missing values are not zero.",
         ],
     }
-    (destination / f"{output_file.stem}.manifest.json").write_text(
+    _atomic_write_text_no_overwrite(
+        manifest_path,
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
     )
-
 
 def save_frame(frame, source_id: str, metadata: dict) -> None:
     if frame.empty:
@@ -209,22 +225,31 @@ def save_frame(frame, source_id: str, metadata: dict) -> None:
     destination = OUTPUT_ROOT / metadata["folder"]
     destination.mkdir(parents=True, exist_ok=True)
     output_file = destination / f"{source_id}.csv"
-    frame.to_csv(output_file, index=False)
-    write_manifest(source_id, metadata, output_file, int(len(frame)), columns)
+    manifest_path = destination / f"{source_id}.manifest.json"
+    if output_file.exists() or manifest_path.exists():
+        raise FileExistsError(
+            f"{source_id}: refusing to overwrite an existing local snapshot or manifest."
+        )
+
+    fd, name = tempfile.mkstemp(prefix=f".{source_id}.", suffix=".tmp", dir=destination)
+    os.close(fd)
+    temporary = Path(name)
+    csv_created = False
+    try:
+        frame.to_csv(temporary, index=False)
+        with temporary.open("rb") as stream:
+            os.fsync(stream.fileno())
+        os.link(temporary, output_file)
+        csv_created = True
+        try:
+            write_manifest(source_id, metadata, output_file, int(len(frame)), columns)
+        except Exception:
+            output_file.unlink(missing_ok=True)
+            csv_created = False
+            raise
+    finally:
+        temporary.unlink(missing_ok=True)
     print(f"Saved {source_id}: {len(frame):,} rows -> {output_file}")
-
-
-
-def acquire_huggingface(source_id: str) -> None:
-    from datasets import load_dataset
-
-    metadata = SOURCES[source_id]
-    kwargs = {"split": "train"}
-    if metadata.get("config"):
-        kwargs["name"] = metadata["config"]
-    dataset = load_dataset(metadata["dataset"], **kwargs)
-    save_frame(dataset.to_pandas(), source_id, metadata)
-
 
 
 def acquire_kaggle_life_expectancy() -> None:
@@ -324,12 +349,7 @@ def acquire_owid_covid() -> None:
     blocked = [name for name in frame.columns if any(part in normalise_column(name) for part in FORBIDDEN_COLUMN_PARTS)]
     if blocked:
         raise ValueError(f"Rejected COVID schema with personal/location fields: {blocked}")
-    destination = OUTPUT_ROOT / metadata["folder"]
-    destination.mkdir(parents=True, exist_ok=True)
-    output_file = destination / "owid_covid_country_daily.csv"
-    frame.to_csv(output_file, index=False)
-    write_manifest("owid-covid", metadata, output_file, int(len(frame)), [normalise_column(c) for c in frame.columns])
-    print(f"Saved OWID COVID country-day aggregates: {len(frame):,} rows -> {output_file}")
+    save_frame(frame, "owid-covid", metadata)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
