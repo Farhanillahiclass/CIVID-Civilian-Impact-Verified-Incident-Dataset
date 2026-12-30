@@ -24,6 +24,8 @@ The project prioritizes:
 
 The repository is being modernized in stages. Current work focuses on schema and CSV audits, validation, provenance, documentation, reproducible exports, and safe review workflows.
 
+The [source coverage dashboard](output/source_coverage.html) presents the research-source catalogue with searchable domain and review-status filters. Its counts describe catalogue metadata only, not downloaded or verified datasets. See [dashboard methodology and limits](docs/SOURCE_COVERAGE_DASHBOARD.md).
+
 - No finalized public data release is claimed.
 - Automated source discovery creates review candidates; it does not verify claims.
 - A script passing validation does not independently verify the underlying facts.
