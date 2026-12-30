@@ -11,9 +11,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 try:
-    from .audit_aggregate_schema import audit_aggregate_column_names
+    from .audit_aggregate_schema import audit_aggregate_column_names, normalise_column
 except ImportError:  # Direct execution: python scripts/<module>.py
-    from audit_aggregate_schema import audit_aggregate_column_names
+    from audit_aggregate_schema import audit_aggregate_column_names, normalise_column
 
 try:
     from .audit_intake_manifests import audit_manifest
@@ -98,7 +98,14 @@ def inspect_manifest(manifest_path: Path, root: Path) -> dict:
         if actual_columns is not None:
             schema_warnings.extend(audit_aggregate_column_names(actual_columns))
             declared_columns = metadata.get("columns")
-            if declared_columns != actual_columns:
+            declared_normalised = (
+                [normalise_column(value) for value in declared_columns]
+                if isinstance(declared_columns, list)
+                and all(isinstance(value, str) for value in declared_columns)
+                else None
+            )
+            actual_normalised = [normalise_column(value) for value in actual_columns]
+            if declared_normalised != actual_normalised:
                 schema_warnings.append("declared_columns_do_not_match_csv_header")
     else:
         schema_warnings.extend(audit_aggregate_column_names(metadata.get("columns", [])))
