@@ -1,30 +1,28 @@
-# CIVID — Ambiguity & Missing-Data Flags
+# CIVID — Missing values and uncertainty
 
-CIVID prefers *traceable gaps* over *invented completeness*. Missing and ambiguous data are
-flagged, never filled in. These flags are computed by `scripts/build_exports.py` and written
-into the export files (they are derived, not hand-entered).
+CIVID preserves traceable gaps instead of inventing completeness. A blank value means unknown, unavailable or not reported according to the source context; it is never silently converted to zero.
 
-## Derived flags (in exports)
+## Aggregate handling rules
 
-| Flag | Set when | Purpose |
-|---|---|---|
-| `derived_missing_data_flag` | any of `location`, `location_type`, `source_id`, `event_date` is blank, OR all of `fatalities`/`injuries`/`missing` are blank | surface incomplete rows for review |
-| `derived_ambiguity_flag` | `verification_status` in {`estimated`,`unverified`,`disputed`} OR `confidence_level` = `low` | surface uncertain rows for filtering |
-| `derived_is_aggregate` | `location`/`notes` contains cumulative/aggregate/reporting-period language | separate aggregate figures from single incidents |
-| `derived_needs_review` | `verification_status`=`unverified` OR `reliability_score` is blank | drives the human-review queue |
+- Preserve the publisher's original indicator definition and unit.
+- Record whether values are observed, estimated, modelled or projected.
+- Keep reporting periods and revisions explicit.
+- Do not compare values across incompatible definitions or units.
+- Do not add overlapping cumulative reports or estimates.
+- Keep one source per aggregate export.
+- Document known gaps, breaks in series and uncertainty in the source manifest.
+- Do not infer a missing country/year observation from neighbouring years or other sources.
 
-## Human-review queue
+## Review flags
 
-- New candidate reports land in `data/staging/pending_review.csv`
-  (`verification_status=unverified`, `confidence_level=low`).
-- Rows with `derived_needs_review=true` in exports should be worked down before publication.
-- Reviewed-and-rejected candidates go to `data/staging/rejected.csv` with a reason, so the
-  decision trail is preserved.
+A reviewer should defer an export when:
+- A source's unit or geographic level is unclear.
+- The source URL, publisher or licence cannot be verified.
+- Definitions, units or reporting periods are missing.
+- The checksum, row count or CSV header does not match the manifest.
+- Values are non-numeric, negative or non-finite.
+- Duplicate country/year/indicator observations exist.
+- Estimates may overlap and the relationship is unresolved.
+- Human review metadata is incomplete.
 
-## Missing-fields policy (summary)
-
-- Blank = unknown; never guessed.
-- Aggregate-only sources stay aggregate; do not force person-level rows.
-- Person-level rows exist only when a source supports individual data.
-- If a field cannot be verified, leave it blank and, if relevant, explain in `notes`.
-- Traceability beats completeness when the two conflict.
+The aggregate export gate enforces structural and metadata checks. It does not verify source facts, establish licence authenticity or replace final human publication review.
