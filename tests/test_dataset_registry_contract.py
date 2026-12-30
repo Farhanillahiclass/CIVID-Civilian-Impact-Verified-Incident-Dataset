@@ -100,6 +100,16 @@ class DatasetRegistryContractTests(unittest.TestCase):
             self.assertEqual(item["status"], "discovery_only_pending_series_metadata_and_terms_review")
 
 
+
+    def test_domain_catalogue_index_covers_every_registry_record(self):
+        index_path = ROOT / "docs" / "DATASET_CATALOG_INDEX.md"
+        index = index_path.read_text(encoding="utf-8")
+        self.assertIn(f"**Catalogue records:** {len(self.datasets)}", index)
+        self.assertIn(f"**Research domains:** {len({item['domain'] for item in self.datasets})}", index)
+        for item in self.datasets:
+            with self.subTest(dataset_id=item["id"]):
+                self.assertIn(item["title"], index)
+
     def test_no_catalogue_entry_claims_verification_or_publication_approval(self):
         forbidden_status_terms = ("approved", "verified", "downloaded", "published")
         for item in self.datasets:

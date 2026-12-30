@@ -3,7 +3,7 @@
 **Status:** aggregate discovery leads only.  
 **Canonical source:** [global_dataset_registry.json](../data/reference/global_dataset_registry.json)
 
-The registry is the single source of truth for the public catalogue. It currently contains 153 records: 119 UN SDG indicator-family leads plus 34 other source records after consolidation of three repeated portal aliases. These are catalogue records, not downloaded files or verified datasets.
+The registry is the single source of truth for the public catalogue. Browse all records in the [domain-organized dataset catalogue index](DATASET_CATALOG_INDEX.md); the index is a navigational view, not a second source of truth. It currently contains 153 records: 119 UN SDG indicator-family leads plus 34 other source records after consolidation of three repeated portal aliases. These are catalogue records, not downloaded files or verified datasets.
 
 ## UN Sustainable Development Goal indicator families
 
