@@ -59,6 +59,8 @@ def audit_manifest(manifest_path: Path, root: Path) -> list[str]:
 
     if not isinstance(item["status"], str) or not item["status"].strip():
         errors.append(f"{manifest_path}: status must be a non-empty string")
+    elif item["status"] != "local_snapshot_pending_human_review":
+        errors.append(f"{manifest_path}: status must remain local_snapshot_pending_human_review")
 
     expected_hash = item["sha256"]
     if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_hash):
@@ -66,9 +68,9 @@ def audit_manifest(manifest_path: Path, root: Path) -> list[str]:
     elif sha256_file(data_path) != expected_hash.lower():
         errors.append(f"{manifest_path}: SHA-256 mismatch for {relative_file}")
 
-    rows_valid = isinstance(item["rows"], int) and not isinstance(item["rows"], bool) and item["rows"] >= 0
+    rows_valid = isinstance(item["rows"], int) and not isinstance(item["rows"], bool) and item["rows"] >= 1
     if not rows_valid:
-        errors.append(f"{manifest_path}: rows must be a non-negative integer")
+        errors.append(f"{manifest_path}: rows must be a positive integer for a local snapshot")
 
     columns_valid = isinstance(item["columns"], list) and all(
         isinstance(column, str) and column.strip() for column in item["columns"]
