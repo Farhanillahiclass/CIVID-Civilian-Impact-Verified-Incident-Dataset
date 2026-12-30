@@ -144,7 +144,7 @@ A release is not ready until:
 ## Read-only local dataset inventory — next candidate
 
 - Added `scripts/inventory_local_datasets.py` to enumerate local intake manifests, reuse the established integrity audit, report pending/invalid states and detect byte-identical file content by SHA-256.
-- Added synthetic tests for valid pending snapshots, duplicate content, checksum mismatch, path escape, missing roots and empty inventories.
+- Added seven synthetic tests for valid pending snapshots, duplicate content, checksum mismatch, path escape, missing roots, empty inventories and a file-change race during hashing.
 - Added `docs/LOCAL_DATASET_INVENTORY.md` and updated the main README with inventory commands.
 - The inventory never prints dataset values, makes network requests, edits snapshots, changes review status or approves publication.
 - Candidate branch: `feat/local-dataset-inventory`. Full CI validation and PR merge are still pending.
