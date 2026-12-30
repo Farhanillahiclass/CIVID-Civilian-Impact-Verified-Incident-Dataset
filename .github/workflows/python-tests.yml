@@ -52,5 +52,5 @@ jobs:
           test -s output/source_coverage.html
           test -s docs/DATASET_CATALOG_INDEX.md
           grep -q "CIVID — Public Source Coverage" output/source_coverage.html
-          grep -q "**Catalogue records:** 153" docs/DATASET_CATALOG_INDEX.md
+          grep -Fq "**Catalogue records:** 153" docs/DATASET_CATALOG_INDEX.md
           git diff --exit-code -- output/source_coverage.html docs/DATASET_CATALOG_INDEX.md
