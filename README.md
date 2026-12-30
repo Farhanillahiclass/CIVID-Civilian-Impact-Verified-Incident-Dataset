@@ -30,7 +30,7 @@ The repository is being modernized in stages. Current work focuses on schema and
 - Historical figures and descriptive counts require source-by-source re-audit before reuse.
 - Local execution of the full test and build workflow must be confirmed before a release is considered.
 
-See [Development status](docs/DEVELOPMENT_STATUS.md) for the current work plan and limitations. The [public source catalogue](docs/SOURCE_CATALOG.md) lists research sources and their reuse limitations. The [staging queue audit](docs/STAGING_AUDIT.md) documents a read-only check for candidate metadata. See the [CSV field reference](docs/CSV_FIELD_REFERENCE.md) for the current header-level schema audit, and [events CSV row schema](schema/events_csv_row.schema.json) for the dedicated event-table contract.
+See [Development status](docs/DEVELOPMENT_STATUS.md) for the current work plan and limitations. The [public source catalogue](docs/SOURCE_CATALOG.md) lists research sources and their reuse limitations. The [global conflict, health and disaster source catalogue](docs/GLOBAL_DATA_SOURCE_CATALOG.md) and [machine-readable dataset registry](data/reference/global_dataset_registry.json) track discovery leads, coverage, provenance and licence-review status; they do not imply that third-party data has been downloaded or verified. The [staging queue audit](docs/STAGING_AUDIT.md) documents a read-only check for candidate metadata. See the [CSV field reference](docs/CSV_FIELD_REFERENCE.md) for the current header-level schema audit, and [events CSV row schema](schema/events_csv_row.schema.json) for the dedicated event-table contract.
 
 ## Repository structure
 

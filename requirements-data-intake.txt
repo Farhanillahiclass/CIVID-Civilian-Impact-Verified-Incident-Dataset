@@ -1,0 +1,5 @@
+# Optional dependencies for scripts/acquire_public_aggregates.py
+datasets>=3.0
+pandas>=2.2
+pyarrow>=17.0
+kagglehub>=0.3
