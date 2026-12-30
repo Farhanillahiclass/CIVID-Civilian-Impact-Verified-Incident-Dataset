@@ -80,6 +80,14 @@ class StagingAuditTests(unittest.TestCase):
         self.assertEqual(report["file_status"], "invalid_header")
         self.assertEqual(report["header_errors"], 1)
 
+    def test_malformed_row_width_is_counted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "pending_review.csv"
+            path.write_text(",".join(FIELDS) + "\\n" + "too,few,columns\\n", encoding="utf-8")
+            report = audit_staging(path)
+        self.assertEqual(report["malformed_row_width_rows"], 1)
+        self.assertGreater(report["issue_count"], 0)
+
     def test_report_does_not_expose_candidate_values(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "pending_review.csv"
