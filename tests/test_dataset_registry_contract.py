@@ -4,6 +4,7 @@ These tests validate catalogue metadata only. They do not verify source claims,
 licences, availability, or downloaded datasets.
 """
 import json
+import re
 import unittest
 from pathlib import Path
 from urllib.parse import urlparse
@@ -58,6 +59,25 @@ class DatasetRegistryContractTests(unittest.TestCase):
                 parsed = urlparse(item["url"])
                 self.assertIn(parsed.scheme, {"http", "https"})
                 self.assertTrue(parsed.netloc)
+
+    def test_registry_units_are_national_aggregate_time_series_only(self):
+        forbidden = re.compile(
+            r"event|incident|social_media|pair|origin_asylum|economy_indicator|"
+            r"remote_sensing|earthquake",
+            re.IGNORECASE,
+        )
+        for item in self.datasets:
+            with self.subTest(dataset_id=item.get("id")):
+                unit = item["unit"].lower()
+                self.assertIn("country", unit)
+                self.assertTrue(
+                    any(token in unit for token in ("year", "period", "date", "day")),
+                    f"unit is not a country/time aggregate: {unit}",
+                )
+                self.assertIsNone(forbidden.search(unit), f"out-of-scope unit: {unit}")
+
+    def test_registry_declares_aggregate_only_status(self):
+        self.assertEqual(self.registry["status"], "aggregate_discovery_only")
 
 
 if __name__ == "__main__":
