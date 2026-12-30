@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #72 merge (`e74ee2832a6e558d4d4abe56e0bb75eb1467cfa8`)
+**Current baseline:** `master` after PR #72 and final verification-documentation update (`08b75cded5e1ae7a3e7a368ef59bcf71805180c1`)
 
 ## Current public scope
 
@@ -70,8 +70,8 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #67 added the domain-organized 153-record catalogue index and README guidance; master workflow run #139 passed.
 - PR #69 bounded HTTP response reads before buffering and added oversize-response tests; pull-request workflow run #140 passed all unit, compile, CLI, Ruff and dashboard checks.
 - PR #70 reconciled the development status with the bounded-download changes.
-- The catalogue index now has a deterministic generator and a CI drift check; this follow-up adds exact index reproducibility tests.
-- The latest operations/CI documentation update passed PR workflow run #128. Master push run #129 was in progress at the time of this review; its final result must be checked before a release decision.
+- PR #72 added a deterministic catalogue-index generator and exact-output regression tests; PR workflow run #146 and master push run #147 both passed 110 unit tests, compilation, direct CLI checks, Ruff, dashboard regeneration and catalogue-index drift checks.
+- The final verification-documentation update passed master push run #149.
 
 ## Remaining engineering milestones
 
@@ -80,7 +80,7 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 3. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for malformed and boundary inputs.
 4. [DONE] Align core, Conda and optional intake dependencies; clean installation and direct CLI smoke checks passed in CI.
 5. [DONE for currently identified gaps] Registry, retry, ISO country-code, direct CLI and exact index-reproducibility tests are in place; 110 tests passed in both PR #72 run #146 and master push run #147.
-6. [DONE for current master] Full CI passed on master commit `e74ee283` (run #147), including tests, compilation, direct CLI smoke checks, Ruff and both generated-artifact drift checks.
+6. [DONE for current master] Full CI passed on master commit `e74ee283` (run #147), including tests, compilation, direct CLI smoke checks, Ruff and both generated-artifact drift checks. The subsequent documentation-only master commit `08b75cd` also passed run #149.
 7. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
 
 ## Release criteria
