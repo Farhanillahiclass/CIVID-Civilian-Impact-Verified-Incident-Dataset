@@ -527,5 +527,50 @@
       "intake_scope": "country-level reported totals only; preserve reporting date and weekly/daily reporting distinctions"
     }
   ],
-  "intake_note": "Acquisition remains local-only. Only country-year, country-day health, and conflict-year aggregate products may be considered. Event-level conflict records, precise incident locations, person-level records and social media content are out of scope. All datasets require terms, schema, provenance and overlap review."
+  "intake_note": "Acquisition remains local-only. Only country-year, country-day health, and conflict-year aggregate products may be considered. Event-level conflict records, precise incident locations, person-level records and social media content are out of scope. All datasets require terms, schema, provenance and overlap review.",
+  "priority_geographic_review": {
+    "reviewed_on": "2026-12-30",
+    "purpose": "Improve country-level historical and humanitarian coverage for Palestine, Iran and Sudan without implying that any single source is complete.",
+    "countries": [
+      {
+        "name": "Palestine",
+        "source_keys": [
+          "OCHA/HDX country and humanitarian needs aggregates",
+          "UNRWA published Palestine refugee aggregates",
+          "World Bank country-year indicators where the territorial series is available"
+        ],
+        "caveats": [
+          "Keep UNRWA and UNHCR mandates distinct; UNHCR refugee totals do not include people served under UNRWA mandate in its areas of operation.",
+          "Preserve source geography and historical naming; do not silently map territories to another country code."
+        ]
+      },
+      {
+        "name": "Iran",
+        "source_keys": [
+          "UNHCR population statistics by country of asylum/origin",
+          "World Bank country-year indicators",
+          "OCHA/HDX published humanitarian context datasets where available"
+        ],
+        "caveats": [
+          "Verify country and year coverage for each indicator; absence from a humanitarian response plan is not evidence of zero impact.",
+          "Do not infer conflict classification from religion, ethnicity or population identity."
+        ]
+      },
+      {
+        "name": "Sudan",
+        "source_keys": [
+          "OCHA/HDX published humanitarian needs and population aggregates",
+          "IOM DTM published displacement aggregates",
+          "UNHCR population statistics",
+          "World Bank country-year indicators"
+        ],
+        "caveats": [
+          "Prefer national or broad administrative aggregates only after privacy and source-term review.",
+          "Do not ingest access/security coordinates, site-level lists, routes or operational movement details."
+        ]
+      }
+    ],
+    "acquisition_policy": "Discovery and coverage planning only. No country-specific dataset is approved for automatic download by this entry. Confirm exact dataset, unit, time coverage, licence, attribution, privacy, schema and duplicate lineage before adding an adapter.",
+    "visual_policy": "Use source-attributed charts, country-level summary maps and non-identifying explanatory infographics. Do not publish identifiable people, raw conflict-scene photographs, graphic material, exact incident locations or operational imagery."
+  }
 }
