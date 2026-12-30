@@ -1,121 +1,95 @@
 # CIVID — Civilian Impact Verified Incident Dataset
 
-<details>
-<summary><strong>Project status: UNDER ACTIVE DEVELOPMENT</strong></summary>
+**Status: research software under active development. No verified public dataset release is currently claimed.**
 
-CIVID is an evolving humanitarian research and data-quality project. It is **not a finalized dataset, production service, official casualty register, or independently verified source of truth**. Schemas, source coverage, historical records, validation rules, exports, and dashboard descriptions are still being audited.
+CIVID is a reproducible humanitarian research project focused on responsible source discovery, data-quality controls, provenance, and carefully reviewed **country-level aggregate indicators**. It is not an official casualty register, a live incident tracker, or an independent source of truth.
 
-Do not treat repository totals, historical README statements, or generated aggregates as current verified facts unless each item has been checked against its cited primary source and review history.
-</details>
+## Public-data scope
 
-## Purpose
+The public repository is intentionally restricted to:
+- Source-catalogue metadata and research documentation.
+- Aggregate country/year or country/indicator/period intake tooling.
+- Validation, provenance, licensing and human-review controls.
+- Synthetic tests and safe aggregate source-coverage visualizations.
 
-CIVID is being developed to organize publicly reported information about civilian impact and humanitarian conditions in a transparent, reproducible way.
+The public repository must not contain event-level, person-level, victim-level, media/person imagery, precise incident locations, social-media intelligence, or operational/tactical material. Historical legacy material may remain in Git history; removing files from the current branch does not rewrite history or erase prior commits.
 
-The project prioritizes:
+## What CIVID does — and does not — establish
 
-- **Source provenance:** preserve the originating publisher, report URL, publication date, and supporting citation.
-- **Clear evidence status:** distinguish source-reported claims, human-reviewed records, estimates, disputed information, and computed summaries.
-- **Data quality:** validate table structure, identifiers, dates, controlled vocabularies, and cross-table references.
-- **Human review:** keep newly discovered leads in a staging queue until a person reviews the original source.
-- **Responsible analysis:** retain unknown values as unknown, document limitations, and avoid combining overlapping aggregates as if they were independent totals.
+- Catalogue entries are discovery leads, not downloaded datasets.
+- A successful download, checksum, schema check or test does not verify a source's factual accuracy.
+- Missing values remain missing; they are never silently converted to zero.
+- Estimates from overlapping sources are not added together without a documented method.
+- Third-party snapshots stay local under the Git-ignored `data/external/` directory.
+- No source is promoted for publication without documented licence, definitions, coverage, reporting period, estimation flags, overlap review and human approval.
 
-## Development status
-
-The repository is being modernized in stages. Current work focuses on schema and CSV audits, validation, provenance, reproducible aggregate outputs, and safe review workflows.
-
-The [source coverage dashboard](output/source_coverage.html) presents the research-source catalogue with searchable domain and review-status filters, plus an aggregate-only workflow illustration. Its counts describe catalogue metadata only, not downloaded or verified datasets. See [dashboard methodology and limits](docs/SOURCE_COVERAGE_DASHBOARD.md).
-
-- No finalized public data release is claimed.
-- Automated source discovery creates review candidates; it does not verify claims.
-- A script passing validation does not independently verify the underlying facts.
-- Historical figures and descriptive counts require source-by-source re-audit before reuse.
-- Local execution of the full test and build workflow must be confirmed before a release is considered.
-
-See [Development status](docs/DEVELOPMENT_STATUS.md), the [public source catalogue](docs/SOURCE_CATALOG.md), and the [machine-readable dataset registry](data/reference/global_dataset_registry.json). The [controlled data intake guide](docs/DATA_INTAKE_GUIDE.md) documents local-only acquisition; downloaded files are Git-ignored and are not committed.
-
-## Repository structure
+## Aggregate-only workflow
 
 ```text
-data/
-  reference/       Controlled vocabularies and reference tables
-  phase*/          Phase-organized research tables (legacy/local review scope)
-  staging/         Candidate records awaiting human review
-schema/            JSON schema definitions
-scripts/           Validation, discovery, review, and aggregate-data tools
-exports/           Historical local outputs; not approved for public release
-output/            Generated source-coverage dashboard and visual output
-docs/              Methodology, ethics, review, and development documentation
+public source catalogue
+        ↓
+local aggregate acquisition
+        ↓
+manifest, checksum and schema audit
+        ↓
+independent source and licence review
+        ↓
+documented human publication approval
+        ↓
+single-source aggregate export gate
+        ↓
+final publication review
 ```
 
-## Safe local checks
+The export gate accepts one approved local country/year snapshot at a time. It writes only an allowlisted aggregate schema to `exports/aggregate/`, never reads legacy phase tables, and refuses overwrites. Approval metadata is a workflow gate, not proof of source accuracy.
 
-Run commands from the repository root:
+See [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
+
+## Repository layout
+
+```text
+assets/              Safe aggregate workflow illustration
+data/external/       Local-only third-party aggregate snapshots (Git-ignored)
+data/reference/      Public source registry and controlled reference metadata
+docs/                Scope, methodology, provenance and review guidance
+exports/aggregate/   Generated aggregate-only outputs (not auto-published)
+output/              Reproducible source-coverage dashboard
+schema/              Data contracts used by validators and intake tools
+scripts/             Acquisition, auditing, validation and export tools
+tests/               Synthetic unit tests; no live third-party data required
+```
+
+## Setup
+
+Python 3.12 or newer is recommended. From the repository root:
 
 ```bash
-python scripts/validate_dataset.py
-python scripts/audit_staging.py
-python scripts/audit_intake_manifests.py
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python scripts/validate_dataset.py
+python scripts/audit_intake_manifests.py
 python scripts/generate_source_coverage_dashboard.py
 ```
 
-The intake-manifest audit checks local snapshot checksums and CSV structure; it does not verify source accuracy or approve data.
+The tests use synthetic fixtures. The intake-manifest audit only checks local file integrity and declared metadata; it does not approve datasets or establish factual accuracy.
 
-### Export safety
-
-The former `scripts/build_exports.py` emitted event/person/victim-level outputs and is now **disabled**. Running it fails closed without reading source tables or changing files. Existing local files under `exports/` are not deleted, rewritten, or approved for publication. Do not upload or share those legacy outputs.
-
-CIVID public research outputs must be aggregate-only (country/year or country/indicator/period), with source provenance, licence, definitions, coverage, units, reporting periods, estimation flags, and human publication review. Missing values remain missing; overlapping estimates must not be summed without a documented method.
-
-Source discovery can stage new leads for review:
+### Optional World Bank aggregate intake
 
 ```bash
-python scripts/daily_update.py
+python scripts/acquire_world_bank_wdi.py
+python -m unittest tests.test_world_bank_intake -v
 ```
 
-Candidate promotion is a separate human-review action. Do not automatically promote staging rows or overwrite source data.
+Downloaded snapshots remain local and pending human review. See [World Bank intake](docs/WORLD_BANK_INTAKE.md).
 
-## Evidence and data-handling principles
+## Export safety
 
-1. Keep the original source URL and citation with each claim.
-2. Preserve the source's wording and qualification; do not upgrade a reported claim to verified status without documented review.
-3. Leave missing or unknown values blank/unknown rather than converting them to zero.
-4. Label computed values as derived estimates and explain their calculation.
-5. Check overlap before combining cumulative reports, incident rows, or different reporting periods.
-6. Minimize personal information and avoid publishing unnecessary identifying details.
-7. Do not include graphic imagery, private personal data, or operational/tactical information.
-
-Read the project's [usage and ethics guidance](docs/usage_disclaimer.md) before reusing data.
-
-## Human review and publishing
-
-The intended workflow is:
-
-```text
-source discovery
-      ↓
-staging / pending review
-      ↓
-source and citation review
-      ↓
-human decision: reject, defer, or approve
-      ↓
-aggregate validation and derived outputs
-      ↓
-reviewable feature-branch change
-      ↓
-human review before release
-```
-
-Automated collection is not independent verification. Factual changes, privacy-sensitive material, and public-release decisions require human review.
+The former detailed export builder is disabled and exits with a blocked status. Do not restore event/person/victim-level exports. Use only the aggregate-only export gate after all required reviews. Generated aggregate files still require a final publication review and must not be treated as verified facts merely because the gate accepted their manifest.
 
 ## Licensing
 
-- Repository code is covered by the terms in [LICENSE](LICENSE).
-- Underlying third-party data remains subject to the original publisher's terms and applicable restrictions. See [DATA_LICENSE.md](DATA_LICENSE.md) and each record's source information.
-- CIVID does not claim ownership of third-party reports or their underlying data.
+Repository code is governed by [LICENSE](LICENSE). Third-party datasets and source materials remain governed by their own publisher terms. See [DATA_LICENSE.md](DATA_LICENSE.md); verify the applicable licence and attribution requirements for each source before reuse.
 
 ## Disclaimer
 
-CIVID is a research and educational project under development. It is not an official record, a substitute for primary humanitarian reporting, or a definitive count of civilian impact. Always consult the original source and its publication context before citing or reusing a figure.
+CIVID is a research and educational software project. It does not replace primary humanitarian reporting, does not certify the truth of source claims, and does not provide definitive measures of civilian impact. Consult original sources and their methodology before citing any aggregate.
