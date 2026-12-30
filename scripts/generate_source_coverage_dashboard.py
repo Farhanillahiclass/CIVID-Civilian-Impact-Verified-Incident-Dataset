@@ -113,7 +113,7 @@ header,main{{max-width:1480px;margin:auto;padding:24px}}header{{padding-top:34px
 .card span{{display:block;font-size:30px;font-weight:700;color:var(--accent)}}.card small{{color:var(--muted)}}
 .grid{{display:grid;grid-template-columns:minmax(230px,1fr) 3fr;gap:16px}}
 ul{{padding-left:18px}}li{{padding:5px 0}}li b{{float:right;color:var(--accent)}}
-.controls{{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin:12px 0}}
+.controls{{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin:12px 0}}
 label{{display:block;color:var(--muted);font-size:13px}}input,select,button{{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1522;color:var(--ink);margin-top:5px}}
 button{{cursor:pointer;background:#243b53}}button:hover{{border-color:var(--accent)}}
 .table-wrap{{overflow:auto}}table{{width:100%;border-collapse:collapse;min-width:1080px}}
@@ -140,6 +140,7 @@ footer{{padding:24px;color:var(--muted);text-align:center}}
 <div><label for="search">Search sources</label><input id="search" type="search" placeholder="Publisher, title, coverage, unit..."></div>
 <div><label for="domain">Domain</label><select id="domain"><option value="">All domains</option>{domain_options}</select></div>
 <div><label for="status">Review status</label><select id="status"><option value="">All statuses</option>{status_options}</select></div>
+<div><label for="licence-review">Licence note</label><select id="licence-review"><option value="">All licence notes</option><option value="review">Review caveat present</option><option value="no-marker">No caveat marker (still verify)</option></select></div>
 <div><label>&nbsp;</label><button id="reset" type="button">Reset filters</button></div></div>
 <p id="result" class="result" aria-live="polite"></p><div class="table-actions"><label for="page-size">Rows per page<select id="page-size"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select></label><button id="export-csv" type="button">Export filtered CSV</button></div><div class="table-wrap"><table><thead><tr>
 <th data-sort tabindex="0">Source / publisher</th><th data-sort tabindex="0">Domain</th><th data-sort tabindex="0">Platform</th><th data-sort tabindex="0">Coverage</th><th data-sort tabindex="0">Unit</th><th data-sort tabindex="0">Status</th><th data-sort tabindex="0">Licence note</th><th>Link</th>
