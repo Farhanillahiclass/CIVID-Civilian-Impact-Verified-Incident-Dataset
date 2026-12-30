@@ -1,0 +1,62 @@
+# World Bank multi-region country-year intake
+
+This optional adapter retrieves selected World Development Indicators through the official World Bank API. It provides comparable country/economy-year context across regions; it is not a complete civilian-impact dataset.
+
+## Included indicators
+
+| Code | Measure | Unit | Coverage note |
+|---|---|---|---|
+| SP.POP.TOTL | Total population | persons | Indicator-specific coverage |
+| SP.DYN.LE00.IN | Life expectancy at birth | years | Indicator-specific coverage |
+| SH.DYN.MORT | Under-five mortality | deaths per 1,000 live births | Indicator-specific coverage |
+| SM.POP.FDIP | Forcibly displaced people | persons | Annual observations begin in 2010; metadata currently lists 2010–2025 |
+
+### Displacement indicator definition
+
+The World Bank defines SM.POP.FDIP as a combined measure covering refugees and refugee-like populations under UNHCR, refugees under UNRWA, asylum-seekers, other people needing international protection, and internally displaced people. Its methodology attempts to account for overlaps. It is a stock measure, generally at year-end, not a count of incidents or civilian deaths. The World Bank notes comparability limitations across categories and reporting methods.
+
+Official metadata: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SM.POP.FDIP
+
+### Retired/unavailable indicator attempt
+
+The earlier candidate SM.POP.REFG (refugee population by country or territory of asylum) was tested against the World Bank API on 2026-12-30. The API returned: "The indicator was not found. It may have been deleted or archived." It is therefore not included in the active downloader list. This records an API retrieval result; it does not assert that all historical metadata or archived records have disappeared.
+
+## Run locally
+
+From the CIVID repository root:
+
+```bash
+python scripts/acquire_world_bank_wdi.py
+```
+
+One indicator only:
+
+```bash
+python scripts/acquire_world_bank_wdi.py --indicator SM.POP.FDIP
+```
+
+Choose a narrower period:
+
+```bash
+python scripts/acquire_world_bank_wdi.py --start-year 2010 --end-year 2025 --indicator SM.POP.FDIP
+```
+
+The default request range is 1900–2026, but this does not imply observations exist for every year. For SM.POP.FDIP, the published reference period is 2010–2025.
+
+## Storage and review
+
+CSV snapshots and SHA-256 manifests are written to `data/external/world_bank_wdi/`. The `data/external/` directory is Git-ignored; third-party data is not uploaded to this repository.
+
+Every manifest is marked `local_snapshot_pending_human_review`. Before analysis, check indicator definitions, source metadata, country/economy coverage, revisions, missingness and reuse terms. Regional and income-group aggregates are excluded, but country/economy boundaries and historical names still require review.
+
+These are contextual development, health and displacement indicators, not direct measures of civilian harm. Do not combine population, health, displacement, conflict and disaster indicators into one score or total. Do not treat missing values as zero or assume overlapping source estimates are independent.
+
+## Verification
+
+Run:
+
+```bash
+python -m unittest tests.test_world_bank_intake -v
+```
+
+The tests use synthetic API responses and do not download external data.

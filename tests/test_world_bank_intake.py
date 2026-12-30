@@ -1,0 +1,70 @@
+"""Synthetic tests for the local World Bank country-year intake."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import acquire_world_bank_wdi as intake
+
+
+class WorldBankIntakeTests(unittest.TestCase):
+    def response(self, payload):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps(payload).encode("utf-8")
+        return FakeResponse()
+
+    def test_filters_world_bank_regional_aggregates(self):
+        payload = [
+            {"pages": 1},
+            [
+                {"country": {"value": "Pakistan", "id": "PAK"}, "countryiso3code": "PAK",
+                 "date": "2020", "indicator": {"value": "Population"}, "value": 220000000},
+                {"country": {"value": "High income", "id": "HIC", "region": {"id": "NA"}},
+                 "countryiso3code": "HIC", "date": "2020", "indicator": {"value": "Population"}, "value": 1},
+            ],
+        ]
+        with patch.object(intake, "urlopen", return_value=self.response(payload)):
+            rows = intake.fetch_indicator("SP.POP.TOTL", 1900, 2026)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["country_iso3"], "PAK")
+        self.assertEqual(rows[0]["year"], 2020)
+
+    def test_reports_world_bank_api_error_payload(self):
+        payload = [{"message": [{"key": "Invalid value", "value": "Indicator unavailable"}]}]
+        with patch.object(intake, "urlopen", return_value=self.response(payload)):
+            with self.assertRaisesRegex(ValueError, "Indicator unavailable"):
+                intake.fetch_page("https://example.invalid/test")
+
+    def test_forcibly_displaced_indicator_is_supported(self):
+        self.assertIn("SM.POP.FDIP", intake.INDICATORS)
+        self.assertEqual(intake.INDICATORS["SM.POP.FDIP"][0], "forcibly_displaced_people")
+
+    def test_rejects_retired_refugee_indicator_candidate(self):
+        with self.assertRaises(ValueError):
+            intake.fetch_indicator("SM.POP.REFG", 1900, 2026)
+
+    def test_rejects_unknown_indicator(self):
+        with self.assertRaises(ValueError):
+            intake.fetch_indicator("UNKNOWN", 1900, 2026)
+
+    def test_manifest_marks_snapshot_pending_review(self):
+        rows = [{"country_name": "Pakistan", "country_iso3": "PAK", "year": 2020,
+                 "indicator_code": "SP.POP.TOTL", "indicator_name": "Population",
+                 "value": 220000000, "unit": "persons"}]
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(intake, "OUTPUT", Path(directory)):
+                path = intake.write_snapshot("SP.POP.TOTL", rows, 1900, 2026)
+                manifest = json.loads(path.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["status"], "local_snapshot_pending_human_review")
+        self.assertEqual(manifest["rows"], 1)
+        self.assertEqual(manifest["indicator_code"], "SP.POP.TOTL")
+
+
+if __name__ == "__main__":
+    unittest.main()
