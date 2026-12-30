@@ -282,6 +282,8 @@ The country/territory coverage review will include the Levant (including Palesti
 
 ## Priority country coverage review: Palestine, Iran and Sudan
 
+![CIVID priority country coverage infographic](assets/country-coverage-focus.svg)
+
 The next country-focused research pass prioritises **Palestine, Iran and Sudan**. This is a coverage-planning priority, not a claim that the current registry or local snapshots contain complete records for these places. Each indicator must be checked independently for country/territory definition, reporting years, unit, source mandate, licence and missingness.
 
 | Priority | Candidate source families | Review requirements |
