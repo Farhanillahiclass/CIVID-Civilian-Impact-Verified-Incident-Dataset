@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no finalized release is claimed.**
 
-Last reviewed: 2026-12-29
+Last reviewed: 2026-12-30
 
 ## Current priorities
 
@@ -50,6 +50,13 @@ Last reviewed: 2026-12-29
 - Extracted the validator's optional foreign-key missing-reference decision into a small helper used by event, person, media, famous-victim, and news linkage checks; added synthetic tests for blank, present, missing, and whitespace-padded identifiers.
 - The new foreign-key helper tests are authored but have not been executed in this environment.
 - These are structural checks only. The new tests and full pipeline have not been executed in this session.
+
+## Staging queue audit (2026-12-30)
+
+- Added `scripts/audit_staging.py` to report aggregate-only staging metadata issues: duplicate/blank candidate IDs, missing required metadata, invalid phase/timestamp/URL/status/confidence values, and CSV/header errors.
+- Added synthetic tests in `tests/test_audit_staging.py` and usage/safety notes in `docs/STAGING_AUDIT.md`.
+- The audit is read-only and never prints candidate row values, verifies claims, or promotes records.
+- Tests are authored but have not been executed in this environment; no test pass is claimed.
 
 ## Verification status
 
