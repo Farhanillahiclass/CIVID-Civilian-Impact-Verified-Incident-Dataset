@@ -18,7 +18,7 @@ The current public repository is an aggregate-only research-software project. It
 | Third-party raw data files committed | 0 | Snapshots are intended to stay local under Git-ignored `data/external/` |
 | Approved public aggregate release | 0 claimed | No verified public dataset release is claimed |
 
-## Registry quality findings
+Run the live structural audit from the repository root:\n\n```bash\npython scripts/audit_registry_readiness.py --strict\n```\n\nThe command prints a JSON summary of catalogue counts, domain/platform/status distributions, licence-review flags, adapter-status records, repeated source URLs and structural validation errors. It does not fetch external sources, validate the truth of measurements, grant reuse rights or approve publication.\n\n## Registry quality findings
 
 ### 1. Catalogue count and grouping
 
@@ -71,7 +71,7 @@ For these reasons, this audit does not remove files. A later deletion should req
 
 1. Complete source-level review of every retained acquisition and export path, including redirect handling, path containment, response limits and failure rollback.
 2. Improve dashboard usability while preserving registry-renderer reproducibility and accessible controls.
-3. Add a machine-readable readiness audit that separates catalogue discovery, adapter availability, licence review and publication approval.
+3. [DONE] Add a machine-readable readiness audit that separates catalogue discovery, adapter-status metadata, licence-review flags and approval claims.
 4. Review every selected source's exact licence, series definitions, coverage, methodology, revision history and overlap before downloading or publishing.
 5. Expand acquisition adapters only for source series that pass those checks. Keep snapshots local and pending human review.
 6. Continue running unit tests, compilation, CLI smoke checks, Ruff and generated-artifact drift checks on each change.
