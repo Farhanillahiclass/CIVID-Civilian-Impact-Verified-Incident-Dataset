@@ -36,6 +36,7 @@ class AggregateSchemaSafetyTests(unittest.TestCase):
     def test_missing_or_invalid_column_metadata_is_flagged(self):
         self.assertTrue(audit_aggregate_column_names([]))
         self.assertTrue(audit_aggregate_column_names("country_iso3"))
+        self.assertTrue(audit_aggregate_column_names(["country_iso3", None]))
 
 
 if __name__ == "__main__":
