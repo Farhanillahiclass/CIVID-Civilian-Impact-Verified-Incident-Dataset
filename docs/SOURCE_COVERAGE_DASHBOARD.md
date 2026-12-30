@@ -38,3 +38,13 @@ Every source still requires its own licence, schema, definitions, geographic/tim
 
 The CSV is a convenience export of registry metadata, not a dataset acquisition or publication approval.
 \nThe licence-note column displays the registry's own text. A "review" flag means the text contains a review/verification/terms caveat; a "no caveat marker" flag does not mean reuse is approved. All records still require source-specific licence review.\n
+## Open the interactive dashboard locally
+
+From the repository root, generate the current page and start Python's local static-file server:
+
+```bash
+python scripts/generate_source_coverage_dashboard.py
+python -m http.server 8000 --directory output
+```
+
+Open [http://localhost:8000/source_coverage.html](http://localhost:8000/source_coverage.html) in your browser. Keep the terminal window open while using the dashboard; press Ctrl+C to stop the local server. This serves the generated HTML from your own computer and does not publish it to the internet.
