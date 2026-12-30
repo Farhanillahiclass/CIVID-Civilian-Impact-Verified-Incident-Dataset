@@ -37,6 +37,7 @@ INDICATORS = {
 }
 LOGGER = logging.getLogger("civid.world_bank")
 MAX_FETCH_ATTEMPTS = 3
+MAX_RESPONSE_BYTES = 16 * 1024 * 1024
 RETRYABLE_HTTP_STATUSES = {408, 425, 429, 500, 502, 503, 504}
 
 
@@ -51,9 +52,11 @@ def fetch_url_bytes(url: str, *, timeout: int = 60, attempts: int = MAX_FETCH_AT
     for attempt in range(attempts):
         try:
             with urlopen(request, timeout=timeout) as response:
-                payload = response.read()
+                payload = response.read(MAX_RESPONSE_BYTES + 1)
             if not payload:
                 raise ValueError("World Bank API returned an empty response.")
+            if len(payload) > MAX_RESPONSE_BYTES:
+                raise ValueError("World Bank API response exceeds the configured 16 MiB safety limit.")
             return payload
         except HTTPError as exc:
             if exc.code not in RETRYABLE_HTTP_STATUSES:
