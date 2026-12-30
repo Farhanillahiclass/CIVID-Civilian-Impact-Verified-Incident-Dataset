@@ -13,7 +13,6 @@ import json
 import logging
 import math
 import os
-import re
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -21,6 +20,11 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+try:
+    from .country_codes import is_valid_country_iso3
+except ImportError:  # Direct execution: python scripts/<module>.py
+    from country_codes import is_valid_country_iso3
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "external" / "world_bank_wdi"
@@ -124,8 +128,12 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
         code = str(row.get("countryiso3code") or "").upper()
         year = row.get("date")
         # World Bank uses region.id == "NA" for aggregate groups such as income bands.
-        if region.get("id") == "NA" or not re.fullmatch(r"[A-Z]{3}", code):
+        if region.get("id") == "NA":
             continue
+        if not is_valid_country_iso3(code):
+            raise ValueError(
+                f"Unexpected non-ISO-3166 alpha-3 country code in World Bank row {row_index}: {code!r}"
+            )
         if not str(year).isdigit() or not (start_year <= int(year) <= end_year):
             continue
         output.append({
@@ -157,8 +165,8 @@ def write_snapshot(indicator: str, rows: list[dict], start_year: int, end_year: 
         country = str(row.get("country_name") or "").strip()
         code = str(row.get("country_iso3") or "").strip()
         year = row.get("year")
-        if not country or not re.fullmatch(r"[A-Z]{3}", code):
-            raise ValueError(f"Snapshot row {line} has invalid country metadata.")
+        if not country or not is_valid_country_iso3(code):
+            raise ValueError(f"Snapshot row {line} has invalid ISO 3166 country metadata.")
         if isinstance(year, bool) or not isinstance(year, int) or not start_year <= year <= end_year:
             raise ValueError(f"Snapshot row {line} has an invalid year.")
         if row.get("indicator_code") != indicator:

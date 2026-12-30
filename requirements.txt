@@ -1,2 +1,3 @@
 # Core dependencies for validation, intake manifests and synthetic tests
 pandas>=2.0
+pycountry>=24.6.1

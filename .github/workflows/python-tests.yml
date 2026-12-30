@@ -38,6 +38,11 @@ jobs:
       - name: Compile Python modules
         run: python -m compileall -q scripts tests
 
+      - name: Verify direct CLI entry points
+        run: |
+          python scripts/acquire_world_bank_wdi.py --help >/dev/null
+          python scripts/build_aggregate_exports.py --help >/dev/null
+
       - name: Lint Python scripts and tests
         run: ruff check --select E4,E7,E9,F scripts tests
       - name: Verify source coverage dashboard is up to date

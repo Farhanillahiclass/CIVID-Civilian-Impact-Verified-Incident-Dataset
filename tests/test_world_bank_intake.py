@@ -148,6 +148,31 @@ class WorldBankIntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Indicator unavailable"):
                 intake.fetch_page("https://example.invalid/test")
 
+
+    def test_rejects_unknown_three_letter_code_from_non_aggregate_region(self):
+        payload = [
+            {"pages": 1},
+            [{
+                "country": {"value": "High income", "id": "HIC", "region": {"id": "AFR"}},
+                "countryiso3code": "HIC",
+                "date": "2020",
+                "indicator": {"value": "Population"},
+                "value": 1,
+            }],
+        ]
+        with patch.object(intake, "urlopen", return_value=self.response(payload)):
+            with self.assertRaisesRegex(ValueError, "non-ISO-3166"):
+                intake.fetch_indicator("SP.POP.TOTL", 1900, 2026)
+
+    def test_snapshot_writer_rejects_unknown_three_letter_country_code(self):
+        rows = self.sample_rows()
+        rows[0]["country_iso3"] = "HIC"
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(intake, "OUTPUT", Path(directory)):
+                with self.assertRaisesRegex(ValueError, "ISO 3166"):
+                    intake.write_snapshot("SP.POP.TOTL", rows, 1900, 2026)
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
     def test_forcibly_displaced_indicator_is_supported(self):
         self.assertIn("SM.POP.FDIP", intake.INDICATORS)
         self.assertEqual(intake.INDICATORS["SM.POP.FDIP"][0], "forcibly_displaced_people")
