@@ -64,14 +64,13 @@ tests/               Synthetic unit tests; no live third-party data required
 Python 3.12 or newer is recommended. From the repository root:
 
 ```bash
-python -m pip install -r requirements.txt
+bash setup.sh
 python -m unittest discover -s tests -v
-python scripts/validate_dataset.py
 python scripts/audit_intake_manifests.py
 python scripts/generate_source_coverage_dashboard.py
 ```
 
-The tests use synthetic fixtures. The intake-manifest audit only checks local file integrity and declared metadata; it does not approve datasets or establish factual accuracy.
+The tests use synthetic fixtures. The intake-manifest audit only checks local file integrity and declared metadata; it does not approve datasets or establish factual accuracy. Optional source adapters require the additional packages in `requirements-data-intake.txt`.
 
 ### Optional World Bank aggregate intake
 
