@@ -44,10 +44,13 @@ jobs:
           python scripts/build_aggregate_exports.py --help >/dev/null
 
       - name: Lint Python scripts and tests
-        run: ruff check --select E4,E7,E9,F scripts tests
-      - name: Verify source coverage dashboard is up to date
+        run: python -m ruff check --select E4,E7,E9,F scripts tests
+      - name: Verify generated dashboards and catalogue index are up to date
         run: |
           python scripts/generate_source_coverage_dashboard.py
+          python scripts/generate_dataset_catalog_index.py
           test -s output/source_coverage.html
+          test -s docs/DATASET_CATALOG_INDEX.md
           grep -q "CIVID — Public Source Coverage" output/source_coverage.html
-          git diff --exit-code -- output/source_coverage.html
+          grep -q "**Catalogue records:** 153" docs/DATASET_CATALOG_INDEX.md
+          git diff --exit-code -- output/source_coverage.html docs/DATASET_CATALOG_INDEX.md
