@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #80 (`2a4841324e9139197f2642f5444a839e1385a309`)
+**Current baseline:** `master` after PR #81 (`0cf98ada06c55d9e6af8b3090a791f257dca58e7`)
 
 ## Current public scope
 
@@ -38,6 +38,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Both aggregate acquisition clients reject non-HTTPS redirects before reading response bodies.
 - Dashboard CSV export neutralizes cells beginning with spreadsheet formula characters while preserving UTF-8 and CSV row formatting.
 - GitHub Actions validates the retained Bash setup and local-data status scripts with `bash -n`.
+- GitHub Actions checks installed Python dependency consistency with `pip check` and patch whitespace with `git diff --check`.
 - Setup and operations guidance in [OPERATIONS_AND_TROUBLESHOOTING.md](OPERATIONS_AND_TROUBLESHOOTING.md).
 - Initial repository audit and cleanup history in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
 - Registry readiness and retained-file audit in [REGISTRY_READINESS_AUDIT.md](REGISTRY_READINESS_AUDIT.md): 153 catalogue leads, 119 SDG indicator families, no committed third-party raw data and no clearly disposable retained files.
@@ -86,7 +87,8 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #77 rejected non-HTTPS redirects in both aggregate acquisition clients; PR workflow run #175 and master push run #176 passed.
 - PR #78 added licence-note display/filtering and licence-aware CSV export; PR workflow run #178 passed 129 unit tests, compilation, CLI checks, Ruff and generated-artifact reproducibility.
 - PR #79 hardened filtered CSV exports against spreadsheet-formula injection, reconciled the current development-status document and added Bash syntax checks; PR workflow run #182 and master push run #183 passed.
-- PR #80 documented the official UN SDG API technical path and the separate source-specific licensing gate; PR workflow run #184 passed.
+- PR #80 documented the official UN SDG API technical path and the separate source-specific licensing gate; PR workflow run #184 and master push run #185 passed.
+- PR #81 reconciled the README and development status, added local dashboard serving instructions and linked the SDG API feasibility review; PR workflow run #187 and master push run #188 passed.
 
 ## Remaining engineering milestones
 
