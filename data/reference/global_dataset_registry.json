@@ -1,84 +1,10 @@
 {
-  "registry_version": "1.0",
+  "registry_version": "1.1",
   "reviewed_on": "2026-12-30",
-  "status": "discovery_only",
-  "coverage_note": "Historical conflict coverage can be assembled from H-DATA country-year (1816-1945), PRIO historical conflict-year series (1900-2008), UCDP/PRIO conflict-year (1946-2025), and UCDP country-year aggregates (1989-2025). 2026 observations are provisional and incomplete; no single source provides a complete 1900-2026 series.",
-  "import_policy": "No third-party rows may be promoted without provenance, licence, schema, overlap, privacy and human review.",
+  "status": "aggregate_discovery_only",
+  "coverage_note": "The registry contains discovery leads for national country/year and country/indicator/period aggregate series only. Coverage varies by publisher, indicator, geography and reporting period. No catalogue entry implies a dataset has been downloaded, independently verified, licensed for redistribution or approved for publication.",
+  "import_policy": "Only national country/year or country/indicator/period aggregate series may be considered. Require source provenance, licence, definitions, coverage, units, reporting periods, estimation flags, overlap review and human approval. Exclude event, conflict-year-only, person, victim, social-media, precise-location, route, site and operational datasets.",
   "datasets": [
-    {
-      "id": "ucdp_ged_global_26_1",
-      "domain": "conflict",
-      "platform": "official",
-      "publisher": "UCDP",
-      "title": "UCDP Georeferenced Event Dataset Global 26.1",
-      "coverage": "global 1989-2025",
-      "unit": "event",
-      "licence": "CC BY 4.0; retain required citations",
-      "url": "https://ucdp.uu.se/downloads/",
-      "status": "excluded_event_level_for_civid_public_intake",
-      "public_geography": "country_or_broad_admin_only",
-      "intake_scope": "Not approved for acquisition in this project; use reviewed country-year or conflict-year aggregate products instead."
-    },
-    {
-      "id": "ucdp_prio_acd_26_1",
-      "domain": "conflict",
-      "platform": "official",
-      "publisher": "UCDP/PRIO",
-      "title": "UCDP/PRIO Armed Conflict Dataset 26.1",
-      "coverage": "global 1946-2025",
-      "unit": "conflict_year",
-      "licence": "CC BY 4.0; retain required citations",
-      "url": "https://ucdp.uu.se/downloads/",
-      "status": "priority_pending_authorized_acquisition"
-    },
-    {
-      "id": "cow_war_data_kaggle_mirror",
-      "domain": "conflict",
-      "platform": "kaggle",
-      "publisher": "Correlates of War; community mirror",
-      "title": "COW War Data",
-      "coverage": "advertised 1816-2007",
-      "unit": "requires_codebook_review",
-      "licence": "upstream and mirror terms unverified",
-      "url": "https://www.kaggle.com/mexwell/cow-war-data",
-      "status": "discovery_only"
-    },
-    {
-      "id": "acled_african_conflicts_kaggle_mirror",
-      "domain": "conflict",
-      "platform": "kaggle",
-      "publisher": "ACLED; community mirror",
-      "title": "ACLED African Conflicts 1997-2017",
-      "coverage": "advertised Africa 1997-2017",
-      "unit": "event",
-      "licence": "ACLED reuse/redistribution permission not confirmed",
-      "url": "https://www.kaggle.com/datasets/jboysen/african-conflicts/data",
-      "status": "blocked_pending_permission"
-    },
-    {
-      "id": "global_war_battle_deaths_kaggle",
-      "domain": "conflict",
-      "platform": "kaggle",
-      "publisher": "community uploader; upstream unclear",
-      "title": "Global War and Battle Deaths 1946-2025",
-      "coverage": "advertised 1946-2025",
-      "unit": "summary_requires_methodology",
-      "licence": "unverified",
-      "url": "https://www.kaggle.com/datasets/abidhussai512/global-war-and-battle-deaths-dataset-19462025",
-      "status": "low_confidence_discovery_only"
-    },
-    {
-      "id": "pak_conflict_events_hf",
-      "domain": "conflict",
-      "platform": "huggingface",
-      "publisher": "community mirror derived from UCDP GED",
-      "title": "Pakistan conflict events",
-      "coverage": "advertised Pakistan 1989-2025",
-      "unit": "event_subset",
-      "licence": "card declares CC BY 4.0; verify upstream attribution",
-      "url": "https://huggingface.co/datasets/junaid008/pak_conflict_events",
-      "status": "schema_comparison_only"
-    },
     {
       "id": "who_gho",
       "domain": "health",
@@ -117,117 +43,6 @@
       "url": "https://huggingface.co/datasets/junaid008/pak_health_indicators",
       "status": "local_intake_script_added_pending_download",
       "intake_scope": "national_country_year_aggregates"
-    },
-    {
-      "id": "emdat",
-      "domain": "disaster",
-      "platform": "official",
-      "publisher": "CRED/UCLouvain",
-      "title": "EM-DAT International Disaster Database",
-      "coverage": "global 1900-present",
-      "unit": "disaster_country_level",
-      "licence": "non-commercial access under EM-DAT terms; verify current conditions",
-      "url": "https://doc.emdat.be/",
-      "status": "priority_pending_authorized_access"
-    },
-    {
-      "id": "usgs_significant_earthquakes_kaggle",
-      "domain": "disaster",
-      "platform": "kaggle",
-      "publisher": "USGS; Kaggle publisher account",
-      "title": "Significant Earthquakes 1965-2016",
-      "coverage": "global 1965-2016; thresholded",
-      "unit": "earthquake_event",
-      "licence": "Kaggle card declares CC0; verify original archive",
-      "url": "https://www.kaggle.com/usgs/earthquake-database",
-      "status": "candidate_pending_checksum_schema_review"
-    },
-    {
-      "id": "impactmesh_flood_hf",
-      "domain": "disaster",
-      "platform": "huggingface",
-      "publisher": "IBM/DLR/ESA Phi-lab",
-      "title": "ImpactMesh-Flood",
-      "coverage": "global 206 flood events",
-      "unit": "remote_sensing_sample",
-      "licence": "card declares CC BY 4.0; verify component attribution",
-      "url": "https://huggingface.co/datasets/ibm-esa-geospatial/ImpactMesh-Flood",
-      "status": "research_only"
-    },
-    {
-      "id": "worldfloods_hf",
-      "domain": "disaster",
-      "platform": "huggingface",
-      "publisher": "TACO Foundation",
-      "title": "WorldFloods",
-      "coverage": "global flood events 2016-2023",
-      "unit": "remote_sensing_sample",
-      "licence": "CC BY-NC 4.0",
-      "url": "https://huggingface.co/datasets/tacofoundation/worldfloods",
-      "status": "noncommercial_research_only"
-    },
-    {
-      "id": "crisismmd_hf",
-      "domain": "disaster",
-      "platform": "huggingface",
-      "publisher": "Qatar Computing Research Institute",
-      "title": "CrisisMMD",
-      "coverage": "seven disasters in 2017",
-      "unit": "social_media_post_annotation",
-      "licence": "CC BY-NC-SA 4.0; privacy/ethics review required",
-      "url": "https://huggingface.co/datasets/QCRI/CrisisMMD",
-      "status": "raw_content_not_for_public_import"
-    },
-    {
-      "id": "unhcr_refugee_data_kaggle",
-      "domain": "displacement",
-      "platform": "kaggle",
-      "publisher": "UNHCR",
-      "title": "UNHCR Refugee Data",
-      "coverage": "historical; series-specific",
-      "unit": "country_year_and_country_pair_series",
-      "licence": "Kaggle card declares CC BY-SA 4.0; confirm current UNHCR terms",
-      "url": "https://www.kaggle.com/unitednations/refugee-data",
-      "status": "local_intake_script_added_pending_download",
-      "intake_scope": "annual_country_aggregates_only"
-    },
-    {
-      "id": "unhcr_refugee_stats_hf",
-      "domain": "displacement",
-      "platform": "huggingface",
-      "publisher": "community mirror of UNHCR API",
-      "title": "UNHCR Refugee Population Statistics",
-      "coverage": "global; series-specific",
-      "unit": "origin_asylum_country_year",
-      "licence": "card declares CC BY 4.0 subject to UNHCR terms",
-      "url": "https://huggingface.co/datasets/yuiseki/unhcr-refugee-stats",
-      "status": "local_intake_script_added_pending_download",
-      "intake_scope": "population_country_pair_year_subset"
-    },
-    {
-      "id": "idmc_pak_disaster_displacement_hf",
-      "domain": "displacement",
-      "platform": "huggingface",
-      "publisher": "IDMC/HDX; community repackaging",
-      "title": "Pakistan disaster displacement",
-      "coverage": "Pakistan 2008-2025",
-      "unit": "disaster_displacement_event",
-      "licence": "card declares CC BY 3.0 IGO; verify source terms",
-      "url": "https://huggingface.co/datasets/junaid008/pak_disaster_displacement",
-      "status": "validation_lead_only"
-    },
-    {
-      "id": "worldbank_wdi_hf",
-      "domain": "health",
-      "platform": "huggingface",
-      "publisher": "World Bank; community snapshot",
-      "title": "World Development Indicators 2026-10-01",
-      "coverage": "264 economies, indicator-specific, 1960-2025",
-      "unit": "economy_indicator_year",
-      "licence": "CC BY 4.0 declared; retain World Bank attribution and dispute terms",
-      "url": "https://huggingface.co/datasets/yuiseki/worldbank-wdi",
-      "status": "local_intake_script_added_pending_download",
-      "intake_scope": "seven_selected_health_indicators_only"
     },
     {
       "id": "asia_owid_disaster_impact_hf",
@@ -269,19 +84,6 @@
       "intake_scope": "life_expectancy_indicator_only"
     },
     {
-      "id": "unhcr_official_refugee_data_api",
-      "domain": "displacement",
-      "platform": "official_api",
-      "publisher": "UNHCR",
-      "title": "UNHCR Refugee Data Portal API",
-      "coverage": "global; series-specific, historical population statistics and related displacement series",
-      "unit": "country_year_or_country_pair_year_aggregate",
-      "licence": "UNHCR data terms and attribution apply; review series metadata and use conditions before acquisition",
-      "url": "https://api-data.unhcr.org/api/v0",
-      "status": "priority_pending_series_metadata_and_terms",
-      "intake_scope": "official published aggregate series only; exclude demographic or subnational fields unless separately reviewed"
-    },
-    {
       "id": "who_global_health_observatory_api",
       "domain": "health",
       "platform": "official_api",
@@ -319,19 +121,6 @@
       "url": "https://ec.europa.eu/eurostat/api/dissemination/",
       "status": "discovery_only_pending_dataset_selection_and_terms",
       "intake_scope": "country-year aggregates only; avoid subnational geography"
-    },
-    {
-      "id": "adb_asia_pacific_key_indicators",
-      "domain": "development_and_health_context",
-      "platform": "official_api",
-      "publisher": "Asian Development Bank",
-      "title": "ADB Key Indicators Database and Data Library",
-      "coverage": "Asia and Pacific; member-economy and indicator coverage varies",
-      "unit": "economy_indicator_year",
-      "licence": "review dataset-specific licence, attribution and API terms",
-      "url": "https://kidb.adb.org/api",
-      "status": "discovery_only_pending_dataset_selection_and_terms",
-      "intake_scope": "national economy-year aggregates only"
     },
     {
       "id": "cepalstat_lac_open_data_api",
@@ -438,32 +227,6 @@
       "intake_scope": "country-year conflict participation indicators; do not acquire war-level or event-level extracts"
     },
     {
-      "id": "prio_battle_deaths_1900_2008",
-      "domain": "conflict_impact",
-      "platform": "official_academic_dataset",
-      "publisher": "Peace Research Institute Oslo (PRIO)",
-      "title": "PRIO Battle Deaths Dataset v1 — Historical Series",
-      "coverage": "global 1900-2008",
-      "unit": "conflict_year_aggregate",
-      "licence": "PRIO citation required; verify version-specific terms and codebook",
-      "url": "https://www.prio.org/data/1",
-      "status": "priority_candidate_conflict_year_aggregate_only",
-      "intake_scope": "historical conflict-year aggregate only; no event-level detail; preserve uncertainty and coding differences"
-    },
-    {
-      "id": "ucdp_prio_armed_conflict_year_1946_2025",
-      "domain": "conflict_history",
-      "platform": "official_academic_dataset",
-      "publisher": "UCDP/PRIO",
-      "title": "UCDP/PRIO Armed Conflict Dataset 26.1",
-      "coverage": "global 1946-2025",
-      "unit": "conflict_year",
-      "licence": "CC BY 4.0; cite relevant publications",
-      "url": "https://ucdp.uu.se/downloads/",
-      "status": "priority_candidate_aggregate_only",
-      "intake_scope": "yearly conflict-level summaries only; no GED/event extracts"
-    },
-    {
       "id": "ucdp_country_year_organized_violence_1989_2025",
       "domain": "conflict_impact",
       "platform": "official_academic_dataset",
@@ -475,19 +238,6 @@
       "url": "https://ucdp.uu.se/downloads/",
       "status": "priority_candidate_country_year_only",
       "intake_scope": "country-year aggregates only; excludes georeferenced incident rows"
-    },
-    {
-      "id": "ucdp_battle_deaths_conflict_1989_2023",
-      "domain": "conflict_impact",
-      "platform": "official_academic_dataset",
-      "publisher": "UCDP",
-      "title": "UCDP Battle-Related Deaths Dataset 26.1 — Conflict Level",
-      "coverage": "global 1989-2023",
-      "unit": "conflict_year_aggregate",
-      "licence": "CC BY 4.0; cite relevant publications",
-      "url": "https://ucdp.uu.se/downloads/",
-      "status": "priority_candidate_conflict_year_aggregate_only",
-      "intake_scope": "conflict-level annual aggregates only; do not use dyad/event detail"
     },
     {
       "id": "emdat_hdx_country_profiles_1900_present",
@@ -553,19 +303,6 @@
       "url": "https://data.humdata.org/",
       "status": "discovery_only_country_coverage_candidate",
       "intake_scope": "Published national aggregates only; reject event-level, precise-location and personal datasets"
-    },
-    {
-      "id": "unhcr_refugee_data_finder",
-      "domain": "displacement",
-      "platform": "official_portal",
-      "publisher": "UNHCR",
-      "title": "UNHCR Refugee Data Finder and API",
-      "coverage": "Country and population-pair series vary; review Palestine, Iran and Sudan separately",
-      "unit": "country_year_or_origin_asylum_country_year_aggregate",
-      "licence": "UNHCR dataset terms and series attribution apply",
-      "url": "https://www.unhcr.org/refugee-statistics/",
-      "status": "discovery_only_country_coverage_candidate",
-      "intake_scope": "Published country-level refugee and asylum aggregates only"
     },
     {
       "id": "who_gho_country_indicators",
@@ -750,50 +487,49 @@
       "intake_scope": "National prevalence indicators for undernourishment and moderate/severe food insecurity only. Preserve three-year reference windows, uncertainty and estimates; do not treat map classes as precise values."
     }
   ],
-  "intake_note": "Acquisition remains local-only. Only country-year, country-day health, and conflict-year aggregate products may be considered. Event-level conflict records, precise incident locations, person-level records and social media content are out of scope. All datasets require terms, schema, provenance and overlap review. New FAO SOFI 2026 and WFP HungerMap LIVE entries are discovery leads only; no downloads or verification are implied. See source coverage notes and review source terms and model/estimate flags before acquisition.",
+  "intake_note": "Acquisition is local-only. Keep each source separate and retain its original definitions, units, reporting period, revisions and model/estimate flags. Reject event-level, person-level, social-media, precise-location, route, site-level and operational material. Discovery leads are not downloads or verified datasets. Do not combine sources or treat missing values as zero.",
   "priority_geographic_review": {
     "reviewed_on": "2026-12-30",
-    "purpose": "Improve country-level historical and humanitarian coverage for Palestine, Iran and Sudan without implying that any single source is complete.",
+    "purpose": "Improve national aggregate indicator coverage for Palestine, Iran and Sudan without implying complete coverage or source verification.",
     "countries": [
       {
         "name": "Palestine",
         "source_keys": [
-          "OCHA/HDX country and humanitarian needs aggregates",
-          "UNRWA published Palestine refugee aggregates",
-          "World Bank country-year indicators where the territorial series is available"
+          "World Bank country-year indicators where the territorial series is available",
+          "WHO and UN agency published national aggregate indicators",
+          "OCHA published country-level needs and funding aggregates"
         ],
         "caveats": [
-          "Keep UNRWA and UNHCR mandates distinct; UNHCR refugee totals do not include people served under UNRWA mandate in its areas of operation.",
-          "Preserve source geography and historical naming; do not silently map territories to another country code."
+          "Preserve each publisher's geography, historical naming and territorial definitions.",
+          "Do not infer zero impact from a missing indicator or unavailable series."
         ]
       },
       {
         "name": "Iran",
         "source_keys": [
-          "UNHCR population statistics by country of asylum/origin",
           "World Bank country-year indicators",
-          "OCHA/HDX published humanitarian context datasets where available"
+          "WHO published national health indicators",
+          "UN and development-agency country-year aggregates"
         ],
         "caveats": [
-          "Verify country and year coverage for each indicator; absence from a humanitarian response plan is not evidence of zero impact.",
+          "Verify country and year coverage for every indicator.",
           "Do not infer conflict classification from religion, ethnicity or population identity."
         ]
       },
       {
         "name": "Sudan",
         "source_keys": [
-          "OCHA/HDX published humanitarian needs and population aggregates",
-          "IOM DTM published displacement aggregates",
-          "UNHCR population statistics",
-          "World Bank country-year indicators"
+          "OCHA published national needs and funding aggregates",
+          "IOM published national displacement aggregates",
+          "World Bank and WHO country-year indicators"
         ],
         "caveats": [
-          "Prefer national or broad administrative aggregates only after privacy and source-term review.",
-          "Do not ingest access/security coordinates, site-level lists, routes or operational movement details."
+          "Use national aggregate summaries only after privacy and source-term review.",
+          "Exclude site-level, route, point and individual movement information."
         ]
       }
     ],
-    "acquisition_policy": "Discovery and coverage planning only. No country-specific dataset is approved for automatic download by this entry. Confirm exact dataset, unit, time coverage, licence, attribution, privacy, schema and duplicate lineage before adding an adapter.",
-    "visual_policy": "Use source-attributed charts, country-level summary maps and non-identifying explanatory infographics. Do not publish identifiable people, raw conflict-scene photographs, graphic material, exact incident locations or operational imagery."
+    "acquisition_policy": "Discovery and coverage planning only. Confirm exact dataset, unit, time coverage, licence, attribution, privacy, schema and duplicate lineage before adding an adapter. No source is approved for automatic download by this review.",
+    "visual_policy": "Use source-attributed country-level aggregate charts and non-identifying explanatory illustrations. Do not publish incident maps, identifiable people, raw conflict-scene photographs, graphic material, exact incident locations or operational imagery."
   }
 }
