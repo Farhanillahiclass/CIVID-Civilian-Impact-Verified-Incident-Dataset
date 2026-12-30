@@ -45,7 +45,7 @@ final publication review
 
 The export gate accepts one approved local country/year snapshot at a time. It writes only an allowlisted aggregate schema to exports/aggregate/, never reads legacy phase tables, and refuses overwrites. Approval metadata is a workflow gate, not proof of source accuracy.
 
-See [Project audit and delivery roadmap](docs/PROJECT_AUDIT_AND_ROADMAP.md), [Global conflict monitoring dashboard specification](docs/GLOBAL_CONFLICT_MONITORING_DASHBOARD.md), [Registry readiness audit](docs/REGISTRY_READINESS_AUDIT.md), [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [Local dataset inventory](docs/LOCAL_DATASET_INVENTORY.md), [UNHCR source review](docs/UNHCR_DATA_REVIEW.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), [SDG API feasibility and licensing gate](docs/SDG_API_FEASIBILITY.md), [Operations and troubleshooting](docs/OPERATIONS_AND_TROUBLESHOOTING.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
+See [Project audit and delivery roadmap](docs/PROJECT_AUDIT_AND_ROADMAP.md), [Global conflict monitoring dashboard specification](docs/GLOBAL_CONFLICT_MONITORING_DASHBOARD.md), [Public news ingestion](docs/PUBLIC_NEWS_INGESTION.md), [Registry readiness audit](docs/REGISTRY_READINESS_AUDIT.md), [Aggregate export gate](docs/AGGREGATE_EXPORT_GATE.md), [Data intake guide](docs/DATA_INTAKE_GUIDE.md), [Local dataset inventory](docs/LOCAL_DATASET_INVENTORY.md), [UNHCR source review](docs/UNHCR_DATA_REVIEW.md), [World Bank intake](docs/WORLD_BANK_INTAKE.md), [UN SDG indicator-family catalogue](docs/SDG_INDICATOR_CATALOG.md), [SDG API feasibility and licensing gate](docs/SDG_API_FEASIBILITY.md), [Operations and troubleshooting](docs/OPERATIONS_AND_TROUBLESHOOTING.md), and [Development status](docs/DEVELOPMENT_STATUS.md).
 
 ## Public source catalogue
 
@@ -59,7 +59,7 @@ data/external/       Local-only third-party aggregate snapshots (Git-ignored)
 data/reference/      Public source registry and controlled reference metadata
 docs/                Scope, methodology, provenance and review guidance
 exports/aggregate/   Generated aggregate-only outputs (not auto-published)
-output/              Reproducible source-coverage dashboard
+output/              Reproducible dashboard; local news cache is Git-ignored
 schema/              Data contracts used by validators and intake tools
 scripts/             Acquisition, auditing, validation and export tools
 tests/               Synthetic unit tests; no live third-party data required
@@ -103,6 +103,17 @@ python -m unittest tests.test_world_bank_intake -v
 ```
 
 Downloaded snapshots remain local and pending human review. See [World Bank intake](docs/WORLD_BANK_INTAKE.md) and [Data intake guide](docs/DATA_INTAKE_GUIDE.md). The optional source adapters require requirements-data-intake.txt.
+
+## Public news briefing (initial ingestion milestone)
+
+The public-news adapter fetches enabled RSS/Atom headline feeds and writes a local link-only cache. It is separate from the aggregate research pipeline and does not verify claims or ingest article bodies.
+
+```bash
+python scripts/fetch_public_news.py --help
+python scripts/fetch_public_news.py
+```
+
+The default cache is `output/news_feed.json` and is Git-ignored. The source registry is `data/reference/news_sources.json`; only UN News is enabled initially. Other candidate publishers remain disabled until their current reuse terms are reviewed. See [Public news ingestion](docs/PUBLIC_NEWS_INGESTION.md) for source policy, cache states, limits and tests. The cache is local runtime output, not a committed dataset or live service endpoint.
 
 ## Export safety
 
