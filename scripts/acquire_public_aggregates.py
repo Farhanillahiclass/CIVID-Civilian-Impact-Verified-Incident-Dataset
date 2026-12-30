@@ -10,13 +10,17 @@ import argparse
 import hashlib
 import io
 import json
+import logging
 import os
 import re
 import sys
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 # Keep third-party caches on the CIVID drive, not the Windows C: profile.
@@ -27,6 +31,42 @@ os.environ["HF_HUB_CACHE"] = str(CACHE_ROOT / "huggingface" / "hub")
 os.environ["HF_DATASETS_CACHE"] = str(CACHE_ROOT / "huggingface" / "datasets")
 os.environ["KAGGLEHUB_CACHE"] = str(CACHE_ROOT / "kagglehub")
 OUTPUT_ROOT = ROOT / "data" / "external"
+LOGGER = logging.getLogger(__name__)
+RETRYABLE_HTTP_STATUSES = {408, 425, 429, 500, 502, 503, 504}
+MAX_SOURCE_RESPONSE_BYTES = 512 * 1024 * 1024
+
+
+def fetch_source_bytes(url: str, *, timeout: int = 60, attempts: int = 3) -> bytes:
+    """Fetch an HTTPS source with bounded retries for transient network failures."""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        raise ValueError("Source downloads require an absolute HTTPS URL.")
+    if isinstance(attempts, bool) or not isinstance(attempts, int) or attempts < 1:
+        raise ValueError("attempts must be a positive integer.")
+    request = Request(url, headers={"User-Agent": "CIVID-research/1.0"})
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                payload = response.read()
+            if not payload:
+                raise ValueError("Source returned an empty response.")
+            if len(payload) > MAX_SOURCE_RESPONSE_BYTES:
+                raise ValueError("Source response exceeds the configured 512 MiB safety limit.")
+            return payload
+        except HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_STATUSES:
+                raise
+            last_error = exc
+        except (URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+        if attempt + 1 < attempts:
+            delay = 0.5 * (2 ** attempt)
+            LOGGER.warning(
+                "Transient source download failure; retry %s/%s in %.1f seconds.",
+                attempt + 1, attempts, delay,
+            )
+            time.sleep(delay)
+    raise RuntimeError(f"Source download failed after {attempts} attempts: {url}") from last_error
 
 SOURCES = {
     "hf-pak-health": {
@@ -328,10 +368,7 @@ def decode_hcd_csv(payload: bytes):
 
 def read_hcd_csv(url: str):
     """Download and decode the H-DATA country-year CSV."""
-    from urllib.request import urlopen
-
-    with urlopen(url, timeout=60) as response:
-        return decode_hcd_csv(response.read())
+    return decode_hcd_csv(fetch_source_bytes(url))
 
 
 def acquire_hcd_country_year() -> None:
@@ -347,7 +384,8 @@ def acquire_owid_covid() -> None:
     import pandas as pd
 
     metadata = SOURCES["owid-covid"]
-    frame = pd.read_csv(metadata["url"], low_memory=False)
+    payload = fetch_source_bytes(metadata["url"])
+    frame = pd.read_csv(io.BytesIO(payload), low_memory=False)
     required = {"iso_code", "location", "date"}
     if not required.issubset(frame.columns):
         raise ValueError(
