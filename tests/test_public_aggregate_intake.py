@@ -18,14 +18,35 @@ class AggregateSchemaTests(unittest.TestCase):
                 return self
             def __exit__(self, *args):
                 return False
-            def read(self):
-                return b"country_iso3,year,value\\nPAK,2020,1\\n"
+            def read(self, size=-1):
+                payload = b"country_iso3,year,value\\nPAK,2020,1\\n"
+                return payload if size < 0 else payload[:size]
 
         with patch.object(intake, "urlopen", side_effect=[URLError("temporary"), FakeResponse()]):
             with patch.object(intake.time, "sleep") as sleep:
                 payload = intake.fetch_source_bytes("https://example.org/data")
         self.assertIn(b"PAK", payload)
         sleep.assert_called_once_with(0.5)
+
+
+    def test_source_download_rejects_oversized_response_before_full_read(self):
+        from scripts import acquire_public_aggregates as intake
+
+        class OversizedResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self, size=-1):
+                self.requested_size = size
+                return b"x" * size
+
+        response = OversizedResponse()
+        with patch.object(intake, "MAX_SOURCE_RESPONSE_BYTES", 8):
+            with patch.object(intake, "urlopen", return_value=response):
+                with self.assertRaisesRegex(ValueError, "512 MiB safety limit"):
+                    intake.fetch_source_bytes("https://example.org/data")
+        self.assertEqual(response.requested_size, 9)
 
     def test_source_download_does_not_retry_permanent_http_errors(self):
         from scripts import acquire_public_aggregates as intake

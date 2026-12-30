@@ -16,8 +16,9 @@ class WorldBankIntakeTests(unittest.TestCase):
                 return self
             def __exit__(self, *args):
                 return False
-            def read(self):
-                return json.dumps(payload).encode("utf-8")
+            def read(self, size=-1):
+                encoded = json.dumps(payload).encode("utf-8")
+                return encoded if size < 0 else encoded[:size]
         return FakeResponse()
 
 
@@ -28,6 +29,24 @@ class WorldBankIntakeTests(unittest.TestCase):
                 result = intake.fetch_page("https://api.worldbank.org/test")
         self.assertEqual(result, payload)
         sleep.assert_called_once_with(0.5)
+
+
+    def test_world_bank_request_rejects_oversized_response(self):
+        class OversizedResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self, size=-1):
+                self.requested_size = size
+                return b"x" * size
+
+        response = OversizedResponse()
+        with patch.object(intake, "MAX_RESPONSE_BYTES", 8):
+            with patch.object(intake, "urlopen", return_value=response):
+                with self.assertRaisesRegex(ValueError, "16 MiB safety limit"):
+                    intake.fetch_url_bytes("https://api.worldbank.org/test")
+        self.assertEqual(response.requested_size, 9)
 
     def test_world_bank_request_does_not_retry_permanent_http_errors(self):
         error = HTTPError("https://api.worldbank.org/test", 404, "not found", {}, None)
@@ -75,8 +94,9 @@ class WorldBankIntakeTests(unittest.TestCase):
                 return self
             def __exit__(self, *args):
                 return False
-            def read(self):
-                return b"not-json"
+            def read(self, size=-1):
+                payload = b"not-json"
+                return payload if size < 0 else payload[:size]
 
         with patch.object(intake, "urlopen", return_value=InvalidJsonResponse()) as request:
             with patch.object(intake.time, "sleep") as sleep:
