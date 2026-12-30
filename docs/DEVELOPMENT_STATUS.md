@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no verified public data release is claimed.**  
 **Last reviewed:** 2026-12-30  
-**Current baseline:** `master` after PR #65 merge (`c9bc952cfb3b433a24bd518ab130d7d887afb9d6`)
+**Current baseline:** `master` after PR #66 merge (`7645f9cafa17f34d8dc89fd2a88b1b82b67b8c20`)
 
 ## Current public scope
 
@@ -28,6 +28,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Atomic aggregate CSV and provenance-sidecar publication with rollback on sidecar failure.
 - Dashboard regression test comparing committed HTML with the registry renderer.
 - Setup and operations guidance in [OPERATIONS_AND_TROUBLESHOOTING.md](OPERATIONS_AND_TROUBLESHOOTING.md).
+- ISO 3166 alpha-3 country/territory validation at World Bank acquisition and aggregate publication boundaries, including explicit `XKX` compatibility support and rejection of regional aggregates.
 - Initial repository audit and cleanup history in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
 
 ## Aggregate publication contract
@@ -64,16 +65,17 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #60 added bounded HTTPS retry handling; its pull-request workflow passed 92 unit tests, Python compilation, Ruff checks and dashboard reproducibility.
 - PR #61 corrected the SDG indicator-family code field.
 - PR #63 strengthened registry provenance and intake retry tests; its pull-request workflow passed 97 unit tests, Python compilation, Ruff checks and dashboard reproducibility. The subsequent master push workflow also passed.
-- The latest operations/CI documentation update passed PR workflow run #128. Master push run #129 was in progress at the time of this review; its final result must be checked before a release decision.
+- PR #64 modernized CI to Node 24-compatible `actions/checkout@v7` and `actions/setup-python@v7`, disabled persisted checkout credentials and added the operations guide; PR workflow run #128 and master push run #129 passed.
+- PR #66 added ISO 3166 country-code validation, dependency wiring, direct CLI smoke tests and regional-code rejection; PR workflow run #135 passed 105 unit tests, compilation, direct CLI checks, Ruff and dashboard reproducibility.
 
 ## Remaining engineering milestones
 
-1. Complete a file-by-file review of all retained acquisition, audit, repair, export and dashboard scripts.
-2. Verify that JSON Schemas and runtime validators enforce compatible contracts, including malformed and boundary inputs.
-3. Review dependency pins/ranges, setup behaviour and optional adapter installation for reproducible environments.
-4. Review public docs and generated dashboard for consistent source counts, scope labels, licence caveats and current commands.
-5. Add tests for any newly identified correctness or safety gaps.
-6. Run the complete CI suite on the final release candidate and confirm the master push workflow.
+1. [IN PROGRESS] Complete the remaining file-by-file review of retained acquisition, audit, repair, export and dashboard scripts.
+2. [IN PROGRESS] Finish cross-checking JSON Schemas and runtime validators for compatible malformed-input and boundary contracts.
+3. [DONE] Align core, Conda and optional intake dependencies; clean installation and all CLI smoke checks passed in CI.
+4. [DONE] Reconcile README, source catalogue, SDG index, dashboard, operations guide and development status for the current 153-record catalogue.
+5. [DONE for current identified gaps] Add registry, retry, ISO country-code and CLI-entry-point regression tests; 105 tests passed in PR workflow #135.
+6. [IN PROGRESS] Confirm the post-PR-66 master workflow and run the full suite again on the final candidate.
 7. Keep the project in research-software status until real source-level reviews and publication approvals exist; do not manufacture approved datasets to demonstrate the pipeline.
 
 ## Release criteria
