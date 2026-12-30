@@ -81,6 +81,14 @@ class AggregateExportTests(unittest.TestCase):
         with self.assertRaisesRegex(exports.ExportError, "positive integer"):
             exports.load_reviewed_snapshot(self.manifest_path, self.intake)
 
+
+    def test_accepts_timezone_aware_review_datetime(self):
+        self.manifest["human_review"]["reviewed_at"] = "2026-12-30T12:00:00Z"
+        self.save_manifest()
+        manifest, rows = exports.load_reviewed_snapshot(self.manifest_path, self.intake)
+        self.assertEqual(manifest["human_review"]["reviewed_at"], "2026-12-30T12:00:00Z")
+        self.assertEqual(len(rows), 1)
+
     def test_rejects_naive_review_datetime(self):
         self.manifest["human_review"]["reviewed_at"] = "2026-12-30T12:00:00"
         self.save_manifest()
