@@ -5,24 +5,25 @@
 
 ## Current public scope
 
-CIVID's public branch is being constrained to a safe, reproducible aggregate-research workflow. Public outputs are limited to country-level aggregate indicators and source-catalogue metadata. Event-level, person-level, victim-level, media/person imagery, precise incident locations and operational material are outside the public product scope.
+CIVID is a reproducible humanitarian research project limited to national country/year and country/indicator/period aggregate research, source-catalogue metadata, provenance controls and human-reviewed aggregate exports. Event-level, person-level, victim-level, imagery, precise incident locations, social-media intelligence and operational/tactical material are outside the public product scope.
 
-The current branch cleanup removes legacy phase tables, staging records, old detailed exports, notebooks and generated pages/images. This does not rewrite Git history or remove historical versions from earlier commits. Third-party raw aggregate snapshots remain local and Git-ignored.
+The public tree cleanup was merged in PR #57. It removed obsolete detailed-data scripts, adapters, schemas, configurations, tests and documentation without rewriting Git history. Third-party raw aggregate snapshots remain local and Git-ignored.
 
 ## Implemented capabilities
 
-- Source registry and searchable source-coverage dashboard. Catalogue counts represent metadata leads only, not downloaded, verified or approved datasets.
+- Aggregate-only source registry and searchable source-coverage dashboard.
+- 119 UN SDG indicator-family discovery leads plus 34 other source records; these are catalogue records, not downloaded datasets.
 - Local-only aggregate acquisition with source-specific manifests and checksums.
 - World Bank WDI aggregate intake with response and metadata validation.
 - Intake-manifest auditing for path containment, checksum, row count and CSV structure.
 - Non-destructive manifest column repair tooling.
 - Synthetic unit tests for validation, intake, registry contracts and export safety.
 - Fail-closed legacy export entry point.
-- Separate aggregate-only export gate requiring an explicit approved status and human-review metadata.
-- Public source registry restricted to national country/year and country/indicator/period aggregate discovery leads.
+- Separate aggregate-only export gate requiring explicit approval and human-review metadata.
 - Aggregate row, local intake manifest and approved publication manifest JSON Schemas.
-- No-overwrite local acquisition writers for both the general adapter and World Bank adapter.
-- Dashboard regression test that compares the committed HTML with the registry renderer.
+- No-overwrite local acquisition writers.
+- Dashboard regression test comparing committed HTML with the registry renderer.
+- Repository audit recorded in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
 
 ## Aggregate publication contract
 
@@ -52,24 +53,25 @@ The export gate writes only allowlisted aggregate columns. Blank values remain b
 - PR #51 disabled the legacy detailed export builder.
 - PR #52 added the aggregate-only export gate and synthetic tests.
 - PR #53 removed an initial set of legacy public artifacts.
-- PR #54 merged the aggregate gate after that cleanup. Its branch was based on an earlier state and reintroduced legacy paths; this was detected in the live-tree audit and is being corrected in the current cleanup branch.
-- The Python unit-test workflow is defined in `.github/workflows/python-tests.yml`. A change is considered CI-verified only when a matching GitHub Actions run reports success. No local test pass is claimed by this document.
+- PR #54 was followed by a live-tree audit that detected legacy paths reintroduced from an earlier branch.
+- PR #57 retired the obsolete detailed-data implementation and merged after its GitHub Actions test workflow succeeded.
+- The latest master commit still requires a fresh full-suite run after the catalogue expansion. No local test pass is claimed.
 
-## Development milestones
+## Remaining milestones
 
-1. Restore the aggregate-only public repository boundary and update top-level documentation.
-2. Harden aggregate export atomicity, metadata validation and malformed-input handling.
-3. Retire legacy detailed-data scripts, schemas, configuration files and documentation that no longer belong to the aggregate product.
-4. Align the source registry, intake documentation and dashboard claims.
-5. Add automated safety, schema and reproducibility checks to CI without changing repository permissions or secrets.
-6. Complete setup, troubleshooting, release and maintainer documentation.
-7. Verify the complete test suite and release checks on GitHub Actions before declaring completion.
+1. Expand and deduplicate source catalogue metadata while retaining accurate discovery-only labels.
+2. Add stronger registry contracts for indicator-family codes, aliases, and metadata quality.
+3. Review aggregate acquisition error handling, retries, manifests, and path safety.
+4. Review aggregate export atomicity, metadata validation and malformed-input handling.
+5. Reconcile registry, schemas, docs and dashboard claims.
+6. Complete setup, troubleshooting and maintainer documentation.
+7. Run the complete test suite and dashboard reproducibility checks on the final candidate commit.
 
 ## Release criteria
 
 A release is not ready until:
 - The current public tree contains no legacy detailed data or generated artifacts.
-- The aggregate export gate and its failure paths are covered by synthetic tests.
+- The aggregate export gate and failure paths are covered by synthetic tests.
 - All supported scripts have clear scope, input/output contracts and safe failure behavior.
 - Registry, schemas, docs and dashboard descriptions agree.
 - The complete CI suite passes on the exact release candidate commit.
