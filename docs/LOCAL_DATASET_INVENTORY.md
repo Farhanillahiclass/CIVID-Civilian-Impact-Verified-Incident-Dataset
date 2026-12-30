@@ -12,7 +12,7 @@ From the repository root:
 python scripts/inventory_local_datasets.py
 ```
 
-The command recursively finds `*.manifest.json` files under `data/external/`, validates each using the existing intake-manifest audit, counts status and integrity states, and reports duplicate content by SHA-256. It also screens manifest-declared column names for obvious person/contact identifiers, precise locations, event-level fields, free text, country-pair fields and subnational fields. The screen does not read or print data values. It flags a country-of-origin/country-of-asylum pair only when both dimensions appear together; one national country dimension alone is not classified as a pair. It does not edit files, make network requests, approve datasets or publish anything.
+The command recursively finds `*.manifest.json` files under `data/external/`, validates each using the existing intake-manifest audit, counts status and integrity states, and reports duplicate content by SHA-256. It reads only the first CSV row (the header) and screens the actual field names for obvious person/contact identifiers, precise locations, event-level fields, free text, country-pair fields and subnational fields. It also compares the actual header with the manifest's declared columns and flags mismatches or missing/unreadable headers. The screen does not read or print data values. It flags a country-of-origin/country-of-asylum pair only when both dimensions appear together; one national country dimension alone is not classified as a pair. It does not edit files, make network requests, approve datasets or publish anything.
 
 For machine-readable output:
 
