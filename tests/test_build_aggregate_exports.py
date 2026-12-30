@@ -20,7 +20,7 @@ class AggregateExportTests(unittest.TestCase):
         self.output = self.root / "output"
         self.data = self.intake / "sample.csv"
         self.rows = [
-            {"country_name": "Example", "country_iso3": "AAA", "year": "2020",
+            {"country_name": "Pakistan", "country_iso3": "PAK", "year": "2020",
              "indicator_code": "TEST.1", "indicator_name": "Test indicator",
              "value": "", "unit": "persons"},
         ]
@@ -84,6 +84,14 @@ class AggregateExportTests(unittest.TestCase):
         self.manifest["columns"] = [*exports.SOURCE_COLUMNS, "person_name"]
         self.save_manifest()
         with self.assertRaisesRegex(exports.ExportError, "approved aggregate schema"):
+            exports.load_reviewed_snapshot(self.manifest_path, self.intake)
+
+
+    def test_rejects_three_letter_region_code_as_country(self):
+        self.rows[0]["country_iso3"] = "HIC"
+        self.write_rows()
+        self.refresh_integrity()
+        with self.assertRaisesRegex(exports.ExportError, "ISO 3166"):
             exports.load_reviewed_snapshot(self.manifest_path, self.intake)
 
     def test_rejects_duplicate_country_year_indicator(self):
