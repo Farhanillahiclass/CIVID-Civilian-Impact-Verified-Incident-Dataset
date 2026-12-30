@@ -304,13 +304,10 @@ def configure_system_certificates() -> None:
     truststore.inject_into_ssl()
 
 
-def read_hcd_csv(url: str):
-    """Read H-DATA CSV using explicit, safe legacy-encoding fallbacks."""
+def decode_hcd_csv(payload: bytes):
+    """Decode H-DATA CSV bytes with explicit legacy-encoding fallbacks."""
     import pandas as pd
-    from urllib.request import urlopen
 
-    with urlopen(url, timeout=60) as response:
-        payload = response.read()
     errors = []
     for encoding in ("utf-8-sig", "cp1252", "latin-1"):
         try:
@@ -323,6 +320,14 @@ def read_hcd_csv(url: str):
         "H-DATA CSV could not be decoded with UTF-8, Windows-1252 or Latin-1: "
         + "; ".join(errors)
     )
+
+
+def read_hcd_csv(url: str):
+    """Download and decode the H-DATA country-year CSV."""
+    from urllib.request import urlopen
+
+    with urlopen(url, timeout=60) as response:
+        return decode_hcd_csv(response.read())
 
 
 def acquire_hcd_country_year() -> None:
