@@ -17,6 +17,18 @@ class AggregateSchemaTests(unittest.TestCase):
         self.assertIn("country_of_origin", columns)
         self.assertIn("country_of_asylum", columns)
 
+    def test_accepts_world_bank_economy_year(self):
+        columns = validate_aggregate_columns(
+            ["country_code", "indicator_code", "year", "value"]
+        )
+        self.assertIn("indicator_code", columns)
+
+    def test_accepts_asia_disaster_country_year(self):
+        columns = validate_aggregate_columns(
+            ["country_name", "country_iso3", "year", "Small", "Medium", "Large", "Unknown"]
+        )
+        self.assertIn("country_iso3", columns)
+
     def test_rejects_precise_coordinates(self):
         with self.assertRaises(ValueError):
             validate_aggregate_columns(
