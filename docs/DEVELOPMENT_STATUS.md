@@ -21,7 +21,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - ISO 3166 alpha-3 country/territory validation at World Bank acquisition and aggregate publication boundaries, including historic codes and explicit `XKX` compatibility support; region codes such as `HIC` and `WLD` are rejected.
 - Bounded HTTPS retries for transient failures, with permanent failures and malformed responses handled without unsafe retry loops.
 - Intake-manifest auditing for path containment, checksum, row count and CSV structure.
-- Non-destructive manifest column repair tooling.
+- Non-destructive manifest column repair tooling, restricted to non-empty pending-review snapshots; approved or unknown-status manifests are refused.
 - Synthetic unit tests for registry, validation, intake, retry, dashboard and export-safety behaviour.
 - Fail-closed legacy export entry point.
 - Separate aggregate-only export gate requiring explicit approval and human-review metadata. Its public writer accepts only manifest/intake paths and revalidates the source snapshot; zero-row publications and timezone-naive review datetimes are rejected.
