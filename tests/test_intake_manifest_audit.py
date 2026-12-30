@@ -8,7 +8,7 @@ from scripts.audit_intake_manifests import audit_root
 
 
 class IntakeManifestAuditTests(unittest.TestCase):
-    def write_snapshot(self, root: Path, content: str = "year,country_iso3,value\\n2020,PAK,12\\n"):
+    def write_snapshot(self, root: Path, content: str = "year,country_iso3,value\n2020,PAK,12\n"):
         folder = root / "source"
         folder.mkdir()
         data = folder / "snapshot.csv"
@@ -35,7 +35,7 @@ class IntakeManifestAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             data, _ = self.write_snapshot(root)
-            data.write_text("year,country_iso3,value\\n2020,PAK,99\\n", encoding="utf-8")
+            data.write_text("year,country_iso3,value\n2020,PAK,99\n", encoding="utf-8")
             _, errors = audit_root(root)
             self.assertTrue(any("SHA-256 mismatch" in error for error in errors))
 
@@ -56,7 +56,7 @@ class IntakeManifestAuditTests(unittest.TestCase):
             folder = root / "source"
             folder.mkdir()
             outside = root.parent / "outside.csv"
-            outside.write_text("year,country_iso3\\n2020,PAK\\n", encoding="utf-8")
+            outside.write_text("year,country_iso3\n2020,PAK\n", encoding="utf-8")
             item = {
                 "file": "../../outside.csv",
                 "sha256": hashlib.sha256(outside.read_bytes()).hexdigest(),
