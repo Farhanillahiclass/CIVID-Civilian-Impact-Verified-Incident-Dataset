@@ -45,6 +45,20 @@ class AggregateSchemaTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_aggregate_columns(["year", "indicator", "value"])
 
+    def test_historical_and_health_sources_are_registered(self):
+        from scripts.acquire_public_aggregates import SOURCES
+        self.assertIn("hcd-country-year", SOURCES)
+        self.assertIn("owid-covid", SOURCES)
+
+    def test_dataset_caches_are_project_local(self):
+        from scripts.acquire_public_aggregates import CACHE_ROOT, ROOT
+        self.assertEqual(CACHE_ROOT, ROOT / ".cache")
+        self.assertTrue(str(CACHE_ROOT).startswith(str(ROOT)))
+
+    def test_owid_covid_source_is_country_daily_aggregate(self):
+        from scripts.acquire_public_aggregates import SOURCES
+        self.assertIn("catalog.ourworldindata.org", SOURCES["owid-covid"]["url"])
+
 
 if __name__ == "__main__":
     unittest.main()
