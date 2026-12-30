@@ -62,8 +62,15 @@ def _valid_review_date(value: str) -> bool:
     candidate = value.strip()
     try:
         if "T" in candidate:
+            if not re.fullmatch(
+                r"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})",
+                candidate,
+            ):
+                return False
             parsed = dt.datetime.fromisoformat(candidate.replace("Z", "+00:00"))
             return parsed.tzinfo is not None and parsed.utcoffset() is not None
+        if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", candidate):
+            return False
         dt.date.fromisoformat(candidate)
         return True
     except ValueError:
