@@ -70,6 +70,23 @@ class LocalDatasetInventoryTests(unittest.TestCase):
         self.assertIn("declared_columns_do_not_match_csv_header", entry["schema_warnings"])
         self.assertEqual(entry["schema_review_state"], "flagged_for_manual_schema_review")
 
+    def test_inventory_accepts_header_labels_with_equivalent_normalised_names(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_snapshot(
+                root, "source-a",
+                b"Country ISO3,Year,Value\\nPAK,2020,1\\n",
+                source_id="source-a",
+                columns=["country_iso3", "year", "value"],
+            )
+            entry = build_inventory(root)["datasets"][0]
+        self.assertEqual(entry["state"], "integrity_valid_pending_review")
+        self.assertEqual(entry["schema_warnings"], [])
+        self.assertEqual(
+            entry["schema_review_state"],
+            "no_name_flags_detected_manual_review_still_required",
+        )
+
     def test_inventory_flags_unreadable_or_missing_csv_header(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
