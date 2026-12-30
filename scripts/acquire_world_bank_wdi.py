@@ -31,8 +31,24 @@ def fetch_page(url: str) -> list:
     request = Request(url, headers={"User-Agent": "CIVID-research/1.0"})
     with urlopen(request, timeout=60) as response:
         payload = json.loads(response.read().decode("utf-8"))
-    if not isinstance(payload, list) or len(payload) < 2 or not isinstance(payload[1], list):
-        raise ValueError("Unexpected World Bank API response; expected paginated JSON.")
+    if isinstance(payload, list) and len(payload) == 1 and isinstance(payload[0], dict):
+        messages = payload[0].get("message")
+        if messages:
+            details = "; ".join(
+                str(item.get("value") or item.get("key") or item)
+                if isinstance(item, dict) else str(item)
+                for item in messages
+            )
+            raise ValueError(f"World Bank API error: {details}")
+    if not isinstance(payload, list) or len(payload) < 2:
+        raise ValueError(
+            f"Unexpected World Bank API response shape: {type(payload).__name__}"
+        )
+    if payload[1] is None:
+        # The API can return a valid empty result set as [metadata, null].
+        return [payload[0], []]
+    if not isinstance(payload[1], list):
+        raise ValueError("Unexpected World Bank API response: data page is not a list.")
     return payload
 
 
