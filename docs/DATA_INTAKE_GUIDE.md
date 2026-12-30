@@ -83,3 +83,43 @@ It reports the local branch and worktree, lists downloaded files, reads intake m
 - Kaggle UNHCR Refugee Data: https://www.kaggle.com/datasets/unitednations/refugee-data
 - Kaggle global life expectancy: https://www.kaggle.com/datasets/programmerrdai/global-life-expectancy-at-birth
 - EM-DAT access conditions: https://doc.emdat.be/docs/data-accessibility/
+
+
+## Global and regional source expansion (discovery-only)
+
+The registry now includes additional official sources to improve geographic coverage. These are catalogue candidates only: **no new downloader is enabled and no rows are imported automatically**.
+
+| Region / scope | Official source | Potential country-year content | Current status |
+|---|---|---|---|
+| Global | UNHCR Refugee Data Portal API | Refugee population, asylum applications/decisions, solutions and selected IDMC/UNRWA series; coverage varies by series | Review each series metadata, terms and dimensions before use. |
+| Global | WHO Global Health Observatory API | Country-level health indicators by year | Select indicators individually; review definitions, missingness and WHO terms. |
+| Africa | African Development Bank Statistical Data Portal / Africa Information Highway | Economic, social and development indicators | Select specific datasets and verify their licences and country coverage. |
+| Europe | Eurostat Statistics / SDMX APIs | European country-level statistical series | Preserve dataset codes, dimensions, revision dates and extraction timestamps. |
+| Asia-Pacific | Asian Development Bank Key Indicators Database / Data Library | Economic, social and SDG indicators for member economies | Respect API rate limits; verify whether each geography is a country or economy. |
+| Latin America & Caribbean | ECLAC CEPALSTAT Open Data API | Demographic, social, economic and environmental indicators | Retain indicator-level sources, notes and country/year coverage. |
+| Global humanitarian funding | OCHA Financial Tracking Service | Reported humanitarian funding and appeal requirements by situation/country and time | Funding is contextual information, not a measure of civilian harm or needs met. |
+
+### Geographic coverage notes
+
+- Africa, Europe, Asia-Pacific and Latin America/Caribbean now have named regional statistical sources in the registry.
+- Middle East, North America and Oceania are not represented by a dedicated new regional portal in this batch. Global UNHCR, WHO and other global series may include countries in those regions, but country-level coverage must be checked per indicator and year; do not claim complete regional coverage.
+- Regional organisations may publish economy groupings, territories or regional totals. Keep those distinct from sovereign-country records and do not silently convert them.
+- Global sources and regional sources can overlap. They are not independent corroboration when they reuse the same upstream series.
+
+### Safe acquisition policy for this batch
+
+1. Keep all additions at `discovery_only` or `pending_review` until exact datasets, terms, definitions and schema are checked.
+2. Prefer official API/portal records over community mirrors when both expose the same upstream data.
+3. Restrict any future intake to published country/economy-year aggregates. Do not ingest person-level records, social posts, exact coordinates or event-level conflict details.
+4. Preserve publisher, original source, dataset/indicator code, unit, geographic definition, year range, revision date, retrieval timestamp, licence and checksum.
+5. Do not combine funding, health, displacement, disaster and conflict measures into a single total. Unknown and missing values are not zero.
+
+### Official documentation references
+
+- UNHCR Data API: https://refugeedata.unhcr.org/en/documentation/technical-reference/api/
+- WHO Global Health Observatory API: https://www.who.int/data/gho/info/gho-odata-api
+- African Development Bank Statistical Data Portal: https://dataportal.opendataforafrica.org/
+- Eurostat API introduction: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-introduction
+- ADB Key Indicators Database API: https://kidb.adb.org/api
+- CEPALSTAT Open Data/API: https://statistics.cepal.org/portal/cepalstat/open-data.html?lang=en
+- OCHA Financial Tracking Service: https://fts.unocha.org/
