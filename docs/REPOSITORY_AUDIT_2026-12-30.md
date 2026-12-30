@@ -17,7 +17,7 @@ The current tree retains the aggregate intake scripts, aggregate export gate, lo
 
 ## Dataset registry audit
 
-The registry at `data/reference/global_dataset_registry.json` is version 1.1 and contains **37 catalogue entries**. These are discovery leads, not 37 acquired or verified datasets.
+The registry at `data/reference/global_dataset_registry.json` was initially version 1.1 with 37 records at this audit's first baseline. It was subsequently expanded to version 1.3 and now contains **153 catalogue records**. These are discovery leads, not 153 acquired or verified datasets.
 
 The audit found three repeated landing-page URLs:
 - WHO Global Health Observatory: `who_gho` and `who_global_health_observatory_api`.
@@ -36,13 +36,12 @@ The fail-closed legacy export entry point and the approved aggregate export gate
 
 ## Outstanding work at the initial audit baseline
 
-1. Expand the source registry beyond 100 carefully described candidate records, while marking discovery-only entries honestly.
-2. Deduplicate same-product records and record common upstream provenance so mirrors are not counted as independent corroboration.
-3. Add source metadata quality checks for URL, publisher, unit, geography, coverage, licence and status.
-4. Reconcile registry counts, generated dashboard, README and source catalogue documentation.
-5. Review setup commands, dependencies and all retained scripts/tests for consistency.
-6. Run the full test suite and dashboard reproducibility checks on the final master commit.
-7. Review remaining open pull requests for stale or duplicate work without changing repository permissions.
+1. Maintain and periodically re-review the 153-record discovery catalogue; do not inflate the count with mirrors or aliases.
+2. Continue validating source metadata and exact series-level provenance before any acquisition.
+3. Keep the domain-organized index, README, registry and generated dashboard synchronized.
+4. Review setup commands, dependencies and all retained scripts/tests for consistency.
+5. Run the full test suite and dashboard reproducibility checks on each release candidate.
+6. Review remaining files for actual references and purpose before removal; preserve local-only data and historical audit records.
 
 ## Interpretation
 
@@ -66,3 +65,12 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - World Bank retry tests cover transient HTTP 503, permanent HTTP 400, retry exhaustion and malformed JSON non-retry behavior.
 - PR #63 CI run #126 passed 97 unit tests, Python compilation, Ruff and dashboard reproducibility.
 - Master push run #127 passed after PR #63 merged.
+
+
+## Catalogue organization follow-up
+
+- The current registry contains 153 records across 67 research domains: 119 UN SDG indicator-family discovery leads and 34 other source records.
+- `docs/DATASET_CATALOG_INDEX.md` provides a domain-organized index generated from the canonical registry.
+- The count is intentionally described as catalogue records, not downloaded datasets. The 119 SDG indicator families all point to one official database and require series-level review.
+- The previously reported local dashboard output of 58 entries is inconsistent with the current GitHub registry. The current committed dashboard is generated from the 153-record registry; an older local checkout can display a stale count until synchronized.
+- `scripts/bulk_promote.py` is not present in the current GitHub `master` tree. The reported local indentation error therefore refers to a local-only or stale file and cannot be reproduced or safely patched from the public branch. CIVID intentionally does not bulk-promote discovery leads to approved status; that would bypass source-specific human review.
