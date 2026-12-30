@@ -30,10 +30,11 @@ Every source still requires its own licence, schema, definitions, geographic/tim
 ## Interactive controls
 
 - Search across source metadata.
-- Filter by research domain and workflow status.
-- Sort the first six columns by selecting a column heading; keyboard Enter/Space is supported.
+- Filter by research domain, workflow status and licence-note caveat marker. The licence filter is a text heuristic, not a licence approval.
+- Sort the first seven columns by selecting a column heading; keyboard Enter/Space is supported.
 - Show 10, 25, 50 or 100 rows per page.
-- Export all currently filtered catalogue rows as a UTF-8 CSV file.
+- Export all currently filtered catalogue rows, including the registry's licence note, as a UTF-8 CSV file.
 - Reset filters to restore the full catalogue.
 
 The CSV is a convenience export of registry metadata, not a dataset acquisition or publication approval.
+\nThe licence-note column displays the registry's own text. A "review" flag means the text contains a review/verification/terms caveat; a "no caveat marker" flag does not mean reuse is approved. All records still require source-specific licence review.\n
