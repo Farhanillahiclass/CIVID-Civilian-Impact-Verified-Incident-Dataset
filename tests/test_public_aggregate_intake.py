@@ -23,6 +23,17 @@ class AggregateSchemaTests(unittest.TestCase):
         )
         self.assertIn("indicator_code", columns)
 
+    def test_accepts_hdata_historical_country_year_schema(self):
+        from scripts.acquire_public_aggregates import validate_aggregate_columns
+
+        columns = validate_aggregate_columns([
+            "isd_code", "isd_country", "cow_code", "cow_country",
+            "v_dem_code", "v_dem_country", "gw_code", "year",
+            "inter_war", "intra_war", "extra_war",
+        ])
+        self.assertIn("isd_country", columns)
+        self.assertIn("cow_code", columns)
+
     def test_accepts_asia_disaster_country_year(self):
         columns = validate_aggregate_columns(
             ["country_name", "country_iso3", "year", "Small", "Medium", "Large", "Unknown"]
