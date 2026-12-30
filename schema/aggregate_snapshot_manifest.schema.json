@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://civid.example/schema/aggregate_snapshot_manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/Farhanillahiclass/CIVID-Civilian-Impact-Verified-Incident-Dataset/master/schema/aggregate_snapshot_manifest.schema.json",
   "title": "CIVID reviewed aggregate snapshot manifest",
   "type": "object",
   "required": [
@@ -21,28 +21,86 @@
     "status"
   ],
   "properties": {
-    "source_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,80}$"},
-    "publisher": {"type": "string", "minLength": 1},
-    "source_url": {"type": "string", "format": "uri", "pattern": "^https?://"},
-    "licence": {"type": "string", "minLength": 1},
-    "definitions": {"type": "string", "minLength": 1},
-    "coverage": {"type": "string", "minLength": 1},
-    "reporting_period": {"type": "string", "minLength": 1},
-    "estimation_flags": {"type": "string", "minLength": 1},
-    "overlap_review": {"type": "string", "minLength": 1},
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "licence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definitions": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coverage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reporting_period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimation_flags": {
+      "type": "string",
+      "minLength": 1
+    },
+    "overlap_review": {
+      "type": "string",
+      "minLength": 1
+    },
     "human_review": {
       "type": "object",
-      "required": ["reviewer", "reviewed_at", "approval_reference"],
+      "required": [
+        "reviewer",
+        "reviewed_at",
+        "approval_reference"
+      ],
       "properties": {
-        "reviewer": {"type": "string", "minLength": 1},
-        "reviewed_at": {"type": "string", "format": "date"},
-        "approval_reference": {"type": "string", "minLength": 1}
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "approval_reference": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "additionalProperties": true
     },
-    "file": {"type": "string", "minLength": 1},
-    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-    "rows": {"type": "integer", "minimum": 0},
+    "file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0
+    },
     "columns": {
       "const": [
         "country_name",
@@ -54,7 +112,9 @@
         "unit"
       ]
     },
-    "status": {"const": "approved_for_aggregate_publication"}
+    "status": {
+      "const": "approved_for_aggregate_publication"
+    }
   },
   "additionalProperties": true
 }
