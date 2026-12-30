@@ -106,6 +106,19 @@ class AggregateSchemaTests(unittest.TestCase):
         )
 
 
+
+    def test_intake_manifest_schema_matches_pending_writer_status(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads(
+            (root / "schema" / "aggregate_intake_manifest.schema.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            schema["properties"]["status"]["const"],
+            "local_snapshot_pending_human_review",
+        )
+        self.assertIn("sha256", schema["required"])
+        self.assertIn("retrieved_at_utc", schema["required"])
+
     def test_local_snapshot_writer_refuses_overwrite_and_keeps_manifest_pending(self):
         import pandas as pd
         from scripts import acquire_public_aggregates as intake
