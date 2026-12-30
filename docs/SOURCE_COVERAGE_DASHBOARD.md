@@ -1,19 +1,27 @@
 # CIVID source coverage dashboard
 
-Generate the registry-only dashboard from the repository root:
+The source-only dashboard is generated from the canonical registry:
 
-```bash
+~~~bash
 python scripts/generate_source_coverage_dashboard.py
-```
+~~~
 
-The output is `output/source_coverage.html`. It displays source catalogue entries, domains, coverage descriptions, measurement units, publisher links and review statuses.
+The generated page is `output/source_coverage.html`. It summarizes catalogue entries, research domains, platform labels and review statuses. The source register supports text search plus domain and status filters, with a reset control.
 
-**Important:** catalogue entries are not downloaded datasets. A discovery-only or pending-review status must never be presented as verified or acquired. This dashboard intentionally excludes incident rows, personal records, precise locations, casualty imagery and operational details.
+## Reading the dashboard correctly
 
-Run the focused tests:
+- Catalogue entries are source leads and metadata records, **not** downloaded, verified or approved datasets.
+- "Official-platform entries" is a count of registry platform labels, not a verification claim.
+- "Country-aggregate unit candidates" is a simple unit-name heuristic. It is not an approval or suitability decision.
+- Every source needs its own licence, schema, definitions, geographic/time coverage, provenance, estimation flags and overlap review.
+- Missing values remain unknown, not zero. Do not sum overlapping reports as independent observations.
 
-```bash
+The dashboard intentionally excludes incident rows, event-level details, personal records, precise locations, victim imagery and operational information. Third-party data files remain local and Git-ignored.
+
+Run focused tests:
+
+~~~bash
 python -m unittest tests.test_source_coverage_dashboard -v
-```
+~~~
 
-The source register is `data/reference/global_dataset_registry.json`. Keep upstream data files in Git-ignored local storage and review licence, schema, provenance, definitions and reporting periods before any acquisition or promotion.
+The dashboard is a catalogue view only; a successful build does not establish factual accuracy or dataset verification.
