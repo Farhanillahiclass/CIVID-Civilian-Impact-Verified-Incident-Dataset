@@ -173,3 +173,14 @@ A release is not ready until:
 - The registry contains 153 catalogue records across 67 domains, including 119 SDG indicator-family leads and 34 other source records. This is not a count of 153 downloaded datasets.
 - The latest local inventory supplied in this conversation reported seven integrity-valid snapshots, zero invalid snapshots and zero duplicate-content groups. They all remain pending human review.
 - No verified public dataset release is claimed; no raw third-party snapshots are committed.
+
+
+## Public news ingestion foundation — implementation branch
+
+- Added `scripts/fetch_public_news.py` as a separate RSS/Atom headline-link fetcher; it does not write to the aggregate research pipeline.
+- Added a controlled public source registry. UN News is enabled; Al Jazeera English and BBC World remain disabled pending publisher terms/reuse review.
+- Added strict HTTPS feed-host and article-host allowlists, redirect checks, XML response-size bounds, bounded transient retries, permanent-error handling, URL normalization, duplicate-link detection, publisher attribution, timezone-aware publication/retrieval timestamps and atomic cache writes.
+- The cache retains last-known-good items and marks the state stale when all enabled providers fail. Headlines are labelled `unreviewed_public_link`.
+- Added JSON Schemas for the source registry and cache, synthetic RSS/Atom/network tests, CI CLI smoke coverage and documentation.
+- Runtime cache `output/news_feed.json` is Git-ignored. It is not a committed dataset, verified research observation or public API.
+- This milestone is implemented on a feature branch; merge and CI status must be recorded only after the pull-request workflow succeeds.
