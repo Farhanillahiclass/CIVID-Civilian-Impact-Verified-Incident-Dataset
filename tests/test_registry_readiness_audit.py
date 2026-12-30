@@ -23,6 +23,16 @@ class RegistryReadinessAuditTests(unittest.TestCase):
     def test_licence_review_is_reported_separately_from_non_empty_metadata(self):
         self.assertEqual(self.report["licence_descriptions_flagged_for_review"], 147)
         self.assertEqual(self.report["licence_descriptions_without_review_markers"], 6)
+        self.assertEqual(len(self.report["licence_review_records"]), 147)
+        self.assertEqual(len(self.report["licence_no_marker_records_still_requiring_human_check"]), 6)
+        self.assertTrue(all(record["dataset_id"] for record in self.report["licence_review_records"]))
+        self.assertTrue(all(record["url"].startswith("https://") for record in self.report["licence_no_marker_records_still_requiring_human_check"]))
+
+    def test_no_marker_records_are_not_labelled_as_approved(self):
+        records = self.report["licence_no_marker_records_still_requiring_human_check"]
+        self.assertEqual(len(records), 6)
+        self.assertTrue(all(record["licence"] for record in records))
+        self.assertNotIn("approved", json.dumps(records).lower())
 
     def test_duplicate_sdg_landing_page_is_visible_not_silently_deduplicated(self):
         groups = self.report["duplicate_url_groups"]

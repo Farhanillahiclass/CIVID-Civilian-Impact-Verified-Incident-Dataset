@@ -30,6 +30,13 @@ The registry contract checks that each record has a unique ID, required non-empt
 
 All records have a non-empty licence-description field, but a non-empty field is not a licence approval. A text audit found that 147 licence descriptions explicitly contain review/verification/terms caveats. The remaining six include five CC BY 4.0 declarations or derivative-source statements and one generic statement that each HDX dataset has its own licence. These six are not automatically cleared either.
 
+The readiness command now returns two actionable record-level lists in its JSON output:
+
+- `licence_review_records`: records whose text contains a review/verification/terms marker.
+- `licence_no_marker_records_still_requiring_human_check`: records without those markers. This is **not** an approved or cleared list.
+
+Each entry includes its catalogue ID, title, publisher, URL and current licence description. The marker check is only a triage heuristic; a human must inspect exact source and upstream terms for every record before reuse.
+
 **Required before acquisition or reuse:** verify the exact publisher terms for the selected series or file, upstream data lineage, attribution, redistribution rights, version/date and any restrictions. Do not infer a licence from a platform-wide label or a community mirror.
 
 ### 3. Acquisition coverage
