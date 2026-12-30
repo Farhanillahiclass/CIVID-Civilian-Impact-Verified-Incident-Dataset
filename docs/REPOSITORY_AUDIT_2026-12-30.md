@@ -123,3 +123,13 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - Intake audit and repair utilities enforce `local_snapshot_pending_human_review`; repair is dry-run by default and refuses approved/unknown-status manifests and manifest symlinks.
 - PR #74 run #160 and master push run #161 passed 120 unit tests, compilation, direct CLI checks, Ruff and generated-artifact reproducibility.
 - The catalogue remains 153 metadata records across 67 domains, including 119 UN SDG indicator-family discovery leads. No raw third-party data files were downloaded or committed.
+
+
+## Repository tree recheck — 2026-12-30 after PR #84
+
+- Current master commit: `fe9161f67cb1a2acc379c674664045b2a0f2f1e2`.
+- Recursive tree inventory: 81 entries, comprising 67 files and 14 directories. The tree includes 1 GitHub Actions workflow, 2 VS Code settings files, 1 SVG illustration, the canonical registry, 1 generated dashboard, 3 JSON schemas, retained scripts, synthetic tests and project documentation.
+- PR #84 is merged. Its Windows snapshot-writer regression fix, setup guidance and tests passed the pull-request workflow; master push run #194 also passed.
+- The current audit found no clearly disposable file from the retained-tree inventory. The generated dashboard, workflow illustration, fail-closed compatibility script, policy/audit documents and local-only data instructions all have an identifiable purpose. No deletion is justified merely to reduce file count.
+- Current source counts remain 153 catalogue records, including 119 UN SDG indicator-family leads and 34 other source records. They are discovery metadata, not 153 downloaded datasets. No raw third-party snapshots are committed.
+- User-requested profile/leader photographs are excluded: this public product's scope expressly excludes personal imagery and person-level records. A future map must be an aggregate choropleth or similarly coarse national view based on reviewed data, never an incident-point map.
