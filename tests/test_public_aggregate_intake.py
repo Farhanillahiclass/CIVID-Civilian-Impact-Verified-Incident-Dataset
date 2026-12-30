@@ -10,16 +10,15 @@ class AggregateSchemaTests(unittest.TestCase):
         )
         self.assertIn("country_iso3", columns)
 
-    def test_accepts_country_pair_year_aggregate(self):
-        columns = validate_aggregate_columns(
-            ["Year", "Country of origin", "Country of asylum", "Population"]
-        )
-        self.assertIn("country_of_origin", columns)
-        self.assertIn("country_of_asylum", columns)
+    def test_rejects_country_pair_year_aggregate(self):
+        with self.assertRaisesRegex(ValueError, "country-pair"):
+            validate_aggregate_columns(
+                ["Year", "Country of origin", "Country of asylum", "Population"]
+            )
 
-    def test_accepts_world_bank_economy_year(self):
+    def test_accepts_national_country_indicator_year(self):
         columns = validate_aggregate_columns(
-            ["country_code", "indicator_code", "year", "value"]
+            ["country_iso3", "indicator_code", "year", "value"]
         )
         self.assertIn("indicator_code", columns)
 
@@ -86,6 +85,21 @@ class AggregateSchemaTests(unittest.TestCase):
         from scripts.acquire_public_aggregates import SOURCES
         self.assertIn("hcd-country-year", SOURCES)
         self.assertIn("owid-covid", SOURCES)
+
+
+    def test_only_approved_national_aggregate_sources_are_exposed(self):
+        from scripts.acquire_public_aggregates import SOURCES
+        self.assertEqual(
+            set(SOURCES),
+            {
+                "hf-pak-health",
+                "hf-asia-disasters",
+                "hf-asia-disaster-deaths",
+                "hcd-country-year",
+                "owid-covid",
+                "kaggle-life-expectancy",
+            },
+        )
 
     def test_dataset_caches_are_project_local(self):
         from scripts.acquire_public_aggregates import CACHE_ROOT, ROOT
