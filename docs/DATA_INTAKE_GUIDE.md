@@ -246,3 +246,35 @@ python -m pip install -r requirements-data-intake.txt
 ```
 
 If the HTTPS request still fails with a self-signed certificate error, do not disable certificate verification or use an insecure download. The machine's trusted root certificate configuration may need to be corrected by its administrator; keep the source pending until a verified HTTPS download is possible.
+
+
+## Multi-source historical coverage plan (1900–2026)
+
+CIVID will build a harmonised research index from several independently documented datasets. The objective is broad temporal and geographic coverage, not a claim that every source observes every country or conflict.
+
+| Timeline | Candidate source family | Intended aggregate unit | Key limitation |
+|---|---|---|---|
+| 1900–1945 | H-DATA country-year + PRIO historical series | Country-year participation and conflict-year historical estimates, stored separately | Different concepts and coding; no direct row-level equivalence |
+| 1946–1988 | UCDP/PRIO Armed Conflict + PRIO overlap where available | Conflict-year aggregates | Source definitions and thresholds differ |
+| 1989–2008 | UCDP/PRIO + UCDP country-year + PRIO historical overlap | Conflict-year and country-year aggregates | Keep products separate; do not add overlapping estimates |
+| 2009–2025 | Latest UCDP country-year/conflict-year releases and separately reviewed official aggregate sources | Country-year and conflict-year aggregates | Availability and finality vary by product |
+| 2026 | Only dated releases explicitly covering 2026 | Provisional country-year or conflict-year aggregates | Incomplete year; never label complete or compare as final |
+
+### How datasets will be combined
+
+1. Keep an immutable source snapshot and its manifest in the local, Git-ignored `data/external/` directory.
+2. Create a source-specific staging table; do not directly append unlike schemas into one canonical table.
+3. Standardise country identifiers with time-aware reference mappings. Preserve historical country names, predecessor/successor notes and the original source code.
+4. Preserve each source's original unit, definition, estimate type, uncertainty, reporting period, version, licence and retrieval date.
+5. Compare overlaps using source IDs and documented matching rules. Never sum overlapping conflict estimates or treat duplicate mirrors as independent confirmation.
+6. Publish a harmonised index only after schema, licence, provenance, temporal coverage and human-review checks pass. Missing values remain missing, not zero.
+
+### Geographic scope
+
+The country/territory coverage review will include the Levant (including Palestine, Israel and Lebanon), Iran, Iraq, Kuwait and other Gulf states, Pakistan and Afghanistan, other Arab states, and countries across Africa, Europe, the Americas and Asia-Pacific. This is a geographic research scope, not a religious classification. Each source's historical political entities and country-code conventions must be preserved. No country or conflict is labelled religious solely because a population or party is Muslim.
+
+### Current acquisition errors and handling
+
+- H-DATA's CSV contains bytes that are not valid UTF-8. The intake adapter now tries UTF-8 with BOM, Windows-1252, then ISO-8859-1/Latin-1, and records the selected decoding in console output. It does not discard or silently replace undecodable bytes.
+- OWID's latest attempt failed at DNS resolution (`getaddrinfo failed`). This is a network/name-resolution failure, not evidence that the data schema or endpoint is invalid. Retry when DNS/network access is restored.
+- Neither error should create a success manifest. Existing local snapshots remain untouched.
