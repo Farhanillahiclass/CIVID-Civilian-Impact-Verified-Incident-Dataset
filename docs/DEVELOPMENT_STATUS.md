@@ -33,7 +33,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Bounded response reads before buffering: 512 MiB for selected public-source adapters and 16 MiB for World Bank API responses, with synthetic oversize-response tests.
 - Atomic aggregate CSV and provenance-sidecar publication with rollback on sidecar failure.
 - Dashboard regression test comparing committed HTML with the registry renderer.
-- Dashboard source explorer with search, domain/status/licence-note filters, sortable columns, pagination and filtered CSV export; all controls operate on canonical registry metadata only.
+- Dashboard source explorer with search, domain/platform/status/licence-note filters, sortable columns, pagination and filtered CSV export; all controls operate on canonical registry metadata only.
 - Spreadsheet-formula neutralization for exported catalogue CSV cells that begin with formula characters.
 - Both aggregate acquisition clients reject non-HTTPS redirects before reading response bodies.
 - Dashboard CSV export neutralizes cells beginning with spreadsheet formula characters while preserving UTF-8 and CSV row formatting.
