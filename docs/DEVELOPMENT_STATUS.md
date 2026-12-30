@@ -34,6 +34,7 @@ The current public tree contains aggregate intake and review tooling, schemas, s
 - Dashboard source explorer with sortable columns, pagination and filtered CSV export; all controls operate on canonical registry metadata only.
 - Setup and operations guidance in [OPERATIONS_AND_TROUBLESHOOTING.md](OPERATIONS_AND_TROUBLESHOOTING.md).
 - Initial repository audit and cleanup history in [REPOSITORY_AUDIT_2026-12-30.md](REPOSITORY_AUDIT_2026-12-30.md).
+- Registry readiness and retained-file audit in [REGISTRY_READINESS_AUDIT.md](REGISTRY_READINESS_AUDIT.md): 153 catalogue leads, 119 SDG indicator families, no committed third-party raw data and no clearly disposable retained files.
 
 ## Aggregate publication contract
 
