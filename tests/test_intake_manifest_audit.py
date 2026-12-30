@@ -78,6 +78,36 @@ class IntakeManifestAuditTests(unittest.TestCase):
             _, errors = audit_root(root)
             self.assertTrue(any("root must be a JSON object" in error for error in errors))
 
+
+    def test_rejects_empty_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data, manifest_path = self.write_snapshot(root, "year,country_iso3,value\\n")
+            item = json.loads(manifest_path.read_text(encoding="utf-8"))
+            item["rows"] = 0
+            item["sha256"] = hashlib.sha256(data.read_bytes()).hexdigest()
+            manifest_path.write_text(json.dumps(item), encoding="utf-8")
+            _, errors = audit_root(root)
+            self.assertTrue(any("positive integer" in error for error in errors))
+
+    def test_rejects_non_pending_manifest_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, manifest_path = self.write_snapshot(root)
+            item = json.loads(manifest_path.read_text(encoding="utf-8"))
+            item["status"] = "approved_for_aggregate_publication"
+            manifest_path.write_text(json.dumps(item), encoding="utf-8")
+            _, errors = audit_root(root)
+            self.assertTrue(any("status must remain local_snapshot_pending_human_review" in error for error in errors))
+
+    def test_intake_schema_requires_non_empty_snapshot(self):
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads(
+            (root / "schema" / "aggregate_intake_manifest.schema.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(schema["properties"]["rows"]["minimum"], 1)
+        self.assertEqual(schema["properties"]["status"]["const"], "local_snapshot_pending_human_review")
+
     def test_reports_empty_root(self):
         with tempfile.TemporaryDirectory() as tmp:
             count, errors = audit_root(Path(tmp))
