@@ -23,9 +23,8 @@
       "pattern": "^[A-Z]{3}$"
     },
     "year": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 9999
+      "type": "string",
+      "pattern": "^(?!0000)[0-9]{4}$"
     },
     "indicator_code": {
       "type": "string",
@@ -36,19 +35,8 @@
       "minLength": 1
     },
     "value": {
-      "oneOf": [
-        {
-          "type": "number",
-          "minimum": 0
-        },
-        {
-          "type": "string",
-          "pattern": "^(?:|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "type": "string",
+      "pattern": "^(?:|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
     },
     "unit": {
       "type": "string",
