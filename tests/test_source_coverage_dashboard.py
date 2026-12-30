@@ -12,6 +12,7 @@ class SourceCoverageDashboardTests(unittest.TestCase):
                     "title": "Sample Country Indicators",
                     "publisher": "Public Publisher",
                     "domain": "health_context",
+                    "platform": "official_api",
                     "coverage": "Global country-year series",
                     "unit": "country_indicator_year",
                     "status": "discovery_only",
@@ -20,24 +21,55 @@ class SourceCoverageDashboardTests(unittest.TestCase):
             ]
         }
 
-    def test_summary_counts_catalogue_entries_by_status_and_domain(self):
+    def test_summary_counts_catalogue_entries_and_domains(self):
         result = summarize_registry(self.registry)
         self.assertEqual(result["total"], 1)
         self.assertEqual(result["statuses"]["discovery_only"], 1)
         self.assertEqual(result["domains"]["health_context"], 1)
+        self.assertEqual(result["official_platform_entries"], 1)
+        self.assertEqual(result["aggregate_unit_candidates"], 1)
 
-    def test_dashboard_displays_source_status_and_not_download_claim(self):
+    def test_dashboard_displays_catalogue_only_warning_and_metrics(self):
         page = render_dashboard(self.registry)
-        self.assertIn("1 source entries", page)
-        self.assertIn("discovery only", page)
-        self.assertIn("Catalogue status only", page)
+        self.assertIn("1 means catalogue entries", page)
+        self.assertIn("Catalogue entries", page)
+        self.assertIn("Country-aggregate unit candidates", page)
         self.assertIn("Sample Country Indicators", page)
+        self.assertIn("Human review required", page)
+        self.assertIn("civid-aggregate-data-workflow.svg", page)
+        self.assertIn("Evidence-first workflow", page)
 
-    def test_dashboard_escapes_untrusted_source_text(self):
-        registry = {"datasets": [{"title": "<script>alert(1)</script>", "url": "javascript:alert(1)"}]}
+    def test_dashboard_has_search_domain_status_and_reset_controls(self):
+        page = render_dashboard(self.registry)
+        self.assertIn('id="search"', page)
+        self.assertIn('id="domain"', page)
+        self.assertIn('id="status"', page)
+        self.assertIn('id="reset"', page)
+        self.assertIn("Showing '+visible+' of '+rows.length", page)
+
+    def test_dashboard_escapes_untrusted_source_text_and_rejects_unsafe_link(self):
+        registry = {"datasets": [{
+            "title": "<script>alert(1)</script>",
+            "publisher": "<img src=x>",
+            "url": "javascript:alert(1)",
+            "domain": "test",
+            "status": "discovery_only",
+        }]}
         page = render_dashboard(registry)
         self.assertNotIn("<script>alert(1)</script>", page)
+        self.assertNotIn("<img src=x>", page)
         self.assertNotIn('href="javascript:', page)
+        self.assertIn("&lt;script&gt;", page)
+
+    def test_aggregate_unit_heuristic_excludes_event_and_person_units(self):
+        registry = {"datasets": [
+            {"unit": "country_year_aggregate"},
+            {"unit": "event_country"},
+            {"unit": "person_country_year"},
+            {"unit": "country_indicator_year"},
+        ]}
+        result = summarize_registry(registry)
+        self.assertEqual(result["aggregate_unit_candidates"], 2)
 
 
 if __name__ == "__main__":

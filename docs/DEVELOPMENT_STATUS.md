@@ -84,3 +84,12 @@ The repository-wide Python unit-test workflow is now configured in `.github/work
 - Check duplicate identifiers and foreign-key consistency using aggregate diagnostics.
 - Add tests for missing files, malformed dates, duplicate keys, and broken references.
 - Reconcile historical README statements and dashboard labels with current, source-supported evidence.
+
+
+## Source coverage dashboard refresh (2026-12-30)
+
+- Refreshed `scripts/generate_source_coverage_dashboard.py` to provide catalogue-only summary metrics, domain and status breakdowns, and searchable/filterable source rows.
+- Added clear warnings that catalogue entries, official-platform labels and country-aggregate unit candidates do not mean a dataset is downloaded, verified or approved.
+- Added responsive layout, accessible result-count feedback, filter reset, escaped source text and HTTP(S)-only publisher links.
+- Updated focused synthetic tests and dashboard documentation. The generated HTML is kept as a reproducible output.
+- The dashboard reads registry metadata only; it does not expose incident rows, victim/personal information, precise locations or operational details.
