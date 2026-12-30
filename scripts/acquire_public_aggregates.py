@@ -116,6 +116,12 @@ FORBIDDEN_COLUMN_PARTS = (
     "coordinate", "gps", "geopoint",
 )
 
+# These keys indicate row-level incident/event records, not country-year aggregates.
+FORBIDDEN_EVENT_LEVEL_COLUMNS = {
+    "event_id", "incident_id", "record_id", "case_id",
+    "event_date", "incident_date", "event_timestamp", "incident_timestamp",
+}
+
 
 def normalise_column(value: object) -> str:
     return re.sub(r"[^a-z0-9]+", "_", str(value).strip().lower()).strip("_")
@@ -133,6 +139,12 @@ def validate_aggregate_columns(columns: Iterable[object]) -> list[str]:
         raise ValueError(
             "Rejected schema: personal/contact or precise-location fields "
             f"were found: {', '.join(blocked)}"
+        )
+    event_level = [name for name in names if name in FORBIDDEN_EVENT_LEVEL_COLUMNS]
+    if event_level:
+        raise ValueError(
+            "Rejected schema: event-level identifiers or dates are not allowed "
+            f"in country-year intake: {', '.join(event_level)}"
         )
     has_year = any(name in {"year", "year_display", "start_year"} for name in names)
     has_country = any(
