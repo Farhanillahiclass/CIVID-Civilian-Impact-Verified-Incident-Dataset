@@ -57,3 +57,12 @@ A catalogue record is not a downloaded dataset. A downloaded file is not automat
 - PR #59 merged the catalogue expansion after the complete workflow passed.
 - PR #60 added bounded HTTPS retry behavior to the direct public-source and World Bank download paths; its CI run passed 92 unit tests, Python compilation, Ruff checks and dashboard reproducibility.
 - The SDG registry field is explicitly named `sdg_indicator_code`; it identifies an indicator family, not a specific series code.
+
+
+## Final verification follow-up
+
+- Registry metadata contracts require non-empty platform and intake-scope fields for every catalogue record.
+- Catalogue status tests prevent entries from claiming download, verification or publication approval.
+- World Bank retry tests cover transient HTTP 503, permanent HTTP 400, retry exhaustion and malformed JSON non-retry behavior.
+- PR #63 CI run #126 passed 97 unit tests, Python compilation, Ruff and dashboard reproducibility.
+- Master push run #127 passed after PR #63 merged.
