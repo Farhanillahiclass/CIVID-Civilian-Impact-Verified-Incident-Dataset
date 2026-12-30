@@ -52,6 +52,15 @@ bash scripts/check_local_data_status.sh
 
 It reports the local branch and worktree, lists downloaded files, reads intake manifests, shows checksums/status values, and checks that the external-data ignore rule is active. It reports local presence only; a file's presence does not mean it has passed source, licence or quality review.
 
+
+Verify manifest integrity and CSV structure without displaying dataset values:
+
+```bash
+python scripts/audit_intake_manifests.py
+```
+
+The audit checks that each manifest points to a file inside `data/external/`, validates the SHA-256 checksum, checks the declared row count and normalized header, rejects duplicate normalized column names, and detects CSV rows whose field count differs from the header. It is a structural/integrity check only; it does not approve a source, licence, definition or dataset. If no manifests exist locally, the command exits non-zero and reports that no snapshots were audited.
+
 ## Output and verification
 
 - Files are written under `data/external/`, which is Git-ignored.
