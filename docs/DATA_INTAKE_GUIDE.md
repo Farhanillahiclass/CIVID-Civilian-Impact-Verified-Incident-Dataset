@@ -123,3 +123,28 @@ The registry now includes additional official sources to improve geographic cove
 - ADB Key Indicators Database API: https://kidb.adb.org/api
 - CEPALSTAT Open Data/API: https://statistics.cepal.org/portal/cepalstat/open-data.html?lang=en
 - OCHA Financial Tracking Service: https://fts.unocha.org/
+
+
+## Additional regional coverage: Arab States, Pacific and North America
+
+A second discovery pass adds sources for geographic gaps. These remain catalogue-only candidates and are **not enabled for automatic downloads**.
+
+| Region / scope | Source | Potential coverage | Intake boundary |
+|---|---|---|---|
+| Arab States / Western Asia | UN ESCWA datasets through the Arab Development Portal API | Published demographic, social, economic, health and environment series for Arab countries; individual datasets vary | National country-year aggregates only; exclude detailed demographic disaggregation from CIVID intake. |
+| Pacific / Oceania | Pacific Community Pacific Data Hub .Stat API | Pacific Island countries and territories, depending on dataflow | Select individual dataflows and verify terms, definitions and country coverage. |
+| North America — Canada | Statistics Canada Web Data Service | National Canadian statistical tables and time series | Use aggregate national tables only; preserve table/vector identifiers. |
+| North America — United States | U.S. Census Bureau International Database API | More than 200 countries/areas in global demographic series; API key required | Use total-population annual aggregates only; do not use age/sex detail in this intake. |
+| Global cross-region | UN World Population Prospects 2024 | 237 countries or areas; estimates and projections | Keep observed estimates and projections clearly separated; use total population only. |
+
+### Coverage is not the same as completeness
+
+The catalogue now identifies sources relevant to Africa, Europe, Asia-Pacific/Pacific Islands, Arab States/Western Asia, Latin America and the Caribbean, and selected North American national statistics. Global UN sources provide additional cross-region series. This does **not** mean every country, territory, year or indicator is covered. Mexico is within the CEPALSTAT regional scope; country coverage still needs to be checked at indicator level. No regional portal should be treated as a substitute for source-specific metadata.
+
+### Additional official references
+
+- UN ESCWA / Arab Development Portal API example and dataset metadata: https://data.arabdevelopmentportal.org/
+- Pacific Data Hub .Stat API interface: https://docs.pacificdata.org/dotstat/api/interface
+- Statistics Canada Web Data Service: https://www.statcan.gc.ca/en/microdata/api
+- U.S. Census International Database API: https://www.census.gov/data/developers/data-sets/international-database.html
+- UN World Population Prospects 2024: https://population.un.org/wpp
