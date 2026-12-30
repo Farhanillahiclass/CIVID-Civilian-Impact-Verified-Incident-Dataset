@@ -2,7 +2,7 @@
 
 **Status: UNDER ACTIVE DEVELOPMENT — no finalized release is claimed.**
 
-Last reviewed: 2026-12-29
+Last reviewed: 2026-12-30
 
 ## Current priorities
 
@@ -12,6 +12,7 @@ Last reviewed: 2026-12-29
 4. Add isolated tests for validation and export logic, including empty/header-only CSV files.
 5. Separate source-reported claims, human-reviewed records, and computed outputs.
 6. Keep automated source discovery limited to a staging/review queue.
+9. Expand the documented source catalogue and verify source-specific access, licensing, and attribution before adding adapters.
 7. Make generated exports and dashboard outputs reproducible without modifying source records.
 8. Review privacy, licensing, and public-release implications before publishing any sensitive material.
 
@@ -50,6 +51,14 @@ Last reviewed: 2026-12-29
 - Extracted the validator's optional foreign-key missing-reference decision into a small helper used by event, person, media, famous-victim, and news linkage checks; added synthetic tests for blank, present, missing, and whitespace-padded identifiers.
 - The new foreign-key helper tests are authored but have not been executed in this environment.
 - These are structural checks only. The new tests and full pipeline have not been executed in this session.
+
+## Source discovery review (2026-12-30)
+
+- Added [SOURCE_CATALOG.md](SOURCE_CATALOG.md) to document HDX, ReliefWeb, UNHCR, OHCHR, ACLED, and ICRC source families, their intended use, and access/reuse cautions.
+- Linked the source catalogue from the README.
+- Confirmed the current `scripts/daily_update.py` discovers HDX dataset metadata and attempts ReliefWeb report metadata for the configured active phase; it does not ingest incident-level facts from the additional catalogue sources.
+- ReliefWeb API requests require a pre-approved `appname`; the configured value must not be assumed approved.
+- No new factual incident rows were collected or added. New source leads remain a human-review task.
 
 ## Verification status
 
