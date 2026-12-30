@@ -155,7 +155,7 @@ def fetch_reliefweb_reports(country: str, limit: int = 8) -> list[dict]:
 
 def make_staging_id(phase_key: str, source_system: str, url: str) -> str:
     """Return a stable ID for one publisher URL within a phase."""
-    identity = "\\x1f".join((phase_key, source_system.strip().lower(), url.strip()))
+    identity = "\x1f".join((phase_key, source_system.strip().lower(), url.strip()))
     digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
     source_key = "hdx" if source_system.strip().lower() == "hdx" else "rw"
     return f"{phase_key}-{source_key}-{digest}"
