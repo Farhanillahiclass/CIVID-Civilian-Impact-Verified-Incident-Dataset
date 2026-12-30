@@ -10,6 +10,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 try:
+    from .audit_aggregate_schema import audit_aggregate_column_names
+except ImportError:  # Direct execution: python scripts/<module>.py
+    from audit_aggregate_schema import audit_aggregate_column_names
+
+try:
     from .audit_intake_manifests import audit_manifest
 except ImportError:  # Direct execution: python scripts/<module>.py
     from audit_intake_manifests import audit_manifest
@@ -57,6 +62,7 @@ def inspect_manifest(manifest_path: Path, root: Path) -> dict:
         except OSError as exc:
             errors.append(f"{resolved_manifest}: cannot hash referenced file ({exc})")
 
+    schema_warnings = audit_aggregate_column_names(metadata.get("columns", []))
     return {
         "manifest": resolved_manifest.relative_to(resolved_root).as_posix(),
         "dataset_id": str(metadata.get("source_id") or metadata.get("dataset_id") or resolved_manifest.stem),
@@ -66,6 +72,11 @@ def inspect_manifest(manifest_path: Path, root: Path) -> dict:
         "rows": metadata.get("rows") if isinstance(metadata.get("rows"), int) and not isinstance(metadata.get("rows"), bool) else None,
         "sha256": digest,
         "state": "integrity_valid_pending_review" if not errors else "invalid",
+        "schema_review_state": (
+            "flagged_for_manual_schema_review" if schema_warnings
+            else "no_name_flags_detected_manual_review_still_required"
+        ),
+        "schema_warnings": schema_warnings,
         "errors": errors,
     }
 
@@ -92,6 +103,8 @@ def build_inventory(root: Path) -> dict:
         "manifest_count": len(entries),
         "valid_snapshot_count": sum(entry["state"] == "integrity_valid_pending_review" for entry in entries),
         "invalid_snapshot_count": sum(entry["state"] == "invalid" for entry in entries),
+        "schema_flagged_count": sum(bool(entry.get("schema_warnings")) for entry in entries),
+        "schema_no_name_flags_count": sum(not entry.get("schema_warnings") for entry in entries),
         "status_counts": dict(sorted(status_counts.items())),
         "state_counts": dict(sorted(state_counts.items())),
         "duplicate_content_groups": duplicate_groups,
@@ -100,6 +113,8 @@ def build_inventory(root: Path) -> dict:
             "A manifest is an intake record, not proof of an independent dataset.",
             "Checksum and structural validity do not verify factual accuracy, licence, methodology or comparability.",
             "No dataset is approved or promoted by this inventory.",
+            "Column-name screening can flag obvious risks but cannot prove that rows are safely aggregated.",
+            "A schema with no name flags still requires human review of the actual dataset and methodology.",
             "No dataset values are printed, modified, uploaded or published.",
         ],
     }
@@ -123,11 +138,16 @@ def main() -> int:
     print(f"Local manifests: {inventory['manifest_count']}")
     print(f"Integrity-valid snapshots: {inventory['valid_snapshot_count']}")
     print(f"Invalid snapshots: {inventory['invalid_snapshot_count']}")
+    print(f"Snapshots flagged for schema review: {inventory['schema_flagged_count']}")
+    print(f"Snapshots with no column-name flags (not approval): {inventory['schema_no_name_flags_count']}")
     print(f"Duplicate content groups: {len(inventory['duplicate_content_groups'])}")
     for status, count in inventory["status_counts"].items():
         print(f"Status {status}: {count}")
     for item in inventory["datasets"]:
         print(f"[{item['state']}] {item['dataset_id']} — {item['manifest']}")
+        print(f"  Schema: {item['schema_review_state']}")
+        for warning in item["schema_warnings"]:
+            print(f"  [SCHEMA REVIEW] {warning}")
         for error in item["errors"]:
             print(f"  [ERROR] {error}")
     print("No data values were read into the report, changed, approved or published.")
