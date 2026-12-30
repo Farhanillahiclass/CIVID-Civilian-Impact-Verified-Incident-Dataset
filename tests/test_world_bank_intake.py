@@ -94,6 +94,54 @@ class WorldBankIntakeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             intake.fetch_indicator("UNKNOWN", 1900, 2026)
 
+
+    def sample_rows(self):
+        return [{
+            "country_name": "Pakistan",
+            "country_iso3": "PAK",
+            "year": 2020,
+            "indicator_code": "SP.POP.TOTL",
+            "indicator_name": "Population",
+            "value": 220000000,
+            "unit": "persons",
+        }]
+
+    def test_snapshot_writer_refuses_overwrite_and_preserves_original(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(intake, "OUTPUT", Path(directory)):
+                path = intake.write_snapshot("SP.POP.TOTL", self.sample_rows(), 1900, 2026)
+                original_csv = path.read_bytes()
+                manifest_path = path.with_suffix(".manifest.json")
+                original_manifest = manifest_path.read_bytes()
+                with self.assertRaisesRegex(FileExistsError, "Refusing to overwrite"):
+                    intake.write_snapshot("SP.POP.TOTL", self.sample_rows(), 1900, 2026)
+                self.assertEqual(path.read_bytes(), original_csv)
+                self.assertEqual(manifest_path.read_bytes(), original_manifest)
+
+    def test_snapshot_writer_rejects_duplicate_observations(self):
+        rows = self.sample_rows() * 2
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(intake, "OUTPUT", Path(directory)):
+                with self.assertRaisesRegex(ValueError, "Duplicate"):
+                    intake.write_snapshot("SP.POP.TOTL", rows, 1900, 2026)
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_snapshot_writer_rejects_negative_values(self):
+        rows = self.sample_rows()
+        rows[0]["value"] = -1
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(intake, "OUTPUT", Path(directory)):
+                with self.assertRaisesRegex(ValueError, "invalid numeric value"):
+                    intake.write_snapshot("SP.POP.TOTL", rows, 1900, 2026)
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_snapshot_writer_rejects_empty_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(intake, "OUTPUT", Path(directory)):
+                with self.assertRaisesRegex(ValueError, "No country-year observations"):
+                    intake.write_snapshot("SP.POP.TOTL", [], 1900, 2026)
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
     def test_manifest_marks_snapshot_pending_review(self):
         rows = [{"country_name": "Pakistan", "country_iso3": "PAK", "year": 2020,
                  "indicator_code": "SP.POP.TOTL", "indicator_name": "Population",
