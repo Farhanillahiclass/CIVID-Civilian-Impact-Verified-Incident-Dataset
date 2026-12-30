@@ -2,7 +2,7 @@
   "registry_version": "1.0",
   "reviewed_on": "2026-12-30",
   "status": "discovery_only",
-  "coverage_note": "Worldwide ambition; registry includes global official series plus regional sources for Africa, Europe, Asia-Pacific/Pacific Islands, Arab States/Western Asia, and Latin America/Caribbean. North America has selected national statistical APIs (Canada and United States); coverage is not complete for every country or indicator.",
+  "coverage_note": "Historical conflict coverage can be assembled from H-DATA country-year (1816-1945), PRIO historical conflict-year series (1900-2008), UCDP/PRIO conflict-year (1946-2025), and UCDP country-year aggregates (1989-2025). 2026 observations are provisional and incomplete; no single source provides a complete 1900-2026 series.",
   "import_policy": "No third-party rows may be promoted without provenance, licence, schema, overlap, privacy and human review.",
   "datasets": [
     {
@@ -15,8 +15,9 @@
       "unit": "event",
       "licence": "CC BY 4.0; retain required citations",
       "url": "https://ucdp.uu.se/downloads/",
-      "status": "priority_pending_authorized_acquisition",
-      "public_geography": "country_or_broad_admin_only"
+      "status": "excluded_event_level_for_civid_public_intake",
+      "public_geography": "country_or_broad_admin_only",
+      "intake_scope": "Not approved for acquisition in this project; use reviewed country-year or conflict-year aggregate products instead."
     },
     {
       "id": "ucdp_prio_acd_26_1",
@@ -420,7 +421,111 @@
       "url": "https://population.un.org/wpp",
       "status": "discovery_only_pending_api_metadata_and_terms_review",
       "intake_scope": "national total population series only; keep projections separate from observed estimates"
+    },
+    {
+      "id": "historical_conflict_hdata_country_year",
+      "domain": "conflict_history",
+      "platform": "academic_open_dataset",
+      "publisher": "H-DATA / Stockholm University and DEMSCORE",
+      "title": "Historical Conflict Dataset (HCD) — Country-Year",
+      "coverage": "global 1816-1945; 480 wars, 130 countries (dataset description)",
+      "unit": "country_year_conflict_participation",
+      "licence": "Review H-DATA terms and citation; country-year version only",
+      "url": "https://www.su.se/english/research/research-catalogue/research-projects/6/h-data--/datasets",
+      "status": "priority_candidate_country_year_only",
+      "intake_scope": "country-year conflict participation indicators; do not acquire war-level or event-level extracts"
+    },
+    {
+      "id": "prio_battle_deaths_1900_2008",
+      "domain": "conflict_impact",
+      "platform": "official_academic_dataset",
+      "publisher": "Peace Research Institute Oslo (PRIO)",
+      "title": "PRIO Battle Deaths Dataset v1 — Historical Series",
+      "coverage": "global 1900-2008",
+      "unit": "conflict_year_aggregate",
+      "licence": "PRIO citation required; verify version-specific terms and codebook",
+      "url": "https://www.prio.org/data/1",
+      "status": "priority_candidate_conflict_year_aggregate_only",
+      "intake_scope": "historical conflict-year aggregate only; no event-level detail; preserve uncertainty and coding differences"
+    },
+    {
+      "id": "ucdp_prio_armed_conflict_year_1946_2025",
+      "domain": "conflict_history",
+      "platform": "official_academic_dataset",
+      "publisher": "UCDP/PRIO",
+      "title": "UCDP/PRIO Armed Conflict Dataset 26.1",
+      "coverage": "global 1946-2025",
+      "unit": "conflict_year",
+      "licence": "CC BY 4.0; cite relevant publications",
+      "url": "https://ucdp.uu.se/downloads/",
+      "status": "priority_candidate_aggregate_only",
+      "intake_scope": "yearly conflict-level summaries only; no GED/event extracts"
+    },
+    {
+      "id": "ucdp_country_year_organized_violence_1989_2025",
+      "domain": "conflict_impact",
+      "platform": "official_academic_dataset",
+      "publisher": "UCDP",
+      "title": "UCDP Country-Year Dataset on Organized Violence within Country Borders 26.1",
+      "coverage": "global 1989-2025",
+      "unit": "country_year_aggregate",
+      "licence": "CC BY 4.0; cite relevant publications",
+      "url": "https://ucdp.uu.se/downloads/",
+      "status": "priority_candidate_country_year_only",
+      "intake_scope": "country-year aggregates only; excludes georeferenced incident rows"
+    },
+    {
+      "id": "ucdp_battle_deaths_conflict_1989_2023",
+      "domain": "conflict_impact",
+      "platform": "official_academic_dataset",
+      "publisher": "UCDP",
+      "title": "UCDP Battle-Related Deaths Dataset 26.1 — Conflict Level",
+      "coverage": "global 1989-2023",
+      "unit": "conflict_year_aggregate",
+      "licence": "CC BY 4.0; cite relevant publications",
+      "url": "https://ucdp.uu.se/downloads/",
+      "status": "priority_candidate_conflict_year_aggregate_only",
+      "intake_scope": "conflict-level annual aggregates only; do not use dyad/event detail"
+    },
+    {
+      "id": "emdat_hdx_country_profiles_1900_present",
+      "domain": "disaster",
+      "platform": "HDX_official_aggregate",
+      "publisher": "CRED / EM-DAT via Humanitarian Data Exchange",
+      "title": "EM-DAT Country Profiles — Annual Disaster Aggregates",
+      "coverage": "global 1900-present; country and disaster type/year coverage varies",
+      "unit": "country_disaster_type_year_aggregate",
+      "licence": "HDX profile access is public; verify current EM-DAT attribution and terms; EM-DAT archive is CC BY-NC-ND 4.0",
+      "url": "https://data.humdata.org/dataset/emdat-country-profiles",
+      "status": "priority_candidate_aggregate_only",
+      "intake_scope": "annual country-level disaster aggregates only; no detailed event table"
+    },
+    {
+      "id": "owid_covid_country_daily_aggregate",
+      "domain": "health",
+      "platform": "Our_World_in_Data_aggregate",
+      "publisher": "Our World in Data, drawing on WHO and other cited sources",
+      "title": "COVID-19 Country Daily Compact Dataset",
+      "coverage": "global; daily historical pandemic series from 2020; latest coverage depends on current source release",
+      "unit": "country_day_health_aggregate",
+      "licence": "Review OWID metadata and variable-level source attribution",
+      "url": "https://catalog.ourworldindata.org/garden/covid/latest/compact/compact.csv",
+      "status": "priority_candidate_country_day_aggregate_only",
+      "intake_scope": "country/territory daily totals only; exclude OWID global and regional aggregate rows"
+    },
+    {
+      "id": "who_covid19_dashboard_downloads",
+      "domain": "health",
+      "platform": "official_WHO_dashboard",
+      "publisher": "World Health Organization",
+      "title": "WHO COVID-19 Dashboard — Reported Surveillance and Vaccination Data",
+      "coverage": "global; reporting frequency changed from daily to weekly and varies by country",
+      "unit": "country_date_health_aggregate",
+      "licence": "Review WHO terms and reporting metadata",
+      "url": "https://data.who.int/dashboards/covid19/about",
+      "status": "discovery_only_pending_download_schema_and_terms",
+      "intake_scope": "country-level reported totals only; preserve reporting date and weekly/daily reporting distinctions"
     }
   ],
-  "intake_note": "Local-only acquisition script supports seven initial sources. Additional official APIs and regional portals remain discovery-only; no downloader or automatic import is enabled until source terms, schemas, definitions, geography, overlap and human review are complete."
+  "intake_note": "Acquisition remains local-only. Only country-year, country-day health, and conflict-year aggregate products may be considered. Event-level conflict records, precise incident locations, person-level records and social media content are out of scope. All datasets require terms, schema, provenance and overlap review."
 }
