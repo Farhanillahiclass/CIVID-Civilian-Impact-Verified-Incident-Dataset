@@ -85,8 +85,8 @@ SOURCES = {
     "owid-covid": {
         "platform": "Our World in Data; country-level daily aggregate",
         "dataset": "OWID COVID-19 compact dataset",
-        "url": "https://catalog.ourworldindata.org/garden/covid/latest/compact/compact.csv",
-        "licence": "Review OWID metadata and variable-level source attribution",
+        "url": "https://covid.ourworldindata.org/data/owid-covid-data.csv",
+        "licence": "CC BY 4.0 for OWID-produced material; cite OWID and each variable-level upstream source; legacy archive last updated 2024-08-19",
         "folder": "owid_covid",
     },
     "kaggle-life-expectancy": {
@@ -291,8 +291,21 @@ def acquire_kaggle_life_expectancy() -> None:
     save_frame(frame, "kaggle-life-expectancy", metadata)
 
 
+def configure_system_certificates() -> None:
+    """Use the operating system trust store; never disable TLS verification."""
+    try:
+        import truststore
+    except ImportError as exc:
+        raise RuntimeError(
+            "Secure system certificate support is unavailable. Install "
+            "requirements-data-intake.txt, then retry; TLS verification stays enabled."
+        ) from exc
+    truststore.inject_into_ssl()
+
+
 def acquire_hcd_country_year() -> None:
     """Download historical country-year conflict participation indicators only."""
+    configure_system_certificates()
     import pandas as pd
 
     metadata = SOURCES["hcd-country-year"]
@@ -301,14 +314,17 @@ def acquire_hcd_country_year() -> None:
 
 
 def acquire_owid_covid() -> None:
-    """Download daily country-level COVID aggregates; omit OWID regional/world rows."""
+    """Download OWID historical country-day COVID aggregates; omit region/world rows."""
     import pandas as pd
 
     metadata = SOURCES["owid-covid"]
     frame = pd.read_csv(metadata["url"], low_memory=False)
     required = {"iso_code", "location", "date"}
     if not required.issubset(frame.columns):
-        raise ValueError("Unexpected OWID COVID schema; expected iso_code, location and date.")
+        raise ValueError(
+            "Unexpected OWID historical CSV schema; expected iso_code, location and date. "
+            f"Received columns: {list(frame.columns)[:30]}"
+        )
     frame = frame[frame["iso_code"].astype(str).str.fullmatch(r"[A-Z]{3}", na=False)].copy()
     if frame.empty:
         raise ValueError("No country-level rows found in OWID COVID dataset.")
