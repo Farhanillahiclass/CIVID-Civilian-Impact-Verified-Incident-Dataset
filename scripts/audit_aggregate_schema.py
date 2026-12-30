@@ -47,11 +47,12 @@ def audit_aggregate_column_names(columns: Iterable[object]) -> list[str]:
     if isinstance(columns, (str, bytes)):
         return ["columns_metadata_invalid: expected a list of field names"]
     try:
-        names = [normalise_column(value) for value in columns]
+        values = list(columns)
     except TypeError:
         return ["columns_metadata_invalid: expected an iterable of field names"]
-    if not names or any(not name for name in names):
-        return ["columns_metadata_invalid: no usable field names were declared"]
+    if not values or any(not isinstance(value, str) or not value.strip() for value in values):
+        return ["columns_metadata_invalid: expected non-empty string field names"]
+    names = [normalise_column(value) for value in values]
 
     warnings: list[str] = []
     for name in names:
