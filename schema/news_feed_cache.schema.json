@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://civid.example/schema/news_feed_cache.schema.json",
+  "$id": "https://github.com/Farhanillahiclass/CIVID-Civilian-Impact-Verified-Incident-Dataset/blob/master/schema/news_feed_cache.schema.json",
   "title": "CIVID public news link cache",
   "description": "Link-only public headline cache; separate from research observations and aggregate exports.",
   "type": "object",
