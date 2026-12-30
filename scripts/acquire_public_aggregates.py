@@ -295,7 +295,7 @@ def save_frame(frame, source_id: str, metadata: dict) -> None:
     temporary = Path(name)
     try:
         frame.to_csv(temporary, index=False)
-        with temporary.open("rb") as stream:
+        with temporary.open("rb+") as stream:
             os.fsync(stream.fileno())
         os.link(temporary, output_file)
         try:

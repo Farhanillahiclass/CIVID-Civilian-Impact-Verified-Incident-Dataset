@@ -133,3 +133,14 @@ The canonical registry contains 153 discovery records across 67 research domains
 ## 9. Public release boundary
 
 The public product accepts national aggregate research only. Do not add event/incident, person/victim, social-media, precise-location, imagery or operational/tactical records. Historical legacy commits are not erased by current-branch cleanup. The project does not claim to be an official casualty register or an independent source of truth.
+### Windows / Git Bash first-time test setup
+
+The test suite imports the country-code validator, which requires `pycountry`. Install the repository's declared development dependencies once before running tests:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pip check
+python -m unittest discover -s tests -v
+```
+
+If you are using Conda, activate the intended environment first. Check that `python` and `python -m pip` refer to the same environment with `python -c "import sys; print(sys.executable)"`. The aggregate snapshot writer uses a writable temporary-file handle for `fsync`, which is required by Windows and remains compatible with POSIX systems.
