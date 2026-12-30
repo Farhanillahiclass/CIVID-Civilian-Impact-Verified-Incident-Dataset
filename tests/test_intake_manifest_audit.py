@@ -56,7 +56,7 @@ class IntakeManifestAuditTests(unittest.TestCase):
             folder.mkdir()
             outside = root.parent / "outside.csv"
             outside.write_text("year,country_iso3\n2020,PAK\n", encoding="utf-8")
-            item = {"file": "../outside.csv",
+            item = {"file": "../../outside.csv",
                     "sha256": hashlib.sha256(outside.read_bytes()).hexdigest(),
                     "rows": 1, "columns": ["year", "country_iso3"], "status": "pending"}
             (folder / "escape.manifest.json").write_text(json.dumps(item), encoding="utf-8")
@@ -71,3 +71,12 @@ class IntakeManifestAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_rejects_non_object_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "source"
+            folder.mkdir()
+            (folder / "invalid.manifest.json").write_text("[]", encoding="utf-8")
+            _, errors = audit_root(root)
+            self.assertTrue(any("root must be a JSON object" in error for error in errors))
