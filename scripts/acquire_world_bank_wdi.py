@@ -10,17 +10,23 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import math
 import os
 import re
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "external" / "world_bank_wdi"
+LOGGER = logging.getLogger("civid.world_bank")
+MAX_FETCH_ATTEMPTS = 3
+RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
 API = "https://api.worldbank.org/v2/country/all/indicator/{indicator}"
 INDICATORS = {
     "SP.POP.TOTL": ("total_population", "persons", "Population, total"),
@@ -31,9 +37,28 @@ INDICATORS = {
 
 
 def fetch_page(url: str) -> list:
+    """Fetch one API page with bounded retries for transient network failures."""
     request = Request(url, headers={"User-Agent": "CIVID-research/1.0"})
-    with urlopen(request, timeout=60) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    for attempt in range(1, MAX_FETCH_ATTEMPTS + 1):
+        try:
+            with urlopen(request, timeout=60) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            break
+        except HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt == MAX_FETCH_ATTEMPTS:
+                raise
+            LOGGER.warning(
+                "Transient World Bank HTTP %s; retry %s/%s",
+                exc.code, attempt, MAX_FETCH_ATTEMPTS,
+            )
+        except (URLError, TimeoutError, OSError) as exc:
+            if attempt == MAX_FETCH_ATTEMPTS:
+                raise
+            LOGGER.warning(
+                "Transient World Bank network error (%s); retry %s/%s",
+                type(exc).__name__, attempt, MAX_FETCH_ATTEMPTS,
+            )
+        time.sleep(min(2 ** (attempt - 1), 8))
     if isinstance(payload, list) and len(payload) == 1 and isinstance(payload[0], dict):
         messages = payload[0].get("message")
         if messages:
@@ -208,6 +233,7 @@ def write_snapshot(indicator: str, rows: list[dict], start_year: int, end_year: 
     return path
 
 def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-year", type=int, default=1900)
     parser.add_argument("--end-year", type=int, default=2026)
@@ -221,11 +247,11 @@ def main() -> int:
         try:
             rows = fetch_indicator(indicator, args.start_year, args.end_year)
             path = write_snapshot(indicator, rows, args.start_year, args.end_year)
-            print(f"Saved {indicator}: {len(rows):,} country-year rows -> {path}")
+            LOGGER.info("Saved %s: %s country-year rows -> %s", indicator, len(rows), path)
         except Exception as exc:
             failures.append((indicator, str(exc)))
-            print(f"FAILED {indicator}: {exc}")
-    print("All snapshots remain pending human review; no files are committed.")
+            LOGGER.exception("World Bank intake failed for %s: %s", indicator, exc)
+    LOGGER.info("All snapshots remain pending human review; no files are committed.")
     return 1 if failures else 0
 
 
