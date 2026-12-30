@@ -44,11 +44,16 @@ def fetch_page(url: str) -> list:
         raise ValueError(
             f"Unexpected World Bank API response shape: {type(payload).__name__}"
         )
+    if not isinstance(payload[0], dict):
+        raise ValueError("Unexpected World Bank API response: pagination metadata is not an object.")
     if payload[1] is None:
         # The API can return a valid empty result set as [metadata, null].
         return [payload[0], []]
     if not isinstance(payload[1], list):
         raise ValueError("Unexpected World Bank API response: data page is not a list.")
+    for index, row in enumerate(payload[1], start=1):
+        if not isinstance(row, dict):
+            raise ValueError(f"Unexpected World Bank API response: data row {index} is not an object.")
     return payload
 
 

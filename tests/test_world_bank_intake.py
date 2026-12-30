@@ -41,6 +41,27 @@ class WorldBankIntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "data row 1 is not an object"):
                 intake.fetch_indicator("SP.POP.TOTL", 1900, 2026)
 
+    def test_accepts_valid_empty_api_response(self):
+        with patch.object(intake, "urlopen", return_value=self.response([{"pages": 1}, None])):
+            self.assertEqual(intake.fetch_indicator("SP.POP.TOTL", 1900, 2026), [])
+
+    def test_rejects_non_object_pagination_metadata(self):
+        with patch.object(intake, "urlopen", return_value=self.response([None, []])):
+            with self.assertRaisesRegex(ValueError, "pagination metadata is not an object"):
+                intake.fetch_page("https://example.invalid/test")
+
+    def test_fetches_all_declared_pages(self):
+        first = [{"pages": 2}, [
+            {"country": {"value": "Pakistan"}, "countryiso3code": "PAK", "date": "2020", "value": 1}
+        ]]
+        second = [{"pages": 2}, [
+            {"country": {"value": "Pakistan"}, "countryiso3code": "PAK", "date": "2021", "value": 2}
+        ]]
+        with patch.object(intake, "urlopen", side_effect=[self.response(first), self.response(second)]) as request:
+            rows = intake.fetch_indicator("SP.POP.TOTL", 2020, 2021)
+        self.assertEqual([row["year"] for row in rows], [2020, 2021])
+        self.assertEqual(request.call_count, 2)
+
     def test_rejects_invalid_pagination_metadata(self):
         payload = [{"pages": "many"}, []]
         with patch.object(intake, "urlopen", return_value=self.response(payload)):
