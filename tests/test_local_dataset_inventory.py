@@ -52,6 +52,32 @@ class LocalDatasetInventoryTests(unittest.TestCase):
         self.assertIn("personal_or_precise_location_field: person_id", entry["schema_warnings"])
         self.assertEqual(inventory["schema_flagged_count"], 1)
 
+    def test_inventory_screens_actual_csv_header_not_only_manifest_columns(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_snapshot(
+                root, "source-a",
+                b"country_iso3,year,person_id\nPAK,2020,synthetic-id\n",
+                source_id="source-a",
+                columns=["country_iso3", "year", "value"],
+            )
+            entry = build_inventory(root)["datasets"][0]
+        self.assertEqual(entry["state"], "invalid")
+        self.assertIn(
+            "personal_or_precise_location_field: person_id",
+            entry["schema_warnings"],
+        )
+        self.assertIn("declared_columns_do_not_match_csv_header", entry["schema_warnings"])
+        self.assertEqual(entry["schema_review_state"], "flagged_for_manual_schema_review")
+
+    def test_inventory_flags_unreadable_or_missing_csv_header(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_snapshot(root, "source-a", b"", source_id="source-a")
+            entry = build_inventory(root)["datasets"][0]
+        self.assertIn("csv_header_missing_or_empty", entry["schema_warnings"])
+        self.assertEqual(entry["state"], "invalid")
+
     def test_no_column_name_flags_do_not_mean_schema_approval(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

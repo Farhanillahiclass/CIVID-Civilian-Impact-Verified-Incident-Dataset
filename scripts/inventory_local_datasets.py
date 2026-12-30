@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import sys
@@ -26,6 +27,20 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def read_csv_header(path: Path) -> tuple[list[str] | None, str | None]:
+    """Read only the CSV header; never load or expose data rows."""
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as stream:
+            header = next(csv.reader(stream), None)
+    except (OSError, UnicodeError, csv.Error) as exc:
+        return None, f"csv_header_unreadable: {type(exc).__name__}"
+    if not header:
+        return None, "csv_header_missing_or_empty"
+    if any(not isinstance(value, str) or not value.strip() for value in header):
+        return header, "csv_header_contains_blank_field_name"
+    return header, None
 
 
 def inspect_manifest(manifest_path: Path, root: Path) -> dict:
@@ -74,7 +89,20 @@ def inspect_manifest(manifest_path: Path, root: Path) -> dict:
         except OSError as exc:
             errors.append(f"{resolved_manifest}: cannot hash referenced file ({exc})")
 
-    schema_warnings = audit_aggregate_column_names(metadata.get("columns", []))
+    actual_columns = None
+    schema_warnings: list[str] = []
+    if contained:
+        actual_columns, header_warning = read_csv_header(data_path)
+        if header_warning:
+            schema_warnings.append(header_warning)
+        if actual_columns is not None:
+            schema_warnings.extend(audit_aggregate_column_names(actual_columns))
+            declared_columns = metadata.get("columns")
+            if declared_columns != actual_columns:
+                schema_warnings.append("declared_columns_do_not_match_csv_header")
+    else:
+        schema_warnings.extend(audit_aggregate_column_names(metadata.get("columns", [])))
+    schema_warnings = sorted(set(schema_warnings))
     return {
         "manifest": resolved_manifest.relative_to(resolved_root).as_posix(),
         "dataset_id": str(metadata.get("source_id") or metadata.get("dataset_id") or resolved_manifest.stem),
