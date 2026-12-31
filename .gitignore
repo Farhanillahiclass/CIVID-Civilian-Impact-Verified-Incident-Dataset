@@ -18,3 +18,6 @@ data/manifests/kaggle-wdi/
 .kaggle/
 kaggle.json
 access_token
+
+# Generated public-news cache is runtime data, not a source artifact
+output/news_feed.json

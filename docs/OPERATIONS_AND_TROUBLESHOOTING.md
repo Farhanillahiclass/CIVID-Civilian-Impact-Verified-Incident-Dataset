@@ -144,3 +144,18 @@ python -m unittest discover -s tests -v
 ```
 
 If you are using Conda, activate the intended environment first. Check that `python` and `python -m pip` refer to the same environment with `python -c "import sys; print(sys.executable)"`. The aggregate snapshot writer uses a writable temporary-file handle for `fsync`, which is required by Windows and remains compatible with POSIX systems.
+
+
+## 10. Public news link cache
+
+Fetch the enabled public RSS/Atom sources:
+
+```bash
+python scripts/fetch_public_news.py --help
+python scripts/fetch_public_news.py
+python -m unittest tests.test_public_news -v
+```
+
+The adapter writes a local, Git-ignored `output/news_feed.json` cache. It stores headline links and publisher attribution only; it does not download article bodies, images, comments or personal profiles. A headline is unreviewed context, not a verified finding. The source registry enables only sources whose initial reuse decision permits link-only display; disabled sources remain inactive pending terms review.
+
+The adapter uses HTTPS-only endpoints, exact feed-host and article-host allowlists, a 2 MiB response limit, bounded retries and atomic cache writes. If all providers fail, it retains last-known-good headlines and marks the cache `stale`; with no prior cache it reports `unavailable`. Do not commit the runtime cache or move it into the aggregate export pipeline. Full details are in [Public news ingestion](PUBLIC_NEWS_INGESTION.md).
