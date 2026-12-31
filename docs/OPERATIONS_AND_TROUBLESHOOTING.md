@@ -159,3 +159,20 @@ python -m unittest tests.test_public_news -v
 The adapter writes a local, Git-ignored `output/news_feed.json` cache. It stores headline links and publisher attribution only; it does not download article bodies, images, comments or personal profiles. A headline is unreviewed context, not a verified finding. The source registry enables only sources whose initial reuse decision permits link-only display; disabled sources remain inactive pending terms review.
 
 The adapter uses HTTPS-only endpoints, exact feed-host and article-host allowlists, a 2 MiB response limit, bounded retries and atomic cache writes. If all providers fail, it retains last-known-good headlines and marks the cache `stale`; with no prior cache it reports `unavailable`. Do not commit the runtime cache or move it into the aggregate export pipeline. Full details are in [Public news ingestion](PUBLIC_NEWS_INGESTION.md).
+
+
+## 11. Local public news briefing and read-only API
+
+Start the combined page and API:
+
+```bash
+python scripts/serve_public_news.py
+```
+
+Open `http://127.0.0.1:8765/`. The default server binds to localhost and refreshes enabled feeds immediately, then every 30 minutes. Use `--no-auto-refresh` when another scheduler owns refreshes. The API exposes only GET routes: `/api/news` and `/api/health`. Keep the built-in server local; public hosting requires a production server, TLS, access controls and a trusted reverse proxy.
+
+Run API tests:
+
+```bash
+python -m unittest tests.test_public_news_api -v
+```
