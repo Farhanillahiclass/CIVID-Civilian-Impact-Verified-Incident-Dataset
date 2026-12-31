@@ -85,7 +85,7 @@ class PublicNewsApiTests(unittest.TestCase):
                 with urlopen(base + "/", timeout=2) as response:
                     page = response.read().decode("utf-8")
                     self.assertEqual(response.headers.get_content_type(), "text/html")
-                    self.assertIn("Public conflict &amp; humanitarian news", page)
+                    self.assertIn("Public conflict & humanitarian news", page)
                     self.assertIn("Content-Security-Policy", response.headers)
                 with urlopen(base + "/api/health", timeout=2) as response:
                     health = json.load(response)
