@@ -66,16 +66,25 @@ class PublicNewsApiTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "news.json"
             self.assertEqual(read_cache(path)["status"], "unavailable")
-            path.write_text('{"schema_version": 2, "items": [], "sources": []}', encoding="utf-8")
-            with self.assertRaises(ValueError):
-                read_cache(path)
+            invalid_documents = [
+                {"schema_version": 2, "items": [], "sources": []},
+                {**DOCUMENT, "items": [None]},
+                {**DOCUMENT, "sources": [None]},
+                {
+                    **DOCUMENT,
+                    "items": [{**DOCUMENT["items"][0], "also_listed_by": None}],
+                },
+                {
+                    **DOCUMENT,
+                    "items": [{**DOCUMENT["items"][0], "also_listed_by": [None]}],
+                },
+            ]
+            for document in invalid_documents:
+                with self.subTest(document=document):
+                    path.write_text(json.dumps(document), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        read_cache(path)
             path.write_text("{broken", encoding="utf-8")
-            with self.assertRaises(ValueError):
-                read_cache(path)
-            path.write_text(json.dumps({**DOCUMENT, "items": [None]}), encoding="utf-8")
-            with self.assertRaises(ValueError):
-                read_cache(path)
-            path.write_text(json.dumps({**DOCUMENT, "items": [{**DOCUMENT["items"][0], "also_listed_by": [None]}]}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 read_cache(path)
 
@@ -129,7 +138,12 @@ class PublicNewsApiTests(unittest.TestCase):
                 Path(directory) / "sources.json",
                 Path(directory) / "news.json",
                 60,
-                refresh=lambda sources, cache: {"status": "fresh", "source_success_count": 0, "source_count": 0, "items": []},
+                refresh=lambda sources, cache: {
+                    "status": "fresh",
+                    "source_success_count": 0,
+                    "source_count": 0,
+                    "items": [],
+                },
             )
             worker.stop()
             worker.start()
