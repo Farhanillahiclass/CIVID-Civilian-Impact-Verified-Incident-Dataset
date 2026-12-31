@@ -121,6 +121,25 @@ def make_handler(cache_path: Path):
 
         def do_GET(self) -> None:
             parsed = urlsplit(self.path)
+            if parsed.path in {"/", "/news", "/news.html"}:
+                page_path = cache_path.parent / "news.html"
+                try:
+                    if not page_path.is_file() or page_path.stat().st_size > 1024 * 1024:
+                        self._send_json(503, {"error": "dashboard_unavailable"})
+                        return
+                    payload = page_path.read_bytes()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(payload)))
+                    self.send_header("Cache-Control", "no-cache")
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                    self.send_header("Referrer-Policy", "no-referrer")
+                    self.send_header("Content-Security-Policy", "default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+                    self.end_headers()
+                    self.wfile.write(payload)
+                except OSError:
+                    self._send_json(500, {"error": "dashboard_read_failed"})
+                return
             if parsed.path not in {"/api/news", "/api/health"}:
                 self._send_json(404, {"error": "not_found"})
                 return
