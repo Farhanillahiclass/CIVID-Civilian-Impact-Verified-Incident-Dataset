@@ -183,4 +183,16 @@ A release is not ready until:
 - The cache retains last-known-good items and marks the state stale when all enabled providers fail. Headlines are labelled `unreviewed_public_link`.
 - Added JSON Schemas for the source registry and cache, synthetic RSS/Atom/network tests, CI CLI smoke coverage and documentation.
 - Runtime cache `output/news_feed.json` is Git-ignored. It is not a committed dataset, verified research observation or public API.
-- This milestone is implemented on a feature branch; merge and CI status must be recorded only after the pull-request workflow succeeds.
+- PR #101 was merged after its full pull-request workflow passed (merge commit `7671004a06913a2f77de3cb69de83c7924db2a13`). The corresponding master push workflow was queued at the time of this status update and must be checked separately.
+
+
+## Read-only public news API and briefing UI — implementation branch
+
+- Added `scripts/serve_public_news.py`, a standard-library read-only HTTP service for the local cache.
+- Added `output/news.html`, a responsive same-origin briefing page with search, publisher filter, pagination, cache status and five-minute display refresh.
+- Added `GET /api/news` with bounded search and pagination, plus `GET /api/health`.
+- Added a bounded scheduled refresh worker (30-minute default), localhost-only default binding, no-store API responses and restrictive browser response headers.
+- Added synthetic HTTP, cache validation, search, pagination, missing-cache, bad-request and dashboard-serving tests.
+- Added CLI smoke coverage and local setup/operations documentation.
+- This branch remains a local integration service. It is not a hardened internet-facing deployment; production hosting still needs a production server, TLS, reverse proxy and access controls.
+- PR and CI status are pending; do not mark this milestone complete until the pull-request checks pass.
