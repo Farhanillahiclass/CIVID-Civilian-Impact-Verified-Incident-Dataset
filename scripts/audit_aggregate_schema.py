@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Flag risky aggregate schema field names without reading data values."""
 from __future__ import annotations
 
