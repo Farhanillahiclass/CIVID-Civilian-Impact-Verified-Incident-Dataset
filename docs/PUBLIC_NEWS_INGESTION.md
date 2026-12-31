@@ -66,3 +66,38 @@ python -m ruff check --select E4,E7,E9,F scripts tests
 ```
 
 Tests use synthetic RSS/Atom XML and mocked HTTP responses. They do not depend on live publisher availability.
+
+
+## Read-only API and briefing page
+
+Start the combined local dashboard/API server:
+
+```bash
+python scripts/serve_public_news.py
+```
+
+Open `http://127.0.0.1:8765/`. The page is served from `output/news.html` and calls the API on the same origin, so no browser CORS exception is needed.
+
+### Endpoints
+
+- `GET /` or `GET /news`: responsive public-news briefing page.
+- `GET /api/news`: publisher-attributed headline links.
+- `GET /api/health`: cache freshness and provider health summary.
+
+News endpoint query parameters:
+- `q`: case-insensitive search over title, publisher and source ID.
+- `source`: exact source ID or publisher filter.
+- `limit`: 1–100; defaults to 50.
+- `offset`: 0–100000; defaults to 0.
+
+The dashboard refreshes its display every five minutes. The server refresh worker fetches enabled feeds immediately at startup and then at a configurable interval (default 1800 seconds). Disable scheduled fetching with `--no-auto-refresh` if an external scheduler is used.
+
+### Local operation
+
+```bash
+python scripts/serve_public_news.py --help
+python scripts/serve_public_news.py --host 127.0.0.1 --port 8765 --refresh-interval 1800
+python -m unittest tests.test_public_news_api -v
+```
+
+The server binds to `127.0.0.1` by default and exposes only GET routes. It has no write API, upload endpoint, account system or browser-side publisher credentials. Keep it local for development. A public deployment must use a production WSGI/ASGI server or managed service behind TLS, authentication/rate controls appropriate to the deployment, and a trusted reverse proxy; do not expose Python's development HTTP server directly to the public internet. The built-in server is a local integration and demonstration service, not a hardened internet-facing deployment.

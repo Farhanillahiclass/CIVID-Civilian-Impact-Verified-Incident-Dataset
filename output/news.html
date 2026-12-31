@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CIVID | Public Conflict & Humanitarian News</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f6fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}header{background:#101d35;color:#fff;padding:26px max(22px,calc((100vw - 1180px)/2))}
+.brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9fc4ef;font-weight:700}
+h1{font-size:clamp(25px,4vw,38px);margin:10px 0 8px;letter-spacing:-.035em}
+.sub{color:#c7d5e8;max-width:760px;line-height:1.55;margin:0}
+main{max-width:1180px;margin:24px auto;padding:0 20px}
+.statusbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.pill{border:1px solid #d7e0ec;background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;color:#46566e}
+.pill strong{color:#15233b}.fresh{border-color:#a6d9bd;background:#eefaf3}.stale{border-color:#f0d29a;background:#fff8e9}
+.controls{display:grid;grid-template-columns:minmax(180px,1fr) 210px auto;gap:10px;margin:18px 0}
+input,select,button{font:inherit;border:1px solid #cbd6e4;border-radius:10px;padding:11px 13px;background:white;color:#172033}
+button{background:#183e6c;color:white;border-color:#183e6c;font-weight:650;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.notice{background:#fff;border:1px solid #dce5ef;border-left:4px solid #4a86bd;padding:13px 15px;border-radius:9px;color:#46566e;font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
+article{background:#fff;border:1px solid #dce5ef;border-radius:13px;padding:17px;min-width:0;box-shadow:0 2px 8px #182b4510}
+.meta{font-size:11px;color:#63738a;letter-spacing:.04em;text-transform:uppercase;display:flex;gap:8px;flex-wrap:wrap}
+article h2{font-size:17px;line-height:1.4;margin:10px 0 12px;letter-spacing:-.01em}
+article a{color:#174e86;text-decoration:none}article a:hover{text-decoration:underline}
+.date{font-size:12px;color:#65758b}.other{font-size:11px;color:#68778c;margin-top:9px}
+.empty,.error{background:#fff;border:1px dashed #bdcada;border-radius:12px;padding:28px;text-align:center;color:#596b82;grid-column:1/-1}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 35px;color:#607089;font-size:13px}
+.disclaimer{font-size:12px;color:#69788c;line-height:1.6;margin-top:20px}
+@media(max-width:700px){.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">CIVID · Research context</div>
+<h1>Public conflict & humanitarian news</h1>
+<p class="sub">A publisher-attributed public headline feed for research context. Search current public reporting, check source health and open original coverage.</p>
+</header>
+<main>
+<div class="statusbar" aria-live="polite">
+<span class="pill" id="cacheStatus">Checking cache…</span>
+<span class="pill" id="sourceStatus">Sources: —</span>
+<span class="pill" id="updatedStatus">Last cache update: —</span>
+</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Search headlines or publishers" aria-label="Search headlines or publishers">
+<select id="source" aria-label="Filter by publisher"><option value="">All publishers</option></select>
+<button id="reload" type="button">Reload headlines</button>
+</div>
+<div class="notice" id="notice">Headlines are unreviewed public links, not verified incident findings. Check the original publisher and independent sources before drawing conclusions.</div>
+<section class="grid" id="items" aria-live="polite"><div class="empty">Loading public headlines…</div></section>
+<div class="footer">
+<span id="count">0 headlines</span>
+<div><button id="previous" type="button" disabled>Previous</button> <button id="next" type="button" disabled>Next</button></div>
+</div>
+<p class="disclaimer">Educational and research context only. This page does not provide operational or tactical intelligence, incident coordinates, target information, or individual-level impact records. Automated topic matching is not verification. Publication time may be unavailable; retrieval time is recorded separately in the cache.</p>
+</main>
+<script>
+(() => {
+"use strict";
+const state={offset:0,limit:30,total:0,busy:false,timer:null};
+const el=id=>document.getElementById(id);
+const safeDate=value=>{if(!value)return "Publication date not supplied";const date=new Date(value);return Number.isNaN(date.getTime())?"Publication date unavailable":date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"})+" UTC";};
+function safeLink(value){try{const url=new URL(value);return url.protocol==="https:"?url.href:null;}catch{return null;}}
+function renderItems(items){
+ const root=el("items");root.replaceChildren();
+ if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No matching headlines. Try another search or publisher.";root.append(empty);return;}
+ for(const item of items){
+  const card=document.createElement("article");
+  const meta=document.createElement("div");meta.className="meta";meta.textContent=(item.publisher||"Unknown publisher")+" · "+(item.language||"");
+  const heading=document.createElement("h2");const link=document.createElement("a");const href=safeLink(item.url);
+  heading.textContent=item.title||"Untitled headline";
+  if(href){link.href=href;link.target="_blank";link.rel="noopener noreferrer";link.textContent=heading.textContent;heading.replaceChildren(link);}
+  const date=document.createElement("div");date.className="date";date.textContent=safeDate(item.published_at);
+  card.append(meta,heading,date);
+  if(Array.isArray(item.also_listed_by)&&item.also_listed_by.length){const other=document.createElement("div");other.className="other";other.textContent="Also listed by: "+item.also_listed_by.map(x=>x.publisher).filter(Boolean).join(", ");card.append(other);}
+  root.append(card);
+ }
+}
+async function load(){
+ if(state.busy)return;state.busy=true;el("reload").disabled=true;
+ const params=new URLSearchParams({limit:String(state.limit),offset:String(state.offset),q:el("search").value.trim(),source:el("source").value});
+ try{
+  const response=await fetch("/api/news?"+params.toString(),{headers:{Accept:"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("API returned HTTP "+response.status);
+  const data=await response.json();state.total=data.total||0;
+  renderItems(data.items||[]);
+  el("count").textContent=state.total+" matching headline(s) · showing "+(state.total?state.offset+1:0)+"–"+Math.min(state.offset+state.limit,state.total);
+  el("previous").disabled=state.offset===0;el("next").disabled=state.offset+state.limit>=state.total;
+  el("cacheStatus").textContent="Cache: "+(data.status||"unknown");el("cacheStatus").className="pill "+(data.status==="fresh"?"fresh":data.status==="stale"?"stale":"");
+  el("sourceStatus").textContent="Sources successful: "+(data.source_success_count||0)+"/"+(data.source_count||0);
+  el("updatedStatus").textContent="Cache generated: "+safeDate(data.generated_at);
+  el("notice").textContent=data.notice||"Unreviewed public headline links; open the original publisher.";
+  const current=new Set([...el("source").options].map(o=>o.value));
+  for(const source of data.sources||[]){if(!current.has(source.source_id)){const option=document.createElement("option");option.value=source.source_id;option.textContent=source.publisher+" ("+source.status+")";el("source").append(option);}}
+ }catch(error){el("items").innerHTML="";const box=document.createElement("div");box.className="error";box.textContent="News service unavailable: "+error.message+". Check that the API server is running.";el("items").append(box);}
+ finally{state.busy=false;el("reload").disabled=false;}
+}
+let debounce;
+el("search").addEventListener("input",()=>{clearTimeout(debounce);debounce=setTimeout(()=>{state.offset=0;load();},250);});
+el("source").addEventListener("change",()=>{state.offset=0;load();});
+el("reload").addEventListener("click",load);
+el("previous").addEventListener("click",()=>{state.offset=Math.max(0,state.offset-state.limit);load();});
+el("next").addEventListener("click",()=>{state.offset+=state.limit;load();});
+load();state.timer=setInterval(load,300000);
+})();
+</script>
+</body>
+</html>

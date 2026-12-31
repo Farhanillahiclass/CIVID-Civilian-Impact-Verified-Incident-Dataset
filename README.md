@@ -115,6 +115,21 @@ python scripts/fetch_public_news.py
 
 The default cache is `output/news_feed.json` and is Git-ignored. The source registry is `data/reference/news_sources.json`; only UN News is enabled initially. Other candidate publishers remain disabled until their current reuse terms are reviewed. See [Public news ingestion](docs/PUBLIC_NEWS_INGESTION.md) for source policy, cache states, limits and tests. The cache is local runtime output, not a committed dataset or live service endpoint.
 
+## Read-only public news briefing
+
+Run the local dashboard and API from the repository root:
+
+```bash
+python scripts/serve_public_news.py
+```
+
+Open `http://127.0.0.1:8765/`. The server refreshes enabled feeds at startup and every 30 minutes by default. It provides `GET /api/news` (search, publisher filter and pagination) and `GET /api/health`. The API is read-only; it does not accept uploads, edits or incident reports. Bind to localhost by default. Public deployment requires TLS, access controls, a trusted reverse proxy and an operator-managed process; do not expose the development server directly to the internet.
+
+```bash
+python scripts/serve_public_news.py --help
+python -m unittest tests.test_public_news_api -v
+```
+
 ## Export safety
 
 The former detailed export builder is disabled and exits with a blocked status. Do not restore event/person/victim-level exports. Use only the aggregate-only export gate after all required reviews. Generated aggregate files still require a final publication review and must not be treated as verified facts merely because the gate accepted their manifest.
