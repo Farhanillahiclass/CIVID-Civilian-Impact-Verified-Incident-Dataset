@@ -13,13 +13,13 @@ from urllib.parse import parse_qs, urlsplit
 
 try:
     # Package import for tests and module execution from the repository root.
-    from scripts.fetch_public_news import FeedError, load_sources, refresh_news_cache
+    from scripts.fetch_public_news import load_sources, refresh_news_cache
 except ModuleNotFoundError as exc:
     # Direct CLI execution sets sys.path[0] to the scripts directory. Do not
     # mask a missing dependency raised from inside fetch_public_news itself.
     if exc.name not in {"scripts", "scripts.fetch_public_news"}:
         raise
-    from fetch_public_news import FeedError, load_sources, refresh_news_cache
+    from fetch_public_news import load_sources, refresh_news_cache
 
 LOGGER = logging.getLogger("civid.public_news_api")
 MAX_CACHE_BYTES = 16 * 1024 * 1024
