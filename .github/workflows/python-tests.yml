@@ -47,6 +47,7 @@ jobs:
           python scripts/build_aggregate_exports.py --help >/dev/null
           python scripts/audit_registry_readiness.py --strict >/dev/null
           python scripts/fetch_public_news.py --help >/dev/null
+          python scripts/serve_public_news.py --help >/dev/null
 
       - name: Lint Python scripts and tests
         run: python -m ruff check --select E4,E7,E9,F scripts tests
