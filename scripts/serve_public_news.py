@@ -6,14 +6,17 @@ import argparse
 import json
 import logging
 import threading
-import time
-from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
 from urllib.parse import parse_qs, urlsplit
 
-from scripts.fetch_public_news import FeedError, load_sources, refresh_news_cache
+try:
+    # Package import for tests and module execution from the repository root.
+    from scripts.fetch_public_news import FeedError, load_sources, refresh_news_cache
+except ModuleNotFoundError:
+    # Direct CLI execution sets sys.path[0] to the scripts directory.
+    from fetch_public_news import FeedError, load_sources, refresh_news_cache
 
 LOGGER = logging.getLogger("civid.public_news_api")
 MAX_CACHE_BYTES = 16 * 1024 * 1024
