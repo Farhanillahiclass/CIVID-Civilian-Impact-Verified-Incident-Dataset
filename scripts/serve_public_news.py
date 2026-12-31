@@ -14,8 +14,11 @@ from urllib.parse import parse_qs, urlsplit
 try:
     # Package import for tests and module execution from the repository root.
     from scripts.fetch_public_news import FeedError, load_sources, refresh_news_cache
-except ModuleNotFoundError:
-    # Direct CLI execution sets sys.path[0] to the scripts directory.
+except ModuleNotFoundError as exc:
+    # Direct CLI execution sets sys.path[0] to the scripts directory. Do not
+    # mask a missing dependency raised from inside fetch_public_news itself.
+    if exc.name not in {"scripts", "scripts.fetch_public_news"}:
+        raise
     from fetch_public_news import FeedError, load_sources, refresh_news_cache
 
 LOGGER = logging.getLogger("civid.public_news_api")
@@ -47,6 +50,16 @@ def read_cache(path: Path) -> dict:
         raise ValueError("News cache has an unsupported schema.")
     if not isinstance(document.get("items"), list) or not isinstance(document.get("sources"), list):
         raise ValueError("News cache is missing item or source lists.")
+    if any(not isinstance(item, dict) for item in document["items"]):
+        raise ValueError("News cache contains a malformed item.")
+    if any(not isinstance(source, dict) for source in document["sources"]):
+        raise ValueError("News cache contains a malformed source.")
+    for item in document["items"]:
+        also_listed_by = item.get("also_listed_by", [])
+        if not isinstance(also_listed_by, list) or any(
+            not isinstance(entry, dict) for entry in also_listed_by
+        ):
+            raise ValueError("News cache contains malformed secondary-source metadata.")
     return document
 
 
@@ -196,13 +209,22 @@ class RefreshWorker:
         self.refresh = refresh
         self.stop_event = threading.Event()
         self.thread = threading.Thread(target=self._run, name="civid-news-refresh", daemon=True)
+        self._started = False
+        self._lifecycle_lock = threading.Lock()
 
     def start(self) -> None:
-        self.thread.start()
+        with self._lifecycle_lock:
+            if self._started:
+                raise RuntimeError("refresh worker can only be started once.")
+            self._started = True
+            self.thread.start()
 
     def stop(self) -> None:
         self.stop_event.set()
-        self.thread.join(timeout=5)
+        if self._started and self.thread.is_alive():
+            self.thread.join(timeout=5)
+            if self.thread.is_alive():
+                LOGGER.warning("News refresh worker did not stop within five seconds.")
 
     def _run(self) -> None:
         while not self.stop_event.is_set():
@@ -214,8 +236,10 @@ class RefreshWorker:
                     result.get("status"), result.get("source_success_count"),
                     result.get("source_count"), len(result.get("items", [])),
                 )
-            except (FeedError, OSError, ValueError) as exc:
-                LOGGER.error("Scheduled news refresh failed: %s", exc)
+            except Exception:
+                # A provider/parser regression must not silently kill scheduled
+                # refreshes; retain the last-known-good cache and try next cycle.
+                LOGGER.exception("Scheduled news refresh failed unexpectedly.")
             if self.stop_event.wait(self.interval):
                 break
 
