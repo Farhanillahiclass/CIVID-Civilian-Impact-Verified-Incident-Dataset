@@ -72,6 +72,12 @@ class PublicNewsApiTests(unittest.TestCase):
             path.write_text("{broken", encoding="utf-8")
             with self.assertRaises(ValueError):
                 read_cache(path)
+            path.write_text(json.dumps({**DOCUMENT, "items": [None]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                read_cache(path)
+            path.write_text(json.dumps({**DOCUMENT, "items": [{**DOCUMENT["items"][0], "also_listed_by": [None]}]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                read_cache(path)
 
     def test_http_api_health_news_validation_and_404(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -116,6 +122,22 @@ class PublicNewsApiTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(ValueError):
                 RefreshWorker(Path(directory) / "sources.json", Path(directory) / "news.json", 10)
+
+    def test_refresh_worker_lifecycle_is_explicit_and_idempotent_on_stop(self):
+        with tempfile.TemporaryDirectory() as directory:
+            worker = RefreshWorker(
+                Path(directory) / "sources.json",
+                Path(directory) / "news.json",
+                60,
+                refresh=lambda sources, cache: {"status": "fresh", "source_success_count": 0, "source_count": 0, "items": []},
+            )
+            worker.stop()
+            worker.start()
+            worker.stop()
+            worker.stop()
+            self.assertFalse(worker.thread.is_alive())
+            with self.assertRaises(RuntimeError):
+                worker.start()
 
 
 if __name__ == "__main__":

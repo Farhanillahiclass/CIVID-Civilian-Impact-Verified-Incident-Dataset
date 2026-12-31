@@ -54,6 +54,7 @@ Each source reports `ok`, `error` or `disabled`, plus its check timestamp. Publi
 - Only headline, source attribution, canonical link and timestamps are retained.
 - Transient failures use bounded retries and backoff; permanent 4xx errors are not retried.
 - Cache writes are atomic. Failed refreshes preserve last-known-good items and mark the cache stale.
+- The read-only API rejects malformed cache item/source structures before serving them; the scheduled worker logs unexpected refresh failures and remains alive for its next interval. Worker start/stop lifecycle misuse is detected and covered by regression tests.
 - No API key is required for the enabled feed. Future credentialed providers must use server-side environment variables, never browser code or Git.
 
 ## Tests
