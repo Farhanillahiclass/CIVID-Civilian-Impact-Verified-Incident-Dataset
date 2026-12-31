@@ -77,6 +77,10 @@ class PublicNewsApiTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             cache = Path(directory) / "news.json"
             cache.write_text(json.dumps(DOCUMENT), encoding="utf-8")
+            (Path(directory) / "news.html").write_text(
+                "<!doctype html><title>Public conflict & humanitarian news</title>",
+                encoding="utf-8",
+            )
             server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(cache))
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
