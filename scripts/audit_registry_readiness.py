@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from urllib.parse import urlparse
@@ -14,6 +15,25 @@ REQUIRED_FIELDS = (
 )
 LICENCE_REVIEW_MARKERS = ("review", "verify", "check", "terms", "unknown", "unspecified")
 SDG_GROUP = "UN Global SDG Indicator Database"
+IDENTIFIER_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{1,79}$")
+
+
+def _valid_public_source_url(value: str) -> bool:
+    """Accept absolute HTTP(S) URLs with a host and no embedded credentials."""
+    if not value or value != value.strip() or any(ord(char) < 32 for char in value):
+        return False
+    try:
+        parsed = urlparse(value)
+        # Accessing .port also validates malformed/out-of-range port values.
+        _ = parsed.port
+        return (
+            parsed.scheme.lower() in {"http", "https"}
+            and bool(parsed.hostname)
+            and parsed.username is None
+            and parsed.password is None
+        )
+    except ValueError:
+        return False
 
 
 def audit_registry(registry: dict) -> dict:
@@ -51,25 +71,24 @@ def audit_registry(registry: dict) -> dict:
             errors.append(f"{label}: missing required fields: {', '.join(missing)}")
         if isinstance(record_id, str) and record_id:
             ids.append(record_id)
-        domain = str(item.get("domain", "unspecified"))
-        status = str(item.get("status", "unspecified"))
-        platform = str(item.get("platform", "unspecified"))
+            if not IDENTIFIER_PATTERN.fullmatch(record_id):
+                errors.append(f"{label}: id must use 2-80 lowercase letters, digits, underscores or hyphens")
+        domain = item.get("domain") if isinstance(item.get("domain"), str) else "unspecified"
+        status = item.get("status") if isinstance(item.get("status"), str) else "unspecified"
+        platform = item.get("platform") if isinstance(item.get("platform"), str) else "unspecified"
         domains[domain] += 1
         statuses[status] += 1
         platforms[platform] += 1
 
         url = item.get("url")
         if isinstance(url, str):
-            try:
-                parsed = urlparse(url)
-                if parsed.scheme not in {"http", "https"} or not parsed.hostname:
-                    errors.append(f"{label}: URL must be absolute HTTP(S)")
-                else:
-                    url_ids[url].append(label)
-            except ValueError:
-                errors.append(f"{label}: URL must be absolute HTTP(S)")
+            if not _valid_public_source_url(url):
+                errors.append(f"{label}: URL must be an absolute HTTP(S) URL with a host and no embedded credentials")
+            else:
+                url_ids[url].append(label)
 
-        licence_text = str(item.get("licence", ""))
+        licence_value = item.get("licence")
+        licence_text = licence_value if isinstance(licence_value, str) else ""
         licence = licence_text.lower()
         licence_detail = {
             "dataset_id": label,
@@ -83,9 +102,11 @@ def audit_registry(registry: dict) -> dict:
             licence_review_records.append(licence_detail)
         else:
             licence_no_marker_records.append(licence_detail)
-        if "adapter_available" in status or "intake_script_added" in status:
+        if isinstance(status, str) and ("adapter_available" in status or "intake_script_added" in status):
             adapter_status_records += 1
-        if any(token in status.lower() for token in ("approved_for", "verified", "downloaded", "published")):
+        if isinstance(status, str) and any(
+            token in status.lower() for token in ("approved_for", "verified", "downloaded", "published")
+        ):
             positive_claims += 1
         if item.get("catalogue_group") == SDG_GROUP:
             sdg_records += 1
@@ -107,9 +128,13 @@ def audit_registry(registry: dict) -> dict:
                 errors.append(f"{item.get('id', 'unknown')}: alias_ids must contain non-empty strings")
             else:
                 aliases.append(alias)
+                if not IDENTIFIER_PATTERN.fullmatch(alias):
+                    errors.append(f"{item.get('id', 'unknown')}: alias ID has invalid format: {alias}")
+
+    canonical_ids = set(ids)
     alias_collisions = sorted(
         alias for alias, count in Counter(aliases).items()
-        if count > 1 or alias in set(ids)
+        if count > 1 or alias in canonical_ids
     )
     for alias in alias_collisions:
         errors.append(f"alias ID collides or repeats: {alias}")

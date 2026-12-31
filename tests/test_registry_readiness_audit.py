@@ -55,7 +55,7 @@ class RegistryReadinessAuditTests(unittest.TestCase):
         ]}
         report = audit_registry(registry)
         self.assertTrue(any("duplicate catalogue ID" in error for error in report["validation_errors"]))
-        self.assertTrue(any("URL must be absolute HTTP(S)" in error for error in report["validation_errors"]))
+        self.assertTrue(any("URL must be an absolute HTTP(S) URL" in error for error in report["validation_errors"]))
         self.assertTrue(any("missing required fields" in error for error in report["validation_errors"]))
 
     def test_malformed_alias_ids_are_reported(self):
@@ -75,6 +75,35 @@ class RegistryReadinessAuditTests(unittest.TestCase):
         ]}
         report = audit_registry(registry)
         self.assertIn("two", report["alias_collisions"])
+
+    def test_identifiers_must_be_normalized_and_aliases_must_match_contract(self):
+        registry = {"datasets": [{
+            "id": "Not Normalized!", "domain": "health", "publisher": "A",
+            "platform": "official", "intake_scope": "aggregate", "title": "A",
+            "coverage": "Global", "unit": "country_year", "licence": "review terms",
+            "url": "https://example.org/data", "status": "discovery_only",
+            "alias_ids": ["bad alias"],
+        }]}
+        report = audit_registry(registry)
+        self.assertTrue(any("id must use" in error for error in report["validation_errors"]))
+        self.assertTrue(any("alias ID has invalid format" in error for error in report["validation_errors"]))
+
+    def test_source_urls_reject_credentials_whitespace_and_invalid_ports(self):
+        invalid_urls = (
+            "https://user:secret@example.org/data",
+            "https://example.org/data ",
+            "https://example.org:99999/data",
+        )
+        for url in invalid_urls:
+            with self.subTest(url=url):
+                registry = {"datasets": [{
+                    "id": "sample_source", "domain": "health", "publisher": "A",
+                    "platform": "official", "intake_scope": "aggregate", "title": "A",
+                    "coverage": "Global", "unit": "country_year", "licence": "review terms",
+                    "url": url, "status": "discovery_only",
+                }]}
+                report = audit_registry(registry)
+                self.assertTrue(any("URL must be an absolute HTTP(S) URL" in error for error in report["validation_errors"]))
 
 
 if __name__ == "__main__":

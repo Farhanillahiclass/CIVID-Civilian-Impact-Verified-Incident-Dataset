@@ -18,19 +18,27 @@ The current public repository is an aggregate-only research-software project. It
 | Third-party raw data files committed | 0 | Snapshots are intended to stay local under Git-ignored `data/external/` |
 | Approved public aggregate release | 0 claimed | No verified public dataset release is claimed |
 
-Run the live structural audit from the repository root:\n\n```bash\npython scripts/audit_registry_readiness.py --strict\n```\n\nThe command prints a JSON summary of catalogue counts, domain/platform/status distributions, licence-review flags, adapter-status records, repeated source URLs and structural validation errors. It does not fetch external sources, validate the truth of measurements, grant reuse rights or approve publication.\n\n## Registry quality findings
+Run the live structural catalogue audit from the repository root:
+
+```bash
+python scripts/audit_registry_readiness.py --strict
+```
+
+The command prints a JSON summary of catalogue counts, domain/platform/status distributions, licence-review flags, adapter-status records, repeated source URLs and structural validation errors. It does not fetch external sources, validate the truth of measurements, grant reuse rights or approve publication.
+
+## Registry quality findings
 
 ### 1. Catalogue count and grouping
 
 The registry contains 153 unique catalogue records across 67 domains. The 119 UN SDG entries all point to the same UN SDG indicator database landing page. They represent distinct indicator-family leads, not separate publishers or independent files.
 
-The registry contract checks that each record has a unique ID, required non-empty metadata, a valid HTTP(S) URL, an in-scope national time-series unit and a discovery-only status. These are structural checks. They do not prove that the source exists today, that its data can be downloaded, or that its measurements are correct.
+The registry contract checks that each record has a unique ID, required non-empty metadata, a valid HTTP(S) URL, an in-scope national time-series unit and a discovery-only status. The readiness audit additionally validates normalized catalogue/alias identifiers, rejects source URLs containing embedded credentials or malformed URL components, and reports exact repeated source URLs rather than silently deduplicating them. These are structural checks. They do not prove that the source exists today, that its data can be downloaded, or that its measurements are correct.
 
 ### 2. Licence readiness
 
 All records have a non-empty licence-description field, but a non-empty field is not a licence approval. A text audit found that 147 licence descriptions explicitly contain review/verification/terms caveats. The remaining six include five CC BY 4.0 declarations or derivative-source statements and one generic statement that each HDX dataset has its own licence. These six are not automatically cleared either.
 
-The readiness command now returns two actionable record-level lists in its JSON output:
+The readiness command returns two actionable record-level lists in its JSON output:
 
 - `licence_review_records`: records whose text contains a review/verification/terms marker.
 - `licence_no_marker_records_still_requiring_human_check`: records without those markers. This is **not** an approved or cleared list.
@@ -51,7 +59,15 @@ The dashboard summarizes catalogue metadata: record counts, domains, platform la
 
 ## Retained-file review
 
-Run the live structural catalogue audit at any time:\n\n\`\`\`bash\npython scripts/audit_registry_readiness.py --strict\n\`\`\`\n\nThe command prints JSON summary counts, source-URL groups, licence-review flags, adapter-status counts and validation errors. It does not fetch sources or approve licences.\n\nThe audited master tree has 63 files:
+Run the live structural catalogue audit at any time:
+
+```bash
+python scripts/audit_registry_readiness.py --strict
+```
+
+The command prints JSON summary counts, source-URL groups, licence-review flags, adapter-status counts and validation errors. It does not fetch sources or approve licences.
+
+The audited master tree has 63 files:
 
 - **10 root files:** repository policy, licences, README, data dictionary, environment and dependency/setup files.
 - **1 workflow file:** GitHub Actions test and generated-artifact checks.
@@ -79,9 +95,10 @@ For these reasons, this audit does not remove files. A later deletion should req
 1. Complete source-level review of every retained acquisition and export path, including redirect handling, path containment, response limits and failure rollback.
 2. Improve dashboard usability while preserving registry-renderer reproducibility and accessible controls.
 3. [DONE] Add a machine-readable readiness audit that separates catalogue discovery, adapter-status metadata, licence-review flags and approval claims.
-4. Review every selected source's exact licence, series definitions, coverage, methodology, revision history and overlap before downloading or publishing.
-5. Expand acquisition adapters only for source series that pass those checks. Keep snapshots local and pending human review.
-6. Continue running unit tests, compilation, CLI smoke checks, Ruff and generated-artifact drift checks on each change.
+4. [IN PROGRESS] Strengthen registry identity and URL structural checks; preserve duplicate source-URL groups as visible catalogue relationships.
+5. Review every selected source's exact licence, series definitions, coverage, methodology, revision history and overlap before downloading or publishing.
+6. Expand acquisition adapters only for source series that pass those checks. Keep snapshots local and pending human review.
+7. Continue running unit tests, compilation, CLI smoke checks, Ruff and generated-artifact drift checks on each change.
 
 ## Release gate
 
