@@ -41,11 +41,16 @@ def normalise_column(value: object) -> str:
     return re.sub(r"[^a-z0-9]+", "_", str(value).strip().lower()).strip("_")
 
 
+def _contains_field_term(name: str, term: str) -> bool:
+    """Match a complete underscore-delimited field segment, not a substring."""
+    return f"_{term}_" in f"_{name}_"
+
+
 def audit_aggregate_column_names(columns: Iterable[object]) -> list[str]:
     """Return deterministic warnings for field names outside national aggregates.
 
-    This is a screening aid only. A clean result does not prove that rows are
-    aggregated, non-sensitive, accurate, licensed or suitable for publication.
+    A clean result does not prove that rows are aggregated, non-sensitive,
+    accurate, licensed or suitable for publication.
     """
     if isinstance(columns, (str, bytes)):
         return ["columns_metadata_invalid: expected a list of field names"]
@@ -59,13 +64,15 @@ def audit_aggregate_column_names(columns: Iterable[object]) -> list[str]:
 
     warnings: list[str] = []
     for name in names:
-        if any(part in name for part in PERSONAL_OR_LOCATION_PARTS):
+        if any(_contains_field_term(name, part) for part in PERSONAL_OR_LOCATION_PARTS):
             warnings.append(f"personal_or_precise_location_field: {name}")
-        if name in EVENT_LEVEL_FIELDS:
+        if name in EVENT_LEVEL_FIELDS or any(
+            _contains_field_term(name, field) for field in EVENT_LEVEL_FIELDS
+        ):
             warnings.append(f"event_level_field: {name}")
-        if any(part in name for part in UNSTRUCTURED_TEXT_PARTS):
+        if any(_contains_field_term(name, part) for part in UNSTRUCTURED_TEXT_PARTS):
             warnings.append(f"unstructured_text_field: {name}")
-        if any(part in name for part in SUBNATIONAL_PARTS):
+        if any(_contains_field_term(name, part) for part in SUBNATIONAL_PARTS):
             warnings.append(f"subnational_field: {name}")
     origin_fields = set(names) & ORIGIN_COUNTRY_FIELDS
     asylum_fields = set(names) & ASYLUM_COUNTRY_FIELDS
