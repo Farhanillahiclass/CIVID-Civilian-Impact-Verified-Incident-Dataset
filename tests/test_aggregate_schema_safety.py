@@ -43,6 +43,20 @@ class AggregateSchemaSafetyTests(unittest.TestCase):
             [],
         )
 
+    def test_partial_word_matches_do_not_create_false_positives(self):
+        self.assertEqual(
+            audit_aggregate_column_names(["context", "campaign", "country_iso3", "year"]),
+            [],
+        )
+
+    def test_embedded_complete_terms_are_still_detected(self):
+        warnings = audit_aggregate_column_names([
+            "respondent_id_source", "free_text_notes", "camp_population",
+        ])
+        self.assertIn("personal_or_precise_location_field: respondent_id_source", warnings)
+        self.assertIn("unstructured_text_field: free_text_notes", warnings)
+        self.assertIn("subnational_field: camp_population", warnings)
+
     def test_missing_or_invalid_column_metadata_is_flagged(self):
         self.assertTrue(audit_aggregate_column_names([]))
         self.assertTrue(audit_aggregate_column_names("country_iso3"))
