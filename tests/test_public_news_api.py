@@ -97,6 +97,9 @@ class PublicNewsApiTests(unittest.TestCase):
                 with self.assertRaises(HTTPError) as invalid:
                     urlopen(base + "/api/news?limit=1000", timeout=2)
                 self.assertEqual(invalid.exception.code, 400)
+                with self.assertRaises(HTTPError) as long_query:
+                    urlopen(base + "/api/news?q=" + ("x" * 201), timeout=2)
+                self.assertEqual(long_query.exception.code, 400)
                 with self.assertRaises(HTTPError) as missing:
                     urlopen(base + "/private", timeout=2)
                 self.assertEqual(missing.exception.code, 404)
