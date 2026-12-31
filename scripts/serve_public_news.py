@@ -159,6 +159,8 @@ def make_handler(cache_path: Path):
                 params = parse_qs(parsed.query, keep_blank_values=True, max_num_fields=10)
                 query = params.get("q", [""])[0]
                 source = params.get("source", [""])[0]
+                if len(query) > 200 or len(source) > 100:
+                    raise ValueError("q must be at most 200 characters and source at most 100 characters.")
                 limit = int(params.get("limit", ["50"])[0])
                 offset = int(params.get("offset", ["0"])[0])
                 result = filter_news(document, query=query, source=source, limit=limit, offset=offset)
@@ -232,12 +234,12 @@ def main() -> int:
         parser.error("--refresh-interval must be between 60 and 86400 seconds.")
     if args.host == "0.0.0.0":
         LOGGER.warning("Binding publicly; put this service behind TLS, access controls and a trusted reverse proxy.")
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(args.cache))
+    server.daemon_threads = True
     worker = None
     if not args.no_auto_refresh:
         worker = RefreshWorker(args.sources, args.cache, args.refresh_interval)
         worker.start()
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(args.cache))
-    server.daemon_threads = True
     LOGGER.info("CIVID read-only news API listening on http://%s:%s", args.host, args.port)
     try:
         server.serve_forever(poll_interval=0.5)
