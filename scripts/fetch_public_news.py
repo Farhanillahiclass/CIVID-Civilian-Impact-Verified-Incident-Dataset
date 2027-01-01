@@ -304,11 +304,19 @@ def parse_feed(
 
 def _load_existing(path: Path) -> dict:
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError):
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return {}
+    except (OSError, UnicodeError) as exc:
+        raise FeedError(
+            f"Cannot safely read existing news cache ({type(exc).__name__}); refusing to replace it."
+        ) from exc
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise FeedError("Existing news cache is invalid JSON; refusing to replace it.") from exc
     if not isinstance(value, dict) or value.get("schema_version") != 1:
-        return {}
+        raise FeedError("Existing news cache has an unsupported schema; refusing to replace it.")
     items = value.get("items", [])
     if not isinstance(items, list):
         raise FeedError("Existing news cache has a malformed items list; refusing to replace it.")
