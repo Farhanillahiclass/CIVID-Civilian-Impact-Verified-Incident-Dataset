@@ -180,6 +180,27 @@ class PublicNewsTests(unittest.TestCase):
             self.assertEqual(result["items"][0]["item_id"], "old")
             self.assertEqual(result["last_successful_refresh_at"], "2026-12-29T12:00:00Z")
 
+    def test_refresh_refuses_malformed_existing_cache_without_overwriting(self):
+        malformed_documents = [
+            {"schema_version": 1, "items": [None]},
+            {"schema_version": 1, "items": [{"item_id": "old", "also_listed_by": None}]},
+            {"schema_version": 1, "items": [{"item_id": "old", "also_listed_by": [None]}]},
+            {"schema_version": 1, "items": "not-a-list"},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "news.json"
+            for document in malformed_documents:
+                with self.subTest(document=document):
+                    original = json.dumps(document).encode("utf-8")
+                    output.write_bytes(original)
+                    with self.assertRaises(FeedError):
+                        refresh_news_cache(
+                            [SOURCE], output,
+                            opener=lambda *_args, **_kwargs: FakeResponse(RSS),
+                            retries=0, now=FIXED_NOW,
+                        )
+                    self.assertEqual(output.read_bytes(), original)
+
     def test_refresh_deduplicates_same_url_across_sources(self):
         second = dict(SOURCE, source_id="test-news-2", publisher="Second Publisher")
         with tempfile.TemporaryDirectory() as directory:
