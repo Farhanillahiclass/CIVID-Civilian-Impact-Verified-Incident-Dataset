@@ -81,6 +81,53 @@ class AggregateSchemaTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "HTTPS"):
             intake.fetch_source_bytes("http://example.org/data")
 
+    def test_source_download_rejects_malformed_or_credential_bearing_urls(self):
+        from scripts import acquire_public_aggregates as intake
+
+        for url in (
+            "https://",
+            "https://user:password@example.org/data",
+            "https://example.org:99999/data",
+            "https://example.org/data ",
+            "https://example.org/" + chr(10) + "data",
+        ):
+            with self.subTest(url=url):
+                with self.assertRaisesRegex(ValueError, "absolute HTTPS URL"):
+                    intake.fetch_source_bytes(url)
+
+    def test_source_download_rejects_redirects_with_credentials_or_invalid_authority(self):
+        from scripts import acquire_public_aggregates as intake
+
+        class UnsafeRedirectResponse:
+            def __init__(self, final_url):
+                self.final_url = final_url
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def geturl(self):
+                return self.final_url
+            def read(self, size=-1):
+                raise AssertionError("response body must not be read after an unsafe redirect")
+
+        for final_url in (
+            "https://user:password@example.org/data",
+            "https://example.org:99999/data",
+            "https://",
+        ):
+            with self.subTest(final_url=final_url):
+                with patch.object(intake, "urlopen", return_value=UnsafeRedirectResponse(final_url)):
+                    with self.assertRaisesRegex(ValueError, "invalid or non-HTTPS URL"):
+                        intake.fetch_source_bytes("https://example.org/start.csv")
+
+    def test_source_download_bounds_retry_count_and_validates_timeout(self):
+        from scripts import acquire_public_aggregates as intake
+
+        with self.assertRaisesRegex(ValueError, "between 1 and 5"):
+            intake.fetch_source_bytes("https://example.org/data", attempts=6)
+        with self.assertRaisesRegex(ValueError, "positive number"):
+            intake.fetch_source_bytes("https://example.org/data", timeout=0)
+
     def test_accepts_country_year_aggregate(self):
         columns = validate_aggregate_columns(
             ["year", "country_iso3", "refugees", "asylum_seekers"]

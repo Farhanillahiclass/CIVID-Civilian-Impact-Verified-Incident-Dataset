@@ -37,7 +37,7 @@ The command is **dry-run by default**: it prints the selected source metadata an
 python scripts/acquire_public_aggregates.py --source hf-pak-health --execute
 ```
 
-The explicit `--execute` flag writes under the Git-ignored `data/external/` directory. Do not run an acquisition if the source terms or exact unit have not been reviewed. The adapter does not approve data for publication.
+The explicit `--execute` flag writes under the Git-ignored `data/external/` directory. Downloads require valid absolute HTTPS URLs; embedded credentials, malformed hosts/ports, whitespace and unsafe redirect destinations are rejected. Retry counts and timeouts are bounded. Do not run an acquisition if the source terms or exact unit have not been reviewed. The adapter does not approve data for publication.
 
 ## Required manifest and review
 
