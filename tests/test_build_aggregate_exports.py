@@ -239,5 +239,26 @@ class AggregateExportTests(unittest.TestCase):
         self.assertFalse((self.output / "sample_source.csv").exists())
 
 
+    def test_preserves_reported_zero_separately_from_missing_value(self):
+        self.rows.append({
+            "country_name": "Pakistan",
+            "country_iso3": "PAK",
+            "year": "2021",
+            "indicator_code": "TEST.1",
+            "indicator_name": "Test indicator",
+            "value": "0",
+            "unit": "persons",
+        })
+        self.write_rows()
+        self.refresh_integrity()
+
+        path = exports.write_export(self.manifest_path, self.intake, self.output)
+        with path.open(encoding="utf-8", newline="") as stream:
+            values = [row["value"] for row in csv.DictReader(stream)]
+
+        self.assertEqual(values, ["", "0"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
