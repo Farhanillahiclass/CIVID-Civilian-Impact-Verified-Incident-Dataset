@@ -177,6 +177,23 @@ class WorldBankIntakeTests(unittest.TestCase):
         self.assertEqual([row["year"] for row in rows], [2020, 2021])
         self.assertEqual(request.call_count, 2)
 
+    def test_rejects_excessive_world_bank_page_count_before_followup_requests(self):
+        payload = [{"pages": intake.MAX_API_PAGES + 1}, []]
+        with patch.object(intake, "urlopen", return_value=self.response(payload)) as request:
+            with self.assertRaisesRegex(ValueError, "exceeds the configured .*page safety limit"):
+                intake.fetch_indicator("SP.POP.TOTL", 2020, 2021)
+        request.assert_called_once()
+
+    def test_rejects_world_bank_result_that_exceeds_row_limit(self):
+        payload = [{"pages": 1}, [
+            {"country": {"value": "Pakistan"}, "countryiso3code": "PAK", "date": "2020", "value": 1},
+            {"country": {"value": "India"}, "countryiso3code": "IND", "date": "2020", "value": 2},
+        ]]
+        with patch.object(intake, "MAX_API_ROWS", 1):
+            with patch.object(intake, "urlopen", return_value=self.response(payload)):
+                with self.assertRaisesRegex(ValueError, "exceeds the configured row safety limit"):
+                    intake.fetch_indicator("SP.POP.TOTL", 2020, 2021)
+
     def test_reports_world_bank_api_error_payload(self):
         payload = [{"message": [{"key": "Invalid value", "value": "Indicator unavailable"}]}]
         with patch.object(intake, "urlopen", return_value=self.response(payload)):
