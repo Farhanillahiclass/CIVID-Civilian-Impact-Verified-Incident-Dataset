@@ -65,8 +65,17 @@ def audit_manifest(manifest_path: Path, root: Path) -> list[str]:
     expected_hash = item["sha256"]
     if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_hash):
         errors.append(f"{manifest_path}: sha256 must contain 64 hexadecimal characters")
-    elif sha256_file(data_path) != expected_hash.lower():
-        errors.append(f"{manifest_path}: SHA-256 mismatch for {relative_file}")
+    else:
+        try:
+            actual_hash = sha256_file(data_path)
+        except OSError as exc:
+            errors.append(
+                f"{manifest_path}: cannot read referenced file for SHA-256 "
+                f"({type(exc).__name__}: {exc})"
+            )
+        else:
+            if actual_hash != expected_hash.lower():
+                errors.append(f"{manifest_path}: SHA-256 mismatch for {relative_file}")
 
     rows_valid = isinstance(item["rows"], int) and not isinstance(item["rows"], bool) and item["rows"] >= 1
     if not rows_valid:
