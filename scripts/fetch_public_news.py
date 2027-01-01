@@ -304,10 +304,39 @@ def parse_feed(
 
 def _load_existing(path: Path) -> dict:
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError):
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return {}
-    return value if isinstance(value, dict) and value.get("schema_version") == 1 else {}
+    except (OSError, UnicodeError) as exc:
+        raise FeedError(
+            f"Cannot safely read existing news cache ({type(exc).__name__}); refusing to replace it."
+        ) from exc
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise FeedError("Existing news cache is invalid JSON; refusing to replace it.") from exc
+    if not isinstance(value, dict) or value.get("schema_version") != 1:
+        raise FeedError("Existing news cache has an unsupported schema; refusing to replace it.")
+    items = value.get("items", [])
+    if not isinstance(items, list):
+        raise FeedError("Existing news cache has a malformed items list; refusing to replace it.")
+    for index, item in enumerate(items, start=1):
+        if not isinstance(item, dict) or not isinstance(item.get("item_id"), str) or not item["item_id"]:
+            raise FeedError(
+                f"Existing news cache item {index} is malformed; refusing to replace the cache."
+            )
+        also_listed_by = item.get("also_listed_by", [])
+        if not isinstance(also_listed_by, list) or any(
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("source_id"), str)
+            or not isinstance(entry.get("publisher"), str)
+            for entry in also_listed_by
+        ):
+            raise FeedError(
+                f"Existing news cache item {index} has malformed secondary-source metadata; "
+                "refusing to replace the cache."
+            )
+    return value
 
 
 def _atomic_json_write(path: Path, document: dict) -> None:
