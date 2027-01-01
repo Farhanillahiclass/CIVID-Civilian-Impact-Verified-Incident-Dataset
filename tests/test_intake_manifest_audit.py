@@ -2,6 +2,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from scripts.audit_intake_manifests import audit_root
@@ -39,6 +40,18 @@ class IntakeManifestAuditTests(unittest.TestCase):
             data.write_text("year,country_iso3,value\n2020,PAK,99\n", encoding="utf-8")
             _, errors = audit_root(root)
             self.assertTrue(any("SHA-256 mismatch" in error for error in errors))
+
+    def test_reports_unreadable_snapshot_without_crashing_audit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_snapshot(root)
+            with patch(
+                "scripts.audit_intake_manifests.sha256_file",
+                side_effect=PermissionError("access denied"),
+            ):
+                count, errors = audit_root(root)
+            self.assertEqual(count, 1)
+            self.assertTrue(any("cannot read referenced file for SHA-256" in error for error in errors))
 
     def test_detects_row_count_mismatch(self):
         with tempfile.TemporaryDirectory() as tmp:
