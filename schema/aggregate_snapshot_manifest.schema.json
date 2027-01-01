@@ -32,7 +32,8 @@
     "source_url": {
       "type": "string",
       "format": "uri",
-      "pattern": "^https?://"
+      "pattern": "^https?://",
+      "description": "Runtime validation additionally requires a host, rejects embedded credentials, whitespace/control characters, and malformed or out-of-range ports."
     },
     "licence": {
       "type": "string",
