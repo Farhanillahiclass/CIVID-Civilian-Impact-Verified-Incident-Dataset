@@ -38,6 +38,9 @@ INDICATORS = {
 LOGGER = logging.getLogger("civid.world_bank")
 MAX_FETCH_ATTEMPTS = 3
 MAX_RESPONSE_BYTES = 16 * 1024 * 1024
+# 20 pages at 20,000 rows/page is a generous ceiling for country-year series.
+MAX_API_PAGES = 20
+MAX_API_ROWS = 400_000
 RETRYABLE_HTTP_STATUSES = {408, 425, 429, 500, 502, 503, 504}
 
 
@@ -115,10 +118,18 @@ def fetch_indicator(indicator: str, start_year: int, end_year: int) -> list[dict
     pages = metadata.get("pages", 1)
     if isinstance(pages, bool) or not isinstance(pages, int) or pages < 1:
         raise ValueError("Unexpected World Bank API response: page count must be a positive integer.")
+    if pages > MAX_API_PAGES:
+        raise ValueError(
+            f"World Bank API page count {pages} exceeds the configured {MAX_API_PAGES}-page safety limit."
+        )
+    if len(rows) > MAX_API_ROWS:
+        raise ValueError("World Bank API result exceeds the configured row safety limit.")
     for page in range(2, pages + 1):
         page_params = urlencode({"format": "json", "date": f"{start_year}:{end_year}", "per_page": 20000, "page": page})
         result = fetch_page(f"{API.format(indicator=indicator)}?{page_params}")
         rows.extend(result[1])
+        if len(rows) > MAX_API_ROWS:
+            raise ValueError("World Bank API result exceeds the configured row safety limit.")
 
     output = []
     for row_index, row in enumerate(rows, start=1):
