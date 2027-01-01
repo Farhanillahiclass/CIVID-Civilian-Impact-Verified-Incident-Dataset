@@ -36,7 +36,7 @@ Only after independent source, licence and human publication review:
 python scripts/build_aggregate_exports.py --manifest data/external/world_bank_wdi/total_population.manifest.json
 ```
 
-The public Python writer accepts a manifest path and intake root, then reloads and revalidates the manifest and source snapshot before writing. It does not accept a pre-validated dictionary/row list that could bypass the source-integrity checks. The gate refuses pending-review or empty snapshots, incomplete metadata, invalid URLs/dates, checksum or row-count mismatches, unexpected columns, duplicate observations, path escapes and overwrites.
+The public Python writer accepts a manifest path and intake root, then reloads and revalidates the manifest and source snapshot before writing. It does not accept a pre-validated dictionary/row list that could bypass the source-integrity checks. The gate refuses pending-review or empty snapshots, incomplete metadata, invalid or credential-bearing source URLs/dates, checksum or row-count mismatches, unexpected columns, duplicate observations, path escapes and overwrites.
 
 Approval metadata is a workflow gate, not proof that source facts are accurate or that the approval is genuine. Every generated output still requires final publication review.
 

@@ -176,6 +176,19 @@ class AggregateExportTests(unittest.TestCase):
         with self.assertRaisesRegex(exports.ExportError, "HTTP or HTTPS"):
             exports.load_reviewed_snapshot(self.manifest_path, self.intake)
 
+    def test_rejects_source_urls_with_credentials_or_malformed_authority(self):
+        for url in (
+            "https://user:password@example.org/data",
+            "https://example.org:99999/data",
+            "https://example.org/data ",
+            "https://example.org/\ndata",
+        ):
+            with self.subTest(url=url):
+                self.manifest["source_url"] = url
+                self.save_manifest()
+                with self.assertRaisesRegex(exports.ExportError, "absolute HTTP or HTTPS URL"):
+                    exports.load_reviewed_snapshot(self.manifest_path, self.intake)
+
     def test_rejects_invalid_human_review_date(self):
         self.manifest["human_review"]["reviewed_at"] = "yesterday"
         self.save_manifest()

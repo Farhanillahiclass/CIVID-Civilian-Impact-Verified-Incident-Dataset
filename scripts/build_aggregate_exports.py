@@ -51,9 +51,19 @@ def sha256_file(path: Path) -> str:
 
 
 def _valid_http_url(value: str) -> bool:
+    """Accept public HTTP(S) source URLs without whitespace or embedded credentials."""
+    if not value or value != value.strip() or any(ord(char) < 32 for char in value):
+        return False
     try:
-        parsed = urlsplit(value.strip())
-        return parsed.scheme in {"http", "https"} and bool(parsed.hostname)
+        parsed = urlsplit(value)
+        # Accessing .port also rejects malformed and out-of-range port values.
+        _ = parsed.port
+        return (
+            parsed.scheme.lower() in {"http", "https"}
+            and bool(parsed.hostname)
+            and parsed.username is None
+            and parsed.password is None
+        )
     except ValueError:
         return False
 
@@ -100,7 +110,7 @@ def load_reviewed_snapshot(manifest_path: Path, intake_root: Path) -> tuple[dict
     if missing:
         raise ExportError("Missing reviewed metadata: " + ", ".join(missing))
     if not _valid_http_url(manifest["source_url"]):
-        raise ExportError("source_url must be an absolute HTTP or HTTPS URL.")
+        raise ExportError("source_url must be an absolute HTTP or HTTPS URL with a host and no embedded credentials.")
 
     review = manifest.get("human_review")
     if not isinstance(review, dict) or not all(
