@@ -186,7 +186,7 @@ class AggregateExportTests(unittest.TestCase):
             with self.subTest(url=url):
                 self.manifest["source_url"] = url
                 self.save_manifest()
-                with self.assertRaisesRegex(exports.ExportError, "no embedded credentials"):
+                with self.assertRaisesRegex(exports.ExportError, "absolute HTTP or HTTPS URL"):
                     exports.load_reviewed_snapshot(self.manifest_path, self.intake)
 
     def test_rejects_invalid_human_review_date(self):
