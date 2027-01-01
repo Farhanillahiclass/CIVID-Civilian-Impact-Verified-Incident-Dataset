@@ -89,7 +89,7 @@ class AggregateSchemaTests(unittest.TestCase):
             "https://user:password@example.org/data",
             "https://example.org:99999/data",
             "https://example.org/data ",
-            "https://example.org/\\ndata",
+            "https://example.org/" + chr(10) + "data",
         ):
             with self.subTest(url=url):
                 with self.assertRaisesRegex(ValueError, "absolute HTTPS URL"):
