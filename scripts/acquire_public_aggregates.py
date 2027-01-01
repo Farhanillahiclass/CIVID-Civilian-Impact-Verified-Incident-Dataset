@@ -18,6 +18,7 @@ import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Iterable
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -36,20 +37,45 @@ RETRYABLE_HTTP_STATUSES = {408, 425, 429, 500, 502, 503, 504}
 MAX_SOURCE_RESPONSE_BYTES = 512 * 1024 * 1024
 
 
+def _valid_https_url(value: object) -> bool:
+    """Accept absolute HTTPS URLs with a valid host and no embedded credentials."""
+    if not isinstance(value, str) or not value or any(
+        char.isspace() or ord(char) < 32 for char in value
+    ):
+        return False
+    try:
+        parsed = urlsplit(value)
+        _ = parsed.port
+        return (
+            parsed.scheme.lower() == "https"
+            and bool(parsed.hostname)
+            and parsed.username is None
+            and parsed.password is None
+        )
+    except ValueError:
+        return False
+
+
 def fetch_source_bytes(url: str, *, timeout: int = 60, attempts: int = 3) -> bytes:
-    """Fetch an HTTPS source with bounded retries for transient network failures."""
-    if not isinstance(url, str) or not url.startswith("https://"):
-        raise ValueError("Source downloads require an absolute HTTPS URL.")
-    if isinstance(attempts, bool) or not isinstance(attempts, int) or attempts < 1:
-        raise ValueError("attempts must be a positive integer.")
+    """Fetch a validated HTTPS source with bounded retries for transient failures."""
+    if not _valid_https_url(url):
+        raise ValueError(
+            "Source downloads require an absolute HTTPS URL with a valid host and no embedded credentials."
+        )
+    if isinstance(attempts, bool) or not isinstance(attempts, int) or not 1 <= attempts <= 5:
+        raise ValueError("attempts must be an integer between 1 and 5.")
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0:
+        raise ValueError("timeout must be a positive number.")
     request = Request(url, headers={"User-Agent": "CIVID-research/1.0"})
     last_error: Exception | None = None
     for attempt in range(attempts):
         try:
             with urlopen(request, timeout=timeout) as response:
                 final_url = response.geturl() if hasattr(response, "geturl") else url
-                if not isinstance(final_url, str) or not final_url.startswith("https://"):
-                    raise ValueError("Source redirected to a non-HTTPS URL; refusing the response.")
+                if not _valid_https_url(final_url):
+                    raise ValueError(
+                        "Source redirected to an invalid or non-HTTPS URL; refusing the response."
+                    )
                 payload = response.read(MAX_SOURCE_RESPONSE_BYTES + 1)
             if not payload:
                 raise ValueError("Source returned an empty response.")
