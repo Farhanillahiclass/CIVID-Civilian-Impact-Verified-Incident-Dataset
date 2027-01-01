@@ -2,6 +2,12 @@
 
 This optional adapter retrieves selected World Development Indicators through the official World Bank API. It provides comparable national country-year context across regions; it is not a complete civilian-impact dataset.
 
+## Request and pagination limits
+
+The API client retries transient failures and rejects oversized responses.
+
+Pagination is bounded to 20 pages at the configured 20,000-row page size, with an independent 400,000-row ceiling. Unexpected or excessive page metadata fails closed before additional requests; fetched rows are checked against the ceiling as pages are accumulated.
+
 ## Included indicators
 
 | Code | Measure | Unit | Coverage note |
