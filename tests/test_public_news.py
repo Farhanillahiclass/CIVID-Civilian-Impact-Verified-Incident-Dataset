@@ -186,6 +186,7 @@ class PublicNewsTests(unittest.TestCase):
             {"schema_version": 1, "items": [{"item_id": "old", "also_listed_by": None}]},
             {"schema_version": 1, "items": [{"item_id": "old", "also_listed_by": [None]}]},
             {"schema_version": 1, "items": "not-a-list"},
+            {"schema_version": 2, "items": []},
         ]
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "news.json"
@@ -200,6 +201,19 @@ class PublicNewsTests(unittest.TestCase):
                             retries=0, now=FIXED_NOW,
                         )
                     self.assertEqual(output.read_bytes(), original)
+
+    def test_refresh_refuses_invalid_json_cache_without_overwriting(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "news.json"
+            original = b"{not valid json"
+            output.write_bytes(original)
+            with self.assertRaises(FeedError):
+                refresh_news_cache(
+                    [SOURCE], output,
+                    opener=lambda *_args, **_kwargs: FakeResponse(RSS),
+                    retries=0, now=FIXED_NOW,
+                )
+            self.assertEqual(output.read_bytes(), original)
 
     def test_refresh_deduplicates_same_url_across_sources(self):
         second = dict(SOURCE, source_id="test-news-2", publisher="Second Publisher")
