@@ -110,7 +110,7 @@ def load_reviewed_snapshot(manifest_path: Path, intake_root: Path) -> tuple[dict
     if missing:
         raise ExportError("Missing reviewed metadata: " + ", ".join(missing))
     if not _valid_http_url(manifest["source_url"]):
-        raise ExportError("source_url must be an absolute HTTP(S) URL with a host and no embedded credentials.")
+        raise ExportError("source_url must be an absolute HTTP or HTTPS URL with a host and no embedded credentials.")
 
     review = manifest.get("human_review")
     if not isinstance(review, dict) or not all(
