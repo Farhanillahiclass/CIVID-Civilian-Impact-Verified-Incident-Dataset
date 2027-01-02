@@ -18,7 +18,7 @@ python scripts/audit_intake_manifests.py --root path/to/external-data
 
 - Required manifest fields are present and have basic valid types.
 - Referenced files exist and remain inside the selected audit directory.
-- SHA-256 checksums match the referenced files.
+- SHA-256 checksums match the referenced files; unreadable files are reported as audit errors rather than terminating the audit.
 - For CSV snapshots, the normalized header and number of data rows match the manifest.
 
 The tool reports an error and exits non-zero when a manifest or file fails an integrity check. It does not change files.
